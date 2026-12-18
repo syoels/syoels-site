@@ -67,6 +67,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: year, label: Year(s), widget: string, hint: "e.g. 2020 or 2022-2026" }
+      - { name: kinds, label: Disciplines, widget: select, multiple: true, options: [Games, Animation, Tech art, Installations, Drawings], hint: "Filters on the home page. The list itself lives in Site settings > Disciplines" }
       - { name: order, label: Order, widget: number, value_type: int, hint: "Lower numbers come first. Leave gaps (10, 20, 30...) to make reordering easy." }
       - *hidden
       - name: cover
@@ -109,6 +110,7 @@ collections:
         format: json
         fields:
           - { name: name, label: Name, widget: string }
+          - { name: tagline, label: Tagline (home headline and About intro), widget: string }
           - { name: title, label: Browser / SEO title, widget: string }
           - { name: description, label: SEO description, widget: text }
           - { name: url, label: Site URL, widget: string }
@@ -120,7 +122,7 @@ collections:
             fields:
               - { name: label, label: Label, widget: string }
               - { name: href, label: Link, widget: string }
-              - { name: list, label: Show list under it, widget: select, options: [projects], required: false }
+          - { name: kinds, label: Disciplines (filter order), widget: list, hint: "Keep in sync with the Disciplines options on projects" }
           - name: social
             label: Profiles / social links
             widget: list
@@ -145,6 +147,12 @@ collections:
                 widget: object
                 fields:
                   - { name: item, label: Media, widget: object, fields: *media_fields }
+                  - *hidden
+              - name: tagline
+                label: Tagline (from Site settings)
+                widget: object
+                fields:
+                  - { name: intro, label: Text before the tagline, widget: string }
                   - *hidden
               - name: contact
                 label: Contact (email, profiles & resume from Site settings)

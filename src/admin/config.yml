@@ -49,6 +49,17 @@ collections:
         label: Year(s)
         widget: string
         hint: e.g. 2020 or 2022-2026
+      - name: kinds
+        label: Disciplines
+        widget: select
+        multiple: true
+        options:
+          - Games
+          - Animation
+          - Tech art
+          - Installations
+          - Drawings
+        hint: Filters on the home page. The list itself lives in Site settings > Disciplines
       - name: order
         label: Order
         widget: number
@@ -297,6 +308,9 @@ collections:
           - name: name
             label: Name
             widget: string
+          - name: tagline
+            label: Tagline (home headline and About intro)
+            widget: string
           - name: title
             label: Browser / SEO title
             widget: string
@@ -323,12 +337,10 @@ collections:
               - name: href
                 label: Link
                 widget: string
-              - name: list
-                label: Show list under it
-                widget: select
-                options:
-                  - projects
-                required: false
+          - name: kinds
+            label: Disciplines (filter order)
+            widget: list
+            hint: Keep in sync with the Disciplines options on projects
           - name: social
             label: Profiles / social links
             widget: list
@@ -396,6 +408,19 @@ collections:
                         default: false
                         required: false
                         hint: Hidden items stay in the repo but aren't published.
+                  - name: hidden
+                    label: Hidden
+                    widget: boolean
+                    default: false
+                    required: false
+                    hint: Hidden items stay in the repo but aren't published.
+              - name: tagline
+                label: Tagline (from Site settings)
+                widget: object
+                fields:
+                  - name: intro
+                    label: Text before the tagline
+                    widget: string
                   - name: hidden
                     label: Hidden
                     widget: boolean
