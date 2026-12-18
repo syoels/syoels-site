@@ -1,4 +1,4 @@
-/* Motion layer. Rules of thumb (see docs/MOTION.md):
+/* Motion layer. Rules of thumb (see docs/DESIGN.md):
    - every effect has a job: continuity, feedback, or one earned moment
    - snappy: 120-420ms, expo ease-out on enter, faster ease-in on exit
    - content is visible without JS; reduced-motion gets opacity-only fades */
