@@ -8,7 +8,7 @@
   --color-muted: #999;
   --color-body: #8a8a8a;
   --color-accent: #e93e3e;
-  --color-overlay: rgba(255, 255, 255, 0.94);
+  --color-overlay: rgba(255, 255, 255, 0.78);
   --color-lightbox: rgba(255, 255, 255, 0.97);
 
   --sidebar-width: 300px;
@@ -24,7 +24,10 @@
   --size-nav: 15px;
   --size-subnav: 14px;
   --size-title: 50px;
-  --size-cover-title: clamp(22px, 3.2vw, 46px);
+  --size-cover-title: clamp(17px, 1.7vw, 28px);
+  --size-cover-year: 14px;
+  --cover-inset: 22px;
+  --dur-hover: 650ms;
   --size-body: 18px;
   --leading-body: 1.4;
 
