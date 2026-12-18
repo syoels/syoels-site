@@ -1,6 +1,6 @@
 {
   "title": "Kooply Run Level Editor",
-  "year": "2022-2026",
+  "year": "2022–2026",
   "kinds": [
     "Tech art"
   ],
@@ -8,6 +8,10 @@
   "hidden": false,
   "cover": {
     "src": "/assets/projects/kooply-run-level-editor/cover.jpg"
+  },
+  "hero": {
+    "src": "/assets/projects/kooply-run-level-editor/09.mp4",
+    "alt": "Level rebuild VFX in the editor"
   },
   "blocks": [
     {

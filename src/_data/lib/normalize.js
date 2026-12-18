@@ -71,6 +71,13 @@ export function media(m) {
   const out = { src: m.src, type: isVideo ? "video" : "image", alt: m.alt || "", ...sizeCache.get(file) };
   const poster = m.src.replace(/\.[^.]+$/, ".poster.jpg");
   if (isVideo && existsSync(fileOf(poster))) out.poster = poster;
+  if (!isVideo) {
+    // responsive WebP variants made by tools/optimize-images.py, found by naming convention
+    const stem = m.src.replace(/\.[^.]+$/, "");
+    const set = [640, 1280].filter((w) => w < out.width && existsSync(fileOf(`${stem}.w${w}.webp`))).map((w) => `${stem}.w${w}.webp ${w}w`);
+    if (existsSync(fileOf(`${stem}.webp`))) set.push(`${stem}.webp ${out.width}w`);
+    if (set.length) out.srcset = set.join(", ");
+  }
   return out;
 }
 
@@ -104,11 +111,44 @@ export function block(b) {
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export function page(p) {
-  return { ...p, kinds: (p.kinds || []).map((label) => ({ label, slug: slugify(label) })), cover: p.cover ? media(p.cover) : null, blocks: (p.blocks || []).map(block).filter(Boolean) };
+// All media items of a page in reading order (through rows and galleries).
+function allMedia(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    if (b.type === "media") out.push(b.item);
+    if (b.type === "gallery") out.push(...b.items);
+    if (b.type === "row") out.push(...allMedia(b.children));
+  }
+  return out;
+}
+// Remove one media item (by src) from galleries / media blocks so it isn't shown twice.
+function withoutMedia(blocks, src) {
+  return blocks.map((b) => {
+    if (b.type === "gallery") { const items = b.items.filter((m) => m.src !== src); return items.length ? { ...b, items } : null; }
+    if (b.type === "media") return b.item.src === src ? null : b;
+    if (b.type === "row") { const children = withoutMedia(b.children, src); return children.length ? { ...b, children } : null; }
+    return b;
+  }).filter(Boolean);
 }
 
+export function page(p) {
+  const blocks = (p.blocks || []).map(block).filter(Boolean);
+  const cover = p.cover ? media(p.cover) : null;
+  const pool = allMedia(blocks);
+  // hero: explicit "hero" field, else the first landscape media on the page, else the cover
+  const hero = (p.hero && media(p.hero)) || pool.find((m) => m.width / m.height >= 1.2) || null;
+  // onion skin for the work-grid hover: the first other picture of the project
+  const onionSrc = pool.find((m) => (!cover || m.src !== cover.src) && (m.type === "image" || m.poster));
+  const onion = onionSrc ? (onionSrc.type === "image" ? onionSrc : { ...onionSrc, type: "image", src: onionSrc.poster, srcset: undefined }) : null;
+  return {
+    ...p, cover, hero: hero || cover, heroIsCover: !hero, onion,
+    blocks: hero ? withoutMedia(blocks, hero.src) : blocks,
+    kinds: (p.kinds || []).map((label) => ({ label, slug: slugify(label) })),
+  };
+}
+
+// Order: the featured project first (it leads the grid at double size), then by "order".
 export const projects = () =>
   listJson("projects").filter(visible)
-    .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug))
+    .sort((a, b) => (b.featured === true) - (a.featured === true) || (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug))
     .map(page);

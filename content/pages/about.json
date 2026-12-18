@@ -2,10 +2,6 @@
   "title": "ABOUT ME",
   "blocks": [
     {
-      "type": "tagline",
-      "intro": "Hi! I'm Yoel Simhovitch,"
-    },
-    {
       "type": "media",
       "item": {
         "src": "/assets/site/about-me-01.png",
