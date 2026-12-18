@@ -7,10 +7,13 @@ content/   what the site says  - single source of truth (see content/README.md)
 assets/    media + downloads
 src/       how it looks        - layouts, components, CSS tokens, motion, JS (swap for a redesign)
 tools/     cms config generator, offline build, archived Adobe Portfolio migration
-docs/      DESIGN.md: design & motion guidelines, inspiration, redesign process
+docs/      DESIGN.md: the "Light table" design & motion system, inspiration, redesign process
 ```
 
 ## Run it
+
+After adding images, run `python tools/optimize-images.py` (makes the responsive WebP versions).
+
 ```sh
 npm install              # once (on each machine)
 npm start                # live preview at http://localhost:8080
