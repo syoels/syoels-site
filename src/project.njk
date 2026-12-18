@@ -17,26 +17,28 @@ eleventyComputed:
 {%- set intro = entry.blocks | ofType("text") | first %}
 <article class="project">
   <header class="project-head">
-    <div class="project-head__text">
-      <h1 class="project-title" style="view-transition-name: title-{{ entry.slug }}">{{ entry.title }}</h1>
+    <div class="project-head__title">
+      <h1 class="project-title">{{ entry.title }}</h1>
       <p class="project-meta">
         <span>{{ entry.year }}</span>
         {%- for k in entry.kinds %}<a href="/?kind={{ k.slug }}">{{ k.label }}</a>{% endfor %}
       </p>
-      {%- if intro %}<div class="project-intro prose">{{ intro.html | safe }}</div>{% endif %}
     </div>
-    <div class="project-head__cover" style="view-transition-name: cover-{{ entry.slug }}">{{ media(entry.cover, cls="project-cover", eager=true) }}</div>
+    {%- if intro %}<div class="project-intro prose">{{ intro.html | safe }}</div>{% endif %}
   </header>
+  <figure class="project-hero{% if entry.heroIsCover %} project-hero--small{% endif %}" style="--ar: {{ entry.hero.width / entry.hero.height }}">
+    <div class="project-hero__frame" data-vt-cover="{{ entry.slug }}">{{ media(entry.hero, sizes="(max-width: 1400px) 100vw, 1360px", cls="project-hero__media", eager=true, label=entry.title) }}</div>
+  </figure>
   <div class="project-body">
     {{ renderBlocks(entry.blocks | without(intro), site) }}
   </div>
 </article>
 <nav class="next-project" aria-label="Next project">
-  <a class="next-project__link" href="/{{ next.slug }}/">
+  <a class="next-project__link" href="/{{ next.slug }}/" data-slug="{{ next.slug }}">
     <span class="next-project__text">
       <span class="next-project__label">Next project</span>
-      <span class="next-project__title" style="view-transition-name: title-{{ next.slug }}">{{ next.title }}</span>
+      <span class="next-project__title">{{ next.title }}</span>
     </span>
-    <span class="next-project__frame" style="view-transition-name: cover-{{ next.slug }}">{{ media(next.cover, cls="next-project__media") }}</span>
+    <span class="next-project__frame">{{ media(next.cover, sizes="220px", cls="next-project__media") }}</span>
   </a>
 </nav>

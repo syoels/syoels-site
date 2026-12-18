@@ -17,7 +17,8 @@
   {%- for f in ["tokens", "base", "layout", "components", "motion"] %}
   <link rel="stylesheet" href="/css/{{ f }}.css?v={{ build.version }}">
   {%- endfor %}
-  <script>(function(d){d.classList.add("js");try{if(document.currentScript&&!sessionStorage.getItem("dropped")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("drop")}catch(e){}})(document.documentElement)</script>
+  <script>(function(d){d.classList.add("js");try{var k=new URLSearchParams(location.search).get("kind");if(k)d.dataset.kind=k;if(localStorage.getItem("motion")==="paused")d.classList.add("motion-paused");if(!sessionStorage.getItem("dropped")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!d.classList.contains("motion-paused"))d.classList.add("drop")}catch(e){}})(document.documentElement)</script>
+  <script src="/js/vt.js?v={{ build.version }}"></script>
   <script src="/js/main.js?v={{ build.version }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">

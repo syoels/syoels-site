@@ -7,12 +7,12 @@
 <div class="block block--text prose">{{ b.html | safe }}</div>
 {%- elif b.type == "media" -%}
 <figure class="block block--media">
-  <a class="lightbox-link" href="{{ b.item.src }}" data-type="{{ b.item.type }}">{{ media(b.item) }}</a>
+  <a class="lightbox-link" href="{{ b.item.src }}" data-type="{{ b.item.type }}" aria-label="View {{ 'video' if b.item.type == 'video' else 'image' }}{% if b.item.alt %}: {{ b.item.alt }}{% endif %}">{{ media(b.item, sizes="(max-width: 1400px) 100vw, 1360px") }}</a>
 </figure>
 {%- elif b.type == "gallery" -%}
 <div class="block block--gallery gallery" style="--avg-ar: {{ b.items | avgRatio }}">
   {%- for m in b.items %}
-  <a class="gallery__item lightbox-link" href="{{ m.src }}" data-type="{{ m.type }}" style="--ar: {{ m.width / m.height }}">{{ media(m) }}</a>
+  <a class="gallery__item lightbox-link" href="{{ m.src }}" data-type="{{ m.type }}" style="--ar: {{ m.width / m.height }}" aria-label="View {{ 'video' if m.type == 'video' else 'image' }} {{ loop.index }} of {{ b.items.length }}{% if m.alt %}: {{ m.alt }}{% endif %}">{{ media(m, sizes="(max-width: 760px) 50vw, 33vw") }}</a>
   {%- endfor %}
 </div>
 {%- elif b.type == "embed" -%}

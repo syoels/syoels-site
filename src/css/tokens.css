@@ -8,7 +8,8 @@
   --ink-3: #636360;          /* meta, captions (~5:1 on paper) */
   --rule: #cdcdc8;           /* hairlines */
   --red: #c42b2b;            /* links, active state, focus (~5:1 on paper) */
-  --media-bg: #e2e2de;       /* placeholder behind loading media */
+  --media-bg: #dcdcd7;       /* "sheet" behind loading media */
+  --control: #9a9a95;        /* control outlines (>= 3:1 on paper) */
 
   /* type: one variable family, contrast through width, weight and size */
   --font: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
@@ -42,5 +43,6 @@
   --dur-long: 420ms;
   --dur-morph: 520ms;
   --dur-hover: 650ms;                          /* owner preference: slow, soft hover */
+  --ease-hover: cubic-bezier(.25, .46, .45, .94); /* gentle ease-out so the slow hover is actually felt */
   --frame: 83ms;                               /* one frame at 12 fps: the stop-motion unit */
 }

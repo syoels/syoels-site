@@ -6,6 +6,6 @@
       <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a></li>
       {%- endfor %}
     </ul>
-    <p class="site-footer__meta"><span>&copy; {{ build.year }} {{ site.name }}</span> <a href="#main">Back to top</a></p>
+    <p class="site-footer__meta"><span>&copy; {{ build.year }} {{ site.name }}</span> <span class="site-footer__tools"><button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button> <a href="#main">Back to top</a></span></p>
   </div>
 </footer>

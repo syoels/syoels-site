@@ -1,14 +1,21 @@
 {%- from "components/work-card.njk" import workCard %}
+{#- pre-paint filtering: the head script sets html[data-kind] from ?kind=, so a filtered grid never flashes all cards -#}
+<style>{% for k in kinds %}html[data-kind="{{ k.slug }}"] .work-card:not([data-kinds~="{{ k.slug }}"]){display:none}{% endfor %}</style>
 <section class="work" aria-label="Work">
   <div class="filters" role="group" aria-label="Filter by discipline">
-    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter__count">{{ projects.length }}</span></button>
+    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span class="filter__label">All</span> <span class="filter__count">{{ projects.length }}</span></button>
     {%- for k in kinds %}
-    <button class="filter" type="button" data-filter="{{ k.slug }}" aria-pressed="false">{{ k.label }} <span class="filter__count">{{ k.count }}</span></button>
+    <button class="filter" type="button" data-filter="{{ k.slug }}" aria-pressed="false"><span class="filter__label">{{ k.label }}</span> <span class="filter__count">{{ k.count }}</span></button>
     {%- endfor %}
   </div>
+  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
   <ul class="work-grid">
     {%- for p in projects %}
     {{ workCard(p, loop.index0) }}
     {%- endfor %}
+    <li class="work-outro" aria-label="Get in touch">
+      <a class="work-outro__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <span class="work-outro__links"><a href="/about-me/">About me</a>{% if site.resume %}<a href="{{ site.resume }}" download>Resume</a>{% endif %}</span>
+    </li>
   </ul>
 </section>
