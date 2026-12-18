@@ -13,9 +13,9 @@
     {%- for p in projects %}
     {{ workCard(p, loop.index0) }}
     {%- endfor %}
-    <li class="work-outro" aria-label="Get in touch">
-      <a class="work-outro__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <span class="work-outro__links"><a href="/about-me/">About me</a>{% if site.resume %}<a href="{{ site.resume }}" download>Resume</a>{% endif %}</span>
+    <li class="work-outro">
+      <a class="work-outro__big" href="/about-me/">About me</a>
+      <span class="work-outro__links">{% if site.resume %}<a href="{{ site.resume }}" download>Resume</a>{% endif %}<a href="mailto:{{ site.email }}">Email</a></span>
     </li>
   </ul>
 </section>

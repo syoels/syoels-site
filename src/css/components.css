@@ -39,8 +39,8 @@
 /* closing tile: fills the grid's last row so it ends on an invitation, not a hole */
 .work-outro { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: clamp(160px, 18vw, 260px); padding: clamp(18px, 2vw, 28px); border: 1px solid var(--rule); border-radius: var(--radius); grid-column: span var(--outro-span, 3); }
 .work-outro[hidden] { display: none; }
-.work-outro__email { font-size: clamp(1.4rem, 1rem + 2vw, 2.5rem); font-weight: var(--display-weight); font-stretch: var(--display-stretch); line-height: .95; text-transform: uppercase; color: var(--ink); overflow-wrap: anywhere; transition: color var(--dur-short); }
-.work-outro__email:hover { color: var(--red); }
+.work-outro__big { font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); font-weight: var(--display-weight); font-stretch: var(--display-stretch); line-height: .95; text-transform: uppercase; color: var(--ink); overflow-wrap: anywhere; transition: color var(--dur-short); }
+.work-outro__big:hover { color: var(--red); }
 .work-outro__links { display: flex; gap: 20px; font-size: var(--size-meta); }
 .work-outro__links a { color: var(--ink-3); } .work-outro__links a:hover { color: var(--ink); }
 
@@ -54,7 +54,8 @@
 
 /* ---------- single media ---------- */
 .block--media { margin: 0; }
-.block--media .media { width: 100%; border-radius: var(--radius); }
+.block--media .lightbox-link { width: fit-content; max-width: 100%; margin-inline: auto; overflow: hidden; border-radius: var(--radius); }
+.block--media .media { width: auto; max-width: 100%; max-height: 82vh; }
 
 /* ---------- justified gallery: a row shares one height, widths follow aspect ratio ---------- */
 .gallery { display: flex; flex-wrap: wrap; gap: var(--gallery-gap); container-type: inline-size; --max-per-row: 4; }

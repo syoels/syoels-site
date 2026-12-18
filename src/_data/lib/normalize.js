@@ -124,7 +124,10 @@ function allMedia(blocks) {
 // Remove one media item (by src) from galleries / media blocks so it isn't shown twice.
 function withoutMedia(blocks, src) {
   return blocks.map((b) => {
-    if (b.type === "gallery") { const items = b.items.filter((m) => m.src !== src); return items.length ? { ...b, items } : null; }
+    if (b.type === "gallery") {
+      const items = b.items.filter((m) => m.src !== src);
+      return items.length > 1 ? { ...b, items } : items.length ? { type: "media", item: items[0] } : null;
+    }
     if (b.type === "media") return b.item.src === src ? null : b;
     if (b.type === "row") { const children = withoutMedia(b.children, src); return children.length ? { ...b, children } : null; }
     return b;

@@ -86,9 +86,16 @@
 .site-footer__tools { display: flex; gap: 20px; }
 .motion-toggle { color: var(--ink-3); font-size: inherit; min-height: 24px; }
 
+@media (max-width: 440px) {
+  .site-nav { gap: 14px; }
+  .site-nav__link, .logo { font-size: .9375rem; }
+  .logo { gap: 8px; }
+  .logo__peg { width: 18px; }
+}
+
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
-  :root { --header-h: 56px; --gallery-row-height: 96px; --size-body: 1.0625rem; }
+  :root { --header-h: 56px; --gallery-row-height: 84px; --size-body: 1.0625rem; }
   .project-head { grid-template-columns: 1fr; align-items: start; }
   .about { grid-template-columns: 1fr; }
   .about__photo { position: static; width: min(100%, 360px); }
