@@ -1,0 +1,156 @@
+# Sveltia CMS configuration (Decap/Netlify CMS compatible).
+# Mirrors the schema documented in content/README.md - keep the two in sync.
+backend:
+  name: github
+  repo: syoels/syoels-site
+  branch: main
+  commit_messages:
+    create: "Content: create {{collection}} '{{slug}}'"
+    update: "Content: update {{collection}} '{{slug}}'"
+    delete: "Content: delete {{collection}} '{{slug}}'"
+    uploadMedia: "Content: upload '{{path}}'"
+    deleteMedia: "Content: delete '{{path}}'"
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://syoels.com
+display_url: https://syoels.com
+logo_url: /assets/site/favicon.png
+
+# Reusable field definitions (YAML anchors)
+_defs:
+  hidden: &hidden { name: hidden, label: Hidden, widget: boolean, default: false, required: false, hint: "Hidden items stay in the repo but aren't published." }
+  media_fields: &media_fields
+    - { name: src, label: File, widget: file, hint: "Image (jpg/png/webp) or silent looping video (mp4)" }
+    - { name: alt, label: Alt text, widget: string, required: false }
+    - *hidden
+  embed_fields: &embed_fields
+    - { name: url, label: URL, widget: string, hint: "YouTube (incl. Shorts), Vimeo, or itch.io embed URL" }
+    - { name: title, label: Title, widget: string, required: false }
+    - { name: aspect, label: Aspect ratio override, widget: string, required: false, hint: "e.g. 4/3 - leave empty for automatic" }
+    - *hidden
+  text_fields: &text_fields
+    - { name: body, label: Text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+    - *hidden
+  simple_types: &simple_types
+    - { name: text, label: Text, widget: object, fields: *text_fields }
+    - name: media
+      label: Single image / video
+      widget: object
+      fields:
+        - { name: item, label: Media, widget: object, fields: *media_fields }
+        - *hidden
+    - name: gallery
+      label: Gallery (justified grid)
+      widget: object
+      fields:
+        - { name: items, label: Items, widget: list, fields: *media_fields, summary: "{{fields.src}}" }
+        - *hidden
+    - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}} · {{title}} ({{year}}){{hidden | ternary(' · HIDDEN', '')}}"
+    sortable_fields: { fields: [order, title, year], default: { field: order, direction: ascending } }
+    view_filters:
+      - { label: Published, field: hidden, pattern: false }
+      - { label: Hidden, field: hidden, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: year, label: Year(s), widget: string, hint: "e.g. 2020 or 2022-2026" }
+      - { name: order, label: Order, widget: number, value_type: int, hint: "Lower numbers come first. Leave gaps (10, 20, 30...) to make reordering easy." }
+      - *hidden
+      - name: cover
+        label: Grid cover
+        widget: object
+        fields:
+          - { name: src, label: File, widget: file, hint: "Square-ish image or short mp4" }
+          - { name: alt, label: Alt text, widget: string, required: false }
+      - name: blocks
+        label: Page content
+        widget: list
+        types:
+          - { name: text, label: Text, widget: object, fields: *text_fields }
+          - name: media
+            label: Single image / video
+            widget: object
+            fields:
+              - { name: item, label: Media, widget: object, fields: *media_fields }
+              - *hidden
+          - name: gallery
+            label: Gallery (justified grid)
+            widget: object
+            fields:
+              - { name: items, label: Items, widget: list, fields: *media_fields, summary: "{{fields.src}}" }
+              - *hidden
+          - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
+          - name: row
+            label: Row (side by side)
+            widget: object
+            fields:
+              - { name: children, label: Columns, widget: list, types: *simple_types }
+              - *hidden
+
+  - name: pages
+    label: Pages & settings
+    files:
+      - name: site
+        label: Site settings (name, email, social links, resume)
+        file: content/site.json
+        format: json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Browser / SEO title, widget: string }
+          - { name: description, label: SEO description, widget: text }
+          - { name: url, label: Site URL, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: resume, label: Resume PDF, widget: file, required: false }
+          - name: nav
+            label: Menu
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: Link, widget: string }
+              - { name: list, label: Show list under it, widget: select, options: [projects], required: false }
+          - name: social
+            label: Profiles / social links
+            widget: list
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: URL, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+      - name: about
+        label: About Me
+        file: content/pages/about.json
+        format: json
+        fields:
+          - { name: title, label: Title, widget: string }
+          - name: blocks
+            label: Page content
+            widget: list
+            types:
+              - { name: text, label: Text, widget: object, fields: *text_fields }
+              - name: media
+                label: Single image / video
+                widget: object
+                fields:
+                  - { name: item, label: Media, widget: object, fields: *media_fields }
+                  - *hidden
+              - name: contact
+                label: Contact (email, profiles & resume from Site settings)
+                widget: object
+                fields:
+                  - { name: intro, label: Text before email, widget: string }
+                  - { name: outro, label: Text after email, widget: string }
+                  - { name: resume_text, label: Resume link text, widget: string }
+                  - *hidden

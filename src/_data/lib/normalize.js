@@ -1,0 +1,111 @@
+// Turns the hand-editable content (content/*.json) into the view-model the templates use.
+// Everything derivable lives here, so the content files only hold facts a human decides:
+//   media dimensions + type  -> read from the file itself
+//   video poster             -> "<name>.poster.jpg" next to the video, if present
+//   embed provider/src/ratio -> parsed from the plain URL
+//   text                     -> Markdown -> HTML
+//   hidden: true             -> dropped (projects, blocks and individual media items)
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import MarkdownIt from "markdown-it";
+import { imageSize } from "image-size";
+
+const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
+const CONTENT = path.join(ROOT, "content");
+const SHOW_HIDDEN = !!process.env.SHOW_HIDDEN; // preview hidden items locally
+
+const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
+const defaultLink = md.renderer.rules.link_open || ((t, i, o, e, s) => s.renderToken(t, i, o));
+md.renderer.rules.link_open = (tokens, idx, opts, env, self) => {
+  const href = tokens[idx].attrGet("href") || "";
+  if (/^https?:\/\//.test(href)) {
+    tokens[idx].attrSet("target", "_blank");
+    tokens[idx].attrSet("rel", "noopener");
+  }
+  return defaultLink(tokens, idx, opts, env, self);
+};
+
+export const readJson = (rel) => JSON.parse(readFileSync(path.join(CONTENT, rel), "utf8"));
+export const listJson = (dir) =>
+  readdirSync(path.join(CONTENT, dir)).filter((f) => f.endsWith(".json")).sort()
+    .map((f) => ({ slug: f.replace(/\.json$/, ""), ...readJson(path.join(dir, f)) }));
+
+const visible = (x) => x && (SHOW_HIDDEN || !x.hidden);
+const fileOf = (src) => path.join(ROOT, decodeURIComponent(src.replace(/^\//, "")));
+
+function mp4Size(file) {
+  const buf = readFileSync(file);
+  const walk = (start, end) => {
+    for (let o = start; o + 8 <= end; ) {
+      let size = buf.readUInt32BE(o);
+      const type = buf.toString("latin1", o + 4, o + 8);
+      let hdr = 8;
+      if (size === 1) { size = Number(buf.readBigUInt64BE(o + 8)); hdr = 16; }
+      if (size === 0) size = end - o;
+      if (["moov", "trak"].includes(type)) { const r = walk(o + hdr, o + size); if (r) return r; }
+      if (type === "tkhd") {
+        const p = o + hdr, v = buf[p];
+        const w = buf.readUInt32BE(p + (v === 1 ? 88 : 76)) >>> 16;
+        const h = buf.readUInt32BE(p + (v === 1 ? 92 : 80)) >>> 16;
+        if (w && h) return { width: w, height: h };
+      }
+      o += size;
+    }
+    return null;
+  };
+  return walk(0, buf.length);
+}
+
+const sizeCache = new Map();
+export function media(m) {
+  if (!visible(m) || !m.src) return null;
+  const isVideo = /\.(mp4|webm|mov)$/i.test(m.src);
+  const file = fileOf(m.src);
+  if (!sizeCache.has(file)) {
+    let dims = { width: 16, height: 9 };
+    try { dims = isVideo ? mp4Size(file) || dims : imageSize(readFileSync(file)); }
+    catch (e) { console.warn(`[content] missing or unreadable media: ${m.src}`); }
+    sizeCache.set(file, { width: dims.width, height: dims.height });
+  }
+  const out = { src: m.src, type: isVideo ? "video" : "image", alt: m.alt || "", ...sizeCache.get(file) };
+  const poster = m.src.replace(/\.[^.]+$/, ".poster.jpg");
+  if (isVideo && existsSync(fileOf(poster))) out.poster = poster;
+  return out;
+}
+
+export function embed(url) {
+  let m;
+  const yt = (id, aspect, watch) => ({ provider: "youtube", src: `https://www.youtube-nocookie.com/embed/${id}`, aspect,
+    watch, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` });
+  if ((m = url.match(/youtube\.com\/shorts\/([\w-]+)/))) return yt(m[1], "9/16", `https://www.youtube.com/shorts/${m[1]}`);
+  if ((m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/))([\w-]+)/)))
+    return yt(m[1], "16/9", `https://www.youtube.com/watch?v=${m[1]}`);
+  if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
+    return { provider: "vimeo", src: `https://player.vimeo.com/video/${m[1]}`, aspect: "16/9", watch: `https://vimeo.com/${m[1]}` };
+  if ((m = url.match(/itch\.io\/embed\/(\d+)/)))
+    return { provider: "itch", src: `https://itch.io/embed/${m[1]}?linkback=true`, width: 552, height: 167 };
+  return { provider: "other", src: url, aspect: "16/9" };
+}
+
+export function block(b) {
+  if (!visible(b)) return null;
+  switch (b.type) {
+    case "text": return { type: "text", html: md.render(b.body || "") };
+    case "media": { const item = media(b.item); return item && { type: "media", item }; }
+    case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
+    case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
+    case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
+    case "contact": return { ...b, html_intro: md.renderInline(b.intro || ""), html_outro: md.renderInline(b.outro || "") };
+    default: console.warn(`[content] unknown block type: ${b.type}`); return null;
+  }
+}
+
+export function page(p) {
+  return { ...p, cover: p.cover ? media(p.cover) : null, blocks: (p.blocks || []).map(block).filter(Boolean) };
+}
+
+export const projects = () =>
+  listJson("projects").filter(visible)
+    .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug))
+    .map(page);

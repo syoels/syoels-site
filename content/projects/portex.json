@@ -1,0 +1,57 @@
+{
+  "title": "PORTEX",
+  "year": "2018",
+  "order": 50,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/portex/cover.mp4"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Two 3 meters high light installations, activated whenever someone passes through them. The gates involve visual & audio content, and were presented at the \"Southern Lights\" festival @ Be'er Sheva 2018"
+    },
+    {
+      "type": "embed",
+      "url": "https://www.youtube.com/watch?v=8M4_3MDigvg"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/portex/01.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/02.png"
+        },
+        {
+          "src": "/assets/projects/portex/03.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/04.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/05.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/06.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/07.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/08.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/09.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/10.jpg"
+        },
+        {
+          "src": "/assets/projects/portex/11.png"
+        }
+      ]
+    }
+  ]
+}

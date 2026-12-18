@@ -1,0 +1,158 @@
+// Small progressive enhancements. The site works without JS (videos just won't autoplay).
+
+// --- mobile menu ---
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.getElementById("site-nav");
+toggle?.addEventListener("click", () => {
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  nav.querySelectorAll(".site-nav__sub li").forEach((li, i) => li.style.setProperty("--n", i));
+  toggle.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("is-open", open);
+});
+
+// --- silent looping videos (converted GIFs): play only while on screen ---
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const videos = document.querySelectorAll("video[data-autoplay]");
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  }, { rootMargin: "200px 0px" });
+  videos.forEach((v) => io.observe(v));
+} else {
+  videos.forEach((v) => (v.controls = true));
+}
+
+// --- lightbox for gallery / media items ---
+const box = document.querySelector(".lightbox");
+const stage = box?.querySelector(".lightbox__stage");
+let group = [];
+let index = 0;
+
+function render(dir = 0) {
+  const link = group[index];
+  stage.replaceChildren();
+  stage.classList.toggle("from-right", dir > 0);
+  stage.classList.toggle("from-left", dir < 0);
+  let el;
+  if (link.dataset.type === "video") {
+    el = document.createElement("video");
+    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+  } else {
+    el = document.createElement("img");
+    el.src = link.href;
+    el.alt = link.querySelector("img")?.alt || "";
+  }
+  el.className = "media";
+  stage.append(el);
+  const multi = group.length > 1;
+  box.querySelector(".lightbox__prev").hidden = !multi;
+  box.querySelector(".lightbox__next").hidden = !multi;
+}
+function open(link) {
+  // navigate within the whole page so arrows walk through every image on it
+  group = [...document.querySelectorAll(".page-blocks .lightbox-link")].filter((a) => getComputedStyle(a).pointerEvents !== "none");
+  index = Math.max(0, group.indexOf(link));
+  render();
+  box.classList.add("is-opening");
+  box.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-opening")));
+  document.body.style.overflow = "hidden";
+  box.querySelector(".lightbox__close").focus();
+}
+function close() {
+  box.hidden = true;
+  stage.replaceChildren();
+  document.body.style.overflow = "";
+  group[index]?.focus();
+}
+const step = (d) => { index = (index + d + group.length) % group.length; render(d); };
+
+if (box) {
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest(".lightbox-link");
+    if (!link || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    open(link);
+  });
+  box.querySelector(".lightbox__close").addEventListener("click", close);
+  box.querySelector(".lightbox__prev").addEventListener("click", () => step(-1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => step(1));
+  box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    x0 = null;
+  });
+}
+
+// --- reveal on scroll: elements that enter together stagger (capped), each reveals once ---
+const revealTargets = document.querySelectorAll(
+  ".cover-card, .page-title, .page-blocks > .block:not(.block--gallery), .gallery__item, .page-back, .resume-link"
+);
+if ("IntersectionObserver" in window) {
+  const ro = new IntersectionObserver((entries) => {
+    let i = 0;
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.style.setProperty("--i", Math.min(i++, 6));
+      e.target.classList.add("is-in");
+      ro.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  revealTargets.forEach((el) => { el.classList.add("reveal"); ro.observe(el); });
+  // failsafe: never leave on-screen content hidden if the observer misses something
+  setTimeout(() => revealTargets.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) el.classList.add("is-in");
+  }), 1500);
+}
+
+// --- occasional attention grabber: when the visitor is idle on the grid, one cover wobbles ---
+const covers = [...document.querySelectorAll(".cover-card")];
+if (covers.length && !reduceMotion) {
+  let lastInput = performance.now();
+  ["pointermove", "scroll", "keydown", "touchstart"].forEach((t) =>
+    addEventListener(t, () => (lastInput = performance.now()), { passive: true }));
+  const tick = () => {
+    const idle = performance.now() - lastInput > 4500;
+    if (idle && !document.hidden) {
+      const inView = covers.filter((c) => {
+        const r = c.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight && !c.matches(":hover");
+      });
+      const c = inView[Math.floor(Math.random() * inView.length)];
+      if (c) {
+        c.classList.add("nudge");
+        c.addEventListener("animationend", () => c.classList.remove("nudge"), { once: true });
+      }
+    }
+    setTimeout(tick, 7000 + Math.random() * 5000);
+  };
+  setTimeout(tick, 6000);
+}
+
+// --- opened from disk (file://): YouTube/Vimeo refuse to play without a referrer (YouTube "Error 153"),
+//     so swap players for a thumbnail that opens the video in a new tab ---
+if (location.protocol === "file:") {
+  document.querySelectorAll("iframe[data-watch]").forEach((f) => {
+    const a = document.createElement("a");
+    a.className = "embed-fallback";
+    a.href = f.dataset.watch;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `${f.dataset.thumb ? `<img src="${f.dataset.thumb}" alt="">` : ""}<span>&#9654; Watch</span>`;
+    f.replaceWith(a);
+  });
+}

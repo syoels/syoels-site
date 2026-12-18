@@ -1,0 +1,50 @@
+{
+  "title": "LEARNING HOUDINI",
+  "year": "2020",
+  "order": 100,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/learning-houdini/cover.mp4"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "On my free time I have recently started playing around with SideFX Houdini"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/learning-houdini/01.jpg"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/02.jpg"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/03.mp4"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/04.jpg"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/05.jpg"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/06.mp4"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/07.mp4"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/08.mp4"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/09.mp4"
+        },
+        {
+          "src": "/assets/projects/learning-houdini/10.jpg"
+        }
+      ]
+    }
+  ]
+}

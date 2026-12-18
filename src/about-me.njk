@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+permalink: /about-me/
+bodyClass: is-about
+eleventyComputed:
+  title: "{{ about.title }}"
+---
+{%- from "components/blocks.njk" import renderBlocks %}
+<article class="page">
+  <header class="page-header"><h1 class="page-title">{{ about.title }}</h1></header>
+  <div class="page-blocks">{{ renderBlocks(about.blocks, site) }}</div>
+</article>

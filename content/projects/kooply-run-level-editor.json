@@ -1,0 +1,85 @@
+{
+  "title": "Kooply Run Level Editor",
+  "year": "2022-2026",
+  "order": 10,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/kooply-run-level-editor/cover.jpg"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Kooply Run is a UGC mobile platform where players build and publish their own levels. For 4 years I was a senior game dev & team dev lead on its creation tools - basically a full 3D editing studio that runs on your phone, used by over 10M monthly players.\n\nMy part: 3D camera controls, manipulation gizmos, nested group editing, a timelapse system, an advanced keyframe animation tool, a custom trigger system and many more. Plus a lot of profiling & optimization, so huge player-made levels still run smoothly on low-end devices."
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/kooply-run-level-editor/01.jpg",
+          "alt": "Level Editor"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/02.jpg",
+          "alt": "3D gizmo system"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/03.jpg",
+          "alt": "Nested grouping support"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/04.jpg",
+          "alt": "Multi-keyframe animation system"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/05.jpg",
+          "alt": "Editable visuals: color picker, gradients & transparency, mobile friendly"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/06.jpg",
+          "alt": "In-game screenshot"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/07.jpg",
+          "alt": "In-game screenshot"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/08.jpg",
+          "alt": "In-game screenshot"
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/kooply-run-level-editor/09.mp4",
+          "alt": "Level rebuild VFX (editor view)"
+        },
+        {
+          "src": "/assets/projects/kooply-run-level-editor/10.mp4",
+          "alt": "Level rebuild VFX (in game)"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/shorts/fzCrjt93Pzo",
+          "title": "Animating cameras"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/shorts/AW7oMAwNvrc",
+          "title": "Adding triggers"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/shorts/8ro0J_BD_q8",
+          "title": "Adding animations"
+        }
+      ]
+    }
+  ]
+}

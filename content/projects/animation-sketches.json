@@ -1,0 +1,121 @@
+{
+  "title": "ANIMATION TESTS",
+  "year": "2018",
+  "order": 140,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/animation-sketches/cover.png"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Exercises from my Animation studies, 2016 - 2019"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/animation-sketches/01.mp4"
+          }
+        },
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/animation-sketches/02.mp4"
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/animation-sketches/03.mp4"
+            },
+            {
+              "src": "/assets/projects/animation-sketches/04.mp4"
+            }
+          ]
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=ZUKcE0vkSz4"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=XFOvaNxhhI4"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=_sCsvEcuXp4"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=45xP4a8f1L0"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=aH3XTUY_mtc"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=bk9pq4deM4w"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=yyvRxPE4Iz8"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=GaHD3vvZpUA"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=5esycU3xcrI"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=gsK_JCQl7O4"
+        },
+        {
+          "type": "embed",
+          "url": "https://www.youtube.com/watch?v=y6i0PWhesxo"
+        }
+      ]
+    },
+    {
+      "type": "embed",
+      "url": "https://www.youtube.com/watch?v=_LtTR1Ecwc4"
+    }
+  ]
+}

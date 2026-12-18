@@ -1,0 +1,56 @@
+{
+  "name": "Yoel Simhovitch",
+  "title": "Yoel Simhovitch - Programmer & Tech Artist",
+  "description": "Portfolio of Yoel Simhovitch: 3D applications engineer, game developer, tech artist and animator.",
+  "url": "https://syoels.com",
+  "email": "syoels@gmail.com",
+  "nav": [
+    {
+      "label": "About Me",
+      "href": "/about-me/"
+    },
+    {
+      "label": "Works",
+      "href": "/",
+      "list": "projects"
+    }
+  ],
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/_syoels/",
+      "note": "Some more art :)"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/syoels",
+      "note": "Mostly hackathons & Indie projects."
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/channel/UCuaHL8wn1pY-ZifbNpFt-4A",
+      "note": "Mostly Animation Exercises from \"Bezalel\""
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/syoels",
+      "note": "Tech - oriented"
+    },
+    {
+      "label": "itch.io",
+      "href": "https://syoels.itch.io/",
+      "note": "Download and play my games!"
+    },
+    {
+      "label": "Global Game Jam",
+      "href": "https://globalgamejam.org/users/syoels",
+      "note": "Download and play my games!"
+    },
+    {
+      "label": "FilmFreeway",
+      "href": "https://filmfreeway.com/YoelS",
+      "note": "Projects submitted for major festivals"
+    }
+  ],
+  "resume": "/assets/files/Yoel-Simhovitch-CV.pdf"
+}

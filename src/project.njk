@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: projects
+  size: 1
+  alias: entry
+permalink: "/{{ entry.slug }}/"
+bodyClass: is-project
+eleventyComputed:
+  title: "{{ entry.title }}"
+  ogImage: "{{ entry.cover.poster or entry.cover.src }}"
+---
+<nav class="page-back"><a href="/">Back To Works</a></nav>

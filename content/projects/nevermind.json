@@ -1,0 +1,45 @@
+{
+  "title": "NEVERMIND",
+  "year": "2018",
+  "order": 110,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/nevermind/cover.jpg"
+  },
+  "blocks": [
+    {
+      "type": "embed",
+      "url": "https://itch.io/embed/230441"
+    },
+    {
+      "type": "text",
+      "body": "A stop-motion mini-game developed along with 3 amazing team members (Avishai Simhovitch, Roi Milo, Noam Sabbag) @ Global Game Jam 2018"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/nevermind/01.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/02.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/03.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/04.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/05.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/06.jpg"
+        },
+        {
+          "src": "/assets/projects/nevermind/07.jpg"
+        }
+      ]
+    }
+  ]
+}

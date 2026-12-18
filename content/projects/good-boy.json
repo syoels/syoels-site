@@ -1,0 +1,68 @@
+{
+  "title": "GOOD BOY",
+  "year": "2020",
+  "order": 20,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/good-boy/cover.png"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Good Boy is an indie game in development.\n\nI've been working on it alongside the amazing Eden Shazar, Yagel Chernia & Anita Kreppel.\n\nMy roles in this awesome project are: producer, programmer & 3D generalist.\n\nHere You'll find a few recorded in-game moments, some \"making of\" materials etc.\n\nFor more up-to-date content and updates - follow our IG or Itch:\n\n<https://www.instagram.com/goodboy_game/>\n\n<https://goodboyindiegame.itch.io/>"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/good-boy/01.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/02.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/03.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/04.mp4"
+        },
+        {
+          "src": "/assets/projects/good-boy/05.mp4"
+        },
+        {
+          "src": "/assets/projects/good-boy/06.mp4"
+        },
+        {
+          "src": "/assets/projects/good-boy/07.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/08.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/09.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/10.jpg"
+        },
+        {
+          "src": "/assets/projects/good-boy/11.jpg"
+        },
+        {
+          "src": "/assets/projects/good-boy/12.mp4"
+        },
+        {
+          "src": "/assets/projects/good-boy/13.jpg"
+        },
+        {
+          "src": "/assets/projects/good-boy/14.mp4"
+        },
+        {
+          "src": "/assets/projects/good-boy/15.png"
+        },
+        {
+          "src": "/assets/projects/good-boy/16.mp4"
+        }
+      ]
+    }
+  ]
+}

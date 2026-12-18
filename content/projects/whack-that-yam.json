@@ -1,0 +1,54 @@
+{
+  "title": "Whack That Yam!",
+  "year": "2022",
+  "order": 60,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/whack-that-yam/cover.png"
+  },
+  "blocks": [
+    {
+      "type": "embed",
+      "url": "https://itch.io/embed/1910244"
+    },
+    {
+      "type": "text",
+      "body": "Whack That Yam is a stop-motion Whack'em-all game where you play a yam farmer whose yams have come to life and are determined to escape their garden bed and make a jump for it to escape the cliff-top garden!\n\nYour goal is simple: Whack as many yams as possible! By whacking a yam, you are rooting it back into the ground, causing it to sprout new yams, which you will have to stop escaping.\n\nThe entire game is made of real stop-motion assets -\n\nEach frame was 3d-scanned individually, and all animations in the game are set to run at exactly 12 fps in perfect sync.\n\nCredits:\n\nArt: [Avishai Simhovitch](https://www.instagram.com/avishaisimcho/), [Noam Sabbag Dar](https://www.instagram.com/noamsbg/)  >>>  Dev: [Omer Zadock](https://omer-zadok.itch.io/), Me :)"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/whack-that-yam/01.jpg"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/02.png"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/03.jpg"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/04.jpg"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/05.png"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/06.jpg"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/07.png"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/08.png"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/09.png"
+        },
+        {
+          "src": "/assets/projects/whack-that-yam/10.png"
+        }
+      ]
+    }
+  ]
+}

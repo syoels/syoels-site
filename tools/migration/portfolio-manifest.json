@@ -1,0 +1,1102 @@
+{
+  "source": "https://syoels.com",
+  "pages": [
+    {
+      "slug": "about-me",
+      "title": "About Me",
+      "page": true,
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/023ea4bb-82a6-423f-b5bd-9a00c32a04f0_rw_600.png?h=1c3d26795012e6044cbfa2f6b053c554",
+          "alt": "",
+          "file": "site/about-me-01.png"
+        }
+      ],
+      "embeds": [],
+      "description": "Hi!\nI'm Yoel Simhovitch, an algorithm developer by day, and an animator / gamedev / tech artist by night. Hope you enjoy\nmy work\n! Feel free to email me at\nsyoels@gmail.com\nor browse my profiles in other sites:\nInstagram\n-\nSome more art :)\nGithub\n- Mostly hackathons & Indie projects.\nYoutube\n- Mostly Animation Exercises from \"Bezalel\"\nLinkedIn\n- Tech - oriented\nGGJ\n(Global Game Jam!) &\nItch\n- Download and play my games!\nFilmFreeWay\n-\nProjects submitted for major festivals\nOr just read\nmy resume\n.",
+      "links": [
+        "http://www.linkedin.com/in/syoels",
+        "https://drive.google.com/uc?export=download&id=1Cs6sBbqFVANlyRq8DGSFXt3vW6rnvDk5",
+        "https://filmfreeway.com/YoelS",
+        "https://github.com/syoels",
+        "https://globalgamejam.org/users/syoels",
+        "https://syoels.itch.io/",
+        "https://www.instagram.com/_syoels/",
+        "https://www.linkedin.com/in/yoel-simhovitch-654023b9/",
+        "https://www.youtube.com/channel/UCuaHL8wn1pY-ZifbNpFt-4A"
+      ]
+    },
+    {
+      "slug": "kooply-run-level-editor",
+      "title": "Kooply Run Level Editor",
+      "year": "2022-2026",
+      "source": "local",
+      "cover": {
+        "file": "projects/kooply-run-level-editor/cover.jpg"
+      },
+      "images": [
+        {
+          "file": "projects/kooply-run-level-editor/01.jpg",
+          "alt": "Level Editor"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/02.jpg",
+          "alt": "3D gizmo system"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/03.jpg",
+          "alt": "Nested grouping support"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/04.jpg",
+          "alt": "Multi-keyframe animation system"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/05.jpg",
+          "alt": "Editable visuals: color picker, gradients & transparency, mobile friendly"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/06.jpg",
+          "alt": "In-game screenshot"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/07.jpg",
+          "alt": "In-game screenshot"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/08.jpg",
+          "alt": "In-game screenshot"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/09.mp4",
+          "type": "video",
+          "alt": "Level rebuild VFX (editor view)"
+        },
+        {
+          "file": "projects/kooply-run-level-editor/10.mp4",
+          "type": "video",
+          "alt": "Level rebuild VFX (in game)"
+        }
+      ],
+      "embeds": [
+        "https://www.youtube.com/embed/fzCrjt93Pzo",
+        "https://www.youtube.com/embed/AW7oMAwNvrc",
+        "https://www.youtube.com/embed/8ro0J_BD_q8"
+      ],
+      "embed_titles": [
+        "Animating cameras",
+        "Adding triggers",
+        "Adding animations"
+      ],
+      "description": "DRAFT - Level editor features I worked on for Kooply Run: a 3D gizmo system, nested grouping, a multi-keyframe animation system, editable visuals (color picker, gradients and transparency, mobile friendly), triggers, camera animation and level rebuild VFX.",
+      "links": []
+    },
+    {
+      "slug": "good-boy",
+      "title": "GOOD BOY",
+      "year": "2020",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/08145c2c-1af0-4a84-8c1a-b93a372dea00_rwc_421x0x1066x1066x1066.png?h=d5ea700b64857f69f8c79f3ca26f2306",
+        "file": "projects/good-boy/cover.png"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/aa8410be-1b5b-4cec-8575-f9b1b91c6bdb_rw_1200.png?h=be3b2435006caa720550da6447aaec17",
+          "alt": "",
+          "file": "projects/good-boy/01.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/0b21fea7-950e-4082-b490-4beb4604588d_rw_1200.png?h=69f02b0fbbf403fae4e777d41b7b6670",
+          "alt": "",
+          "file": "projects/good-boy/02.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/57cbb7dc-c5f0-465a-a794-4e3d507a2cfe_rw_1200.png?h=4fd347d3410006fee1677590bbe1d211",
+          "alt": "",
+          "file": "projects/good-boy/03.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/a4b1a0e5-ddef-4d80-bb7c-8166c7a10f92_rw_600.gif?h=ff93ff12399f838b69c3399a2463e211",
+          "alt": "",
+          "file": "projects/good-boy/04.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/04.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/fd7dee24-6079-437c-89bb-41954dc8e245_rw_600.gif?h=71b0135e8936bb9add3b2ed11f8606fb",
+          "alt": "",
+          "file": "projects/good-boy/05.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/05.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/affb58b2-7a00-4943-b608-cd2a3e42a6f7_rw_600.gif?h=9cb228dea02d2862c7ec6eaf146e7a59",
+          "alt": "",
+          "file": "projects/good-boy/06.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/06.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/957ca374-0d3f-45a8-8316-19fd5c17996a_rw_1920.png?h=896a76f7c6ee57e2d634b5ce5fc2ef73",
+          "alt": "",
+          "file": "projects/good-boy/07.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/332ad58c-8dc9-4ffc-a21a-a371be4d5ec1_rw_1200.png?h=2114898654cd9cc766a2ff37b542def5",
+          "alt": "",
+          "file": "projects/good-boy/08.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/49293163-3007-417c-a007-a400c0828520_rw_1920.png?h=9f7d7919f5da8751729e6b8b57ce4512",
+          "alt": "",
+          "file": "projects/good-boy/09.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/24824b7a-3ff0-482a-8fd6-4215144b4f42_rw_1920.jpeg?h=68d2bc4d7a7ef32449e4799f776ebe74",
+          "alt": "",
+          "file": "projects/good-boy/10.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/87934ae1-87a9-46ee-8b5f-831491cb5286_rw_1920.jpeg?h=2fd4b3d5a7e64ff8c7989197eff3dde1",
+          "alt": "",
+          "file": "projects/good-boy/11.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/8f6fe99a-2da1-47c9-8f97-f0e98482ce93_rw_600.gif?h=f3b26b8e18b398a04c1a8bc1d5ed3cb9",
+          "alt": "",
+          "file": "projects/good-boy/12.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/12.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/4990d110-8ab4-4344-8447-40f1ed439ec6_rw_1920.jpeg?h=a67722e9e99301dc66ac4483a8399dbd",
+          "alt": "",
+          "file": "projects/good-boy/13.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/f01d096f-aee4-44fc-a11d-1c711481fe41_rw_600.gif?h=a47748c13e14d98d2111c2feeb43fed8",
+          "alt": "",
+          "file": "projects/good-boy/14.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/14.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/cdcfd64c-5e15-4879-92a4-6447054cb795_rw_1920.png?h=9172601df39681d5721cb5ce4e8605da",
+          "alt": "",
+          "file": "projects/good-boy/15.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/d2d49ef2-74e2-4f58-8a71-9be6823b894f_rw_600.gif?h=928082284cd06c8ae28d979de41076f4",
+          "alt": "",
+          "file": "projects/good-boy/16.mp4",
+          "type": "video",
+          "poster": "projects/good-boy/16.poster.jpg",
+          "converted_from": "gif"
+        }
+      ],
+      "embeds": [],
+      "description": "Good Boy is an indie game in development, expected to release mid 2021.\nI've been working on it alongside the amazing Eden Shazar, Yagel Chernia & Anita Kreppel.\nMy roles in this awesome project are: producer, programmer & 3D generalist.\nHere You'll find a few recorded in-game moments, some \"making of\" materials etc.\nFor more up-to-date content and updates - follow our IG or Itch:\nhttps://www.instagram.com/goodboy_game/\nhttps://goodboyindiegame.itch.io/",
+      "links": [
+        "https://goodboyindiegame.itch.io/",
+        "https://www.instagram.com/goodboy_game/"
+      ]
+    },
+    {
+      "slug": "frame-jam-2019",
+      "title": "FRAME JAM 2019",
+      "year": "2020",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c4bd90a1-b36a-40f9-9ff3-2897b64da1e0_rwc_130x0x338x338x338.gif?h=15c9150ab8433ff2e19b14a5a9e088f5",
+        "file": "projects/frame-jam-2019/cover.mp4",
+        "type": "video",
+        "poster": "projects/frame-jam-2019/cover.poster.jpg",
+        "converted_from": "gif"
+      },
+      "images": [],
+      "embeds": [
+        "https://player.vimeo.com/video/457309203"
+      ],
+      "description": "\"Inside the Nostrill\" - A film created within 36 hours as part of the Animation Marathon \"Frame Jam\"\norganized by Ilai Perez and Ben Molina, sponsored by Gravity Studio.\nThe team:\n>>\nHarti\n: 3D Art & Animation, Compositing\n>>\nYael Reisfeld Ildis\n2D Animator\n>>\nANIMOshe\nStoryboard, 2D Animator\n>>\nShalev Ben Elya\nStop Motion Animator\n>>\nCarmin Bittermann\nSound Design\n>>\nYoel Simhovitch\nConcept, Storyboard,\n3D Animation",
+      "links": [
+        "http://portfolio.syoels.com/",
+        "https://animoshe.wixsite.com/animoshe",
+        "https://carminebitt.wixsite.com/carmin-bit",
+        "https://idoharti.com",
+        "https://www.yaelreisfeld.com/"
+      ]
+    },
+    {
+      "slug": "bird-god",
+      "title": "THE BIRD GOD",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c995a750-fa41-4be1-a8ff-baad4a7be92f_rwc_328x0x1080x1080x1080.png?h=26dcc7db549ada750c36b44137e2280d",
+        "file": "projects/bird-god/cover.png"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/6f427416-c403-4bd3-9408-dcf87f47230a_rw_1200.gif?h=3dd54014d766d3f7b2d8b2b34ad5d201",
+          "alt": "",
+          "file": "projects/bird-god/01.mp4",
+          "type": "video",
+          "poster": "projects/bird-god/01.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/52f9fb32-98ed-439b-90b4-fb6a1eacea59_rw_1200.gif?h=2f73d22bc86aa1edef03b090b413db18",
+          "alt": "",
+          "file": "projects/bird-god/02.mp4",
+          "type": "video",
+          "poster": "projects/bird-god/02.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/fef74661-d403-4801-8a51-483543cb1002_rw_1200.gif?h=fc952e43ac26ae04573b9450c3e21dc1",
+          "alt": "",
+          "file": "projects/bird-god/03.mp4",
+          "type": "video",
+          "poster": "projects/bird-god/03.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/41bf182d-69be-4dda-b3f2-b2d121a160bb_rw_1200.gif?h=2ae4243a4ce7cf506b985dba5625f8e6",
+          "alt": "",
+          "file": "projects/bird-god/04.mp4",
+          "type": "video",
+          "poster": "projects/bird-god/04.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/3fb52d00-be30-4f4a-b178-bea3f95c53ed_rw_1200.gif?h=64498100bbccc75a7a028d0692d525d8",
+          "alt": "",
+          "file": "projects/bird-god/05.mp4",
+          "type": "video",
+          "poster": "projects/bird-god/05.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/77c1e7de-f05a-4606-a36f-ea132a9ea2a8_rw_1920.png?h=2c2c231fe787903bcd70a37f3af2507a",
+          "alt": "",
+          "file": "projects/bird-god/06.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/b7550e45-dc12-4eb0-a17e-f8b5a214c6d8_rw_3840.png?h=7bd89e8f2259f01f47b434b4c9de2830",
+          "alt": "",
+          "file": "projects/bird-god/07.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/78521650-9d21-4928-ab70-20f9a79882a1_rw_1920.jpg?h=e29e2b74aa5d30d35d1aaa11dbae3df8",
+          "alt": "",
+          "file": "projects/bird-god/08.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/7e719eab-43a0-48aa-940c-8b98668c8b65_rw_3840.png?h=9391d472ce83b87688063b9c8e37970d",
+          "alt": "",
+          "file": "projects/bird-god/09.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/f9300ea1-306f-4d76-8830-117fcfcfb938_rw_3840.png?h=aba55eba840bcb0c89f17803195430b4",
+          "alt": "",
+          "file": "projects/bird-god/10.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/5b976058-ecc6-46b5-8d17-eb68cfe565d0_rw_1920.png?h=6887d69ff36332eee6eca7471143b0a8",
+          "alt": "",
+          "file": "projects/bird-god/11.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/335c8630-9094-46b2-a19e-086bfa7e24e9_rw_1920.png?h=22380f8a28813d5b4a7546e19bc75810",
+          "alt": "",
+          "file": "projects/bird-god/12.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/25af43bd-cfe8-4e07-8a6b-fabb883fec41_rw_1920.png?h=ec3065aae7d7bdb2b0ce6e535d6e7418",
+          "alt": "",
+          "file": "projects/bird-god/13.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/7b92ebe1-cc6b-466c-bcf9-5cca3fab3128_rw_1920.png?h=652e3d56bdcf2b1784403a2dd92b2187",
+          "alt": "",
+          "file": "projects/bird-god/14.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ca90a120-e4d3-4d60-bc7b-64e3db221204_rw_1920.png?h=6b1d9f27a14767f4ec8d3199dd59a3b4",
+          "alt": "",
+          "file": "projects/bird-god/15.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/8e14ae98-be84-40d8-ad91-2eced557ca5a_rw_1920.png?h=3a5cfd828a8d0fa39f1c2e34a92059bb",
+          "alt": "",
+          "file": "projects/bird-god/16.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/9e511c8a-face-4bf8-bb4a-992e155f15ee_rw_1200.png?h=cc1af8c228d20df3c6ba08b040c581cb",
+          "alt": "",
+          "file": "projects/bird-god/17.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/5031519d-31b5-43c7-9d8e-d99bfcc09bf2_rw_1920.png?h=1fe111f1e7819d8b39f8d671f687f45a",
+          "alt": "",
+          "file": "projects/bird-god/18.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/e49f37b3-9040-4b0f-bc41-4f6ed2886319_rw_1200.png?h=2b8d82185c79af68f22e012ed4011ef9",
+          "alt": "",
+          "file": "projects/bird-god/19.png"
+        }
+      ],
+      "embeds": [],
+      "description": "Some shots & pre-production files for my 3rd year 3D animated short - \"The Bird God\" - made alongside the incredible\nNadia Kal\n.",
+      "links": [
+        "https://www.linkedin.com/in/nadiakal/"
+      ]
+    },
+    {
+      "slug": "portex",
+      "title": "PORTEX",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/04b3e006-5520-4464-81af-35d5dc3c2b24_rwc_67x0x331x331x331.gif?h=bdd584be1f7c512dfbb21fe264ea121c",
+        "file": "projects/portex/cover.mp4",
+        "type": "video",
+        "poster": "projects/portex/cover.poster.jpg",
+        "converted_from": "gif"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c8444539-e47b-4e73-9124-13fd59a45a64_rw_1920.jpg?h=4320d76e4eb8abc66ceab415e2fd0c3e",
+          "alt": "",
+          "file": "projects/portex/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/103006bc-f52c-4887-834d-a967f5488e2b_rw_1920.png?h=ad7eaea970fe1ffe68661f8423d4a5be",
+          "alt": "",
+          "file": "projects/portex/02.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/f762318e-946d-42db-8b8e-656087d962ab_rw_1920.JPG?h=e228424bddb7917320ce45464a0f655d",
+          "alt": "",
+          "file": "projects/portex/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ec78b6a5-7abf-46da-8fdb-352642e9de7d_rw_1920.JPG?h=e63e22df6177db0c2f52244085ac1b3d",
+          "alt": "",
+          "file": "projects/portex/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/f504b0dd-16c8-41a9-bfe8-8145e55d669a_rw_1920.JPG?h=9088855090e25f16f1983fb3f26f9edf",
+          "alt": "",
+          "file": "projects/portex/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/65d8f482-7874-4b51-b0ee-6d240bf53a6f_rw_3840.jpg?h=5351374ed29ae26660ebc516a0a70722",
+          "alt": "",
+          "file": "projects/portex/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/20c1340c-049a-4743-8c55-c9106c174f6b_rw_1920.jpg?h=39b4ae118661959bbe2fe860b7754a41",
+          "alt": "",
+          "file": "projects/portex/07.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/6672f439-07e9-40e1-8993-5580e25a9419_rw_1920.jpg?h=aff71c68445c6eb141362b267b036ab7",
+          "alt": "",
+          "file": "projects/portex/08.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/86058e07-63b5-4a9b-924d-3c30076b54e8_rw_1920.jpg?h=41d0785cb25e2533387a89b61f47cc6b",
+          "alt": "",
+          "file": "projects/portex/09.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c6d7d0da-0e8c-4b03-ac15-a058a5ffcc77_rw_1920.jpg?h=0da3f8b2a276b7607d514c0dea04d414",
+          "alt": "",
+          "file": "projects/portex/10.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/990a1d23-b4d5-4f0d-abb9-61f6075cfaad_rw_1920.png?h=454f9a689b8a1e32f732276a1c8d1ef7",
+          "alt": "",
+          "file": "projects/portex/11.png"
+        }
+      ],
+      "embeds": [
+        "https://www.youtube.com/embed/8M4_3MDigvg"
+      ],
+      "description": "Two 3 meters high light installations, activated whenever someone passes through them. The gates involve visual & audio content, and were presented at the \"Southern Lights\" festival @ Be'er Sheva 2018",
+      "links": []
+    },
+    {
+      "slug": "whack-that-yam",
+      "title": "Whack That Yam!",
+      "year": "2022",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/de3e052c-74f2-466b-932c-37bc7324a53e_rwc_289x0x600x600x600.png?h=4660d988891806ccf3c95f319d72f5fc",
+        "file": "projects/whack-that-yam/cover.png"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/2715c075-ea79-42a7-8d56-618e41b14963_rw_1920.jpg?h=e89c94c615dcdf3a24bea744e5f703c3",
+          "alt": "",
+          "file": "projects/whack-that-yam/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/31f3c42f-587f-4b1e-9bb2-31b8e7daa183_rw_1200.png?h=0b0acc50758d185867d09820778364eb",
+          "alt": "",
+          "file": "projects/whack-that-yam/02.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ec2a76ec-0197-4658-8132-b7b837b5efd4_rw_3840.jpg?h=d6ed13fb5d3d6a745c053d202a3961d0",
+          "alt": "",
+          "file": "projects/whack-that-yam/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/aeef307d-d90f-4330-b9e9-001fc6c3be9a_rw_3840.jpg?h=73c49816dea8eb7b439b53c9d6c518b0",
+          "alt": "",
+          "file": "projects/whack-that-yam/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c7e33d3b-d5b2-4d73-a6e3-f1f8dc55ce56_rw_1920.png?h=38fbfaa99d5a05db620f18a97a6f1947",
+          "alt": "",
+          "file": "projects/whack-that-yam/05.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/6c9b1894-705d-4d90-87f5-a4d40c428eee_rw_3840.jpg?h=224c9b877b9ba2fb68a20cab56b77fb5",
+          "alt": "",
+          "file": "projects/whack-that-yam/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c90b26b5-a597-4e34-b203-082342ceb468_rw_1920.png?h=8588c99952e904813086d6d7ba382092",
+          "alt": "",
+          "file": "projects/whack-that-yam/07.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/28214123-136b-43b8-bb28-7d8a44b98c2a_rw_1920.png?h=0e0b41846a3bf979a5dd227b1d63e56e",
+          "alt": "",
+          "file": "projects/whack-that-yam/08.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/aae33d64-047e-4671-9544-5fe610ab7b0c_rw_1920.png?h=70717d902af5af2914b1cf57bc1f57aa",
+          "alt": "",
+          "file": "projects/whack-that-yam/09.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/98e8290d-3264-4c96-a090-cf7dcd9ebefb_rw_1920.png?h=1477eee42e355a457d91860cd66b05a5",
+          "alt": "",
+          "file": "projects/whack-that-yam/10.png"
+        }
+      ],
+      "embeds": [
+        "https://itch.io/embed/1910244"
+      ],
+      "description": "Whack That Yam\nis a stop-motion Whack'em-all game where you play a yam farmer whose yams have come to life and are determined to escape their garden bed and make a jump for it to escape the cliff-top garden!\nYour goal is simple: Whack as many yams as possible! By whacking a yam, you are rooting it back into the ground, causing it to sprout new yams, which you will have to stop escaping.\nThe entire game is made of real stop-motion assets -\nEach frame was 3d-scanned individually, and all animations in the game are set to run at exactly 12 fps in perfect sync.\nCredits:\nArt:\nAvishai Simhovitch\n,\nNoam Sabbag Dar\n>>>  Dev:\nOmer Zadock\n, Me :)",
+      "links": [
+        "https://omer-zadok.itch.io/",
+        "https://www.instagram.com/avishaisimcho/",
+        "https://www.instagram.com/noamsbg/"
+      ]
+    },
+    {
+      "slug": "mobzarella",
+      "title": "MOBZARELLA",
+      "year": "2022",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/52faaea9-ab58-4929-bbd7-4465afc6fa71_rwc_130x0x338x338x338.gif?h=9b885d86f5ecb3c2b02101b3be7188ab",
+        "file": "projects/mobzarella/cover.mp4",
+        "type": "video",
+        "poster": "projects/mobzarella/cover.poster.jpg",
+        "converted_from": "gif"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/08d0d057-6e9b-4ff8-ac9a-176af58621a2_rw_600.gif?h=049eed337b6d25a5dadb7fb94d9d7c61",
+          "alt": "Screen recording",
+          "file": "projects/mobzarella/01.mp4",
+          "type": "video",
+          "poster": "projects/mobzarella/01.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/20f39d43-1efb-4c14-97e6-885ae81d5c68_rw_1920.png?h=b16970816d04fcc77f7038036d865c17",
+          "alt": "Game start screen",
+          "file": "projects/mobzarella/02.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/af5ff2dc-8640-4631-ad47-b76e80497466_rw_1920.jpeg?h=b0941d498bf80ef2b837b496ff01002b",
+          "alt": "Scanned in Meshroom and cleaned-up",
+          "file": "projects/mobzarella/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/b56b5578-3c17-4fdf-b61b-69539b76a0ec_rw_1920.jpeg?h=a9ad56d383e1840bffa013fee6d99ca3",
+          "alt": "Improvised 3D Video capture device",
+          "file": "projects/mobzarella/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/dcaf6140-209e-4f2a-9950-df02477858b3_rw_1920.jpeg?h=5e2402cc28463d425f94237118132684",
+          "alt": "Real life models!",
+          "file": "projects/mobzarella/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/40d461fc-6195-4cbd-8110-22ce95b041bd_rw_1920.jpeg?h=9899980a3a988f348a4b08ef2db97fef",
+          "alt": "Early ideas",
+          "file": "projects/mobzarella/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/213853a5-43b1-4f53-9640-3c78241763f3_rw_1200.jpeg?h=22dba485b4281e6f2a5d50373298881d",
+          "alt": "Ketchupinni family poster",
+          "file": "projects/mobzarella/07.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/fd15f3cb-0e51-4db1-b076-a7b5a2e16ff2_rw_1200.jpeg?h=6fd26d5d7b3260e45b4c235e2234b60c",
+          "alt": "Mayonelli family poster",
+          "file": "projects/mobzarella/08.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/cb139c3d-693e-4110-b6a5-6df3fab44214_rw_1920.png?h=4a4fe5c0614fe3f4b935395d6ae3fb7a",
+          "alt": "Screen capture",
+          "file": "projects/mobzarella/09.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/28ed3453-e740-4c6f-b77e-caebde9fc576_rw_1920.jpeg?h=645b48441e94747ae63f7f7c41dd2591",
+          "alt": "Cardboard houses!",
+          "file": "projects/mobzarella/10.jpg"
+        }
+      ],
+      "embeds": [
+        "https://itch.io/embed/1374819?linkback=true"
+      ],
+      "description": "** Update **: We made it into\nthe official GGJ world wide summary\n! Hooray :)\nMobzarella\nis a 3D scan based game - All characters and buildings are actual real-life models scanned and put into the game!\nYou live in an Italian neighborhood controlled by two mafia families: The Ketchupinni's and the Mayonelli's. You got in trouble with both families, and since they each own a family Pizzeria, they both agreed to let you post Pizza flyers in order to pay your monthly debt.\nCredits:\nArt:\nAvishai Simhovitch\n,\nYair Fam\n>>>   Dev:\nOmer Zadock\n, Me   >>>   3D Scans: Nave, Me",
+      "links": [
+        "https://globalgamejam.org/news/you-made-it-thanks-another-unforgettable-year-global-game-jam",
+        "https://omer-zadok.itch.io/",
+        "https://www.instagram.com/avishaisimcho/",
+        "https://www.instagram.com/yairfam/"
+      ]
+    },
+    {
+      "slug": "hamilchik",
+      "title": "HAMILCHIK",
+      "year": "2021",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/5b6d2e2d-b05b-47b6-b61e-5d6d0c7e1cbd_rwc_342x0x954x954x954.png?h=2fbc8ea66380262aa9804f87987083a4",
+        "file": "projects/hamilchik/cover.png"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/2874a7e5-0d2c-43fe-806a-22ac55a135da_rw_600.gif?h=f89ce35b016a8e7848072bf66ec66af1",
+          "alt": "",
+          "file": "projects/hamilchik/01.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/01.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/710f88f2-76b3-4cec-9978-a5745bfd4e43_rw_600.gif?h=b4a84ac5db4eb516d075a56a4367641c",
+          "alt": "",
+          "file": "projects/hamilchik/02.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/02.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/98fc476a-b27d-44b7-b1dc-c81b48dc2ea8_rw_600.gif?h=212962e054c1156f8da3e028470d3b2c",
+          "alt": "",
+          "file": "projects/hamilchik/03.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/03.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/e36ad3b0-f720-455e-8f1f-86614b7683ad_rw_600.gif?h=9f095f573afa293cd5d24ca4a4b638eb",
+          "alt": "",
+          "file": "projects/hamilchik/04.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/04.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/21c14bfb-00a2-4b99-834e-224621898a5b_rw_600.gif?h=53db566bbad200d08c247f1f75f54665",
+          "alt": "",
+          "file": "projects/hamilchik/05.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/05.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/214600d6-ce03-4201-b7a0-95cad5ad440a_rw_600.gif?h=659411da4fc3da8ef21257f4389bd0f9",
+          "alt": "",
+          "file": "projects/hamilchik/06.mp4",
+          "type": "video",
+          "poster": "projects/hamilchik/06.poster.jpg",
+          "converted_from": "gif"
+        }
+      ],
+      "embeds": [],
+      "description": "A wedding video we created for our friend's big day. Used AE's Joysticks'N'Sliders plugin for Ben's\nface rig, and mixed media for the body acting and environment.",
+      "links": []
+    },
+    {
+      "slug": "drawings-on-planes",
+      "title": "DRAWINGS IN PLANES",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/be881209-5bb9-4774-b104-3edb47812050_carw_1x1x5120.jpg?h=f73a2b3e4f6997776dd3022ba7e41c39",
+        "file": "projects/drawings-on-planes/cover.jpg"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/be881209-5bb9-4774-b104-3edb47812050_rw_1200.jpg?h=d9b2a01f578000846d1194868ff6ff4f",
+          "alt": "",
+          "file": "projects/drawings-on-planes/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/2353a2cc-bdd9-4809-a562-743ece805f46_rw_1200.jpg?h=5a9499acbc8b87c4be58208421bd6169",
+          "alt": "",
+          "file": "projects/drawings-on-planes/02.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/85b90c64-c0d5-4173-bb77-1d90e78120b6_rw_600.jpg?h=a0b86b4225da9f9b840569b0627ecb50",
+          "alt": "",
+          "file": "projects/drawings-on-planes/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/79d41531-58a1-4298-9eb5-3ac4e036872a_rw_600.jpg?h=f7fdc0699a3b44d40e597333851c0e65",
+          "alt": "",
+          "file": "projects/drawings-on-planes/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/5ef3d2ba-9ef9-4f9e-b2b7-cf4ee4f5fe17_rw_600.jpg?h=2296c050297771f530b1646233bd894e",
+          "alt": "",
+          "file": "projects/drawings-on-planes/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/617144c5-fa37-42cd-84a5-c39cb094ad12_rw_600.jpg?h=6c9d6cb03341def91c00256654a1a174",
+          "alt": "",
+          "file": "projects/drawings-on-planes/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/12465220-2726-4e4a-a5db-f8e7ed445562_rw_600.jpg?h=b0c01cbe4a63d0b957cd7e66c65801f4",
+          "alt": "",
+          "file": "projects/drawings-on-planes/07.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c870f77d-12b5-4cb5-9d25-192722b36788_rw_1920.jpg?h=348a3a906f6eae20bf72467cb6ba59cb",
+          "alt": "",
+          "file": "projects/drawings-on-planes/08.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/32677f64-7827-4ffb-9ba8-000ab9b5559c_rw_1920.jpg?h=7002788fdf67175dd76a4c55a5cf883f",
+          "alt": "",
+          "file": "projects/drawings-on-planes/09.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/b754c1ec-117c-4768-a98c-44c3cb13c9d8_rw_1920.jpg?h=03f102e25b6267da19411a3b17b16c1d",
+          "alt": "",
+          "file": "projects/drawings-on-planes/10.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/59e6529e-9129-4991-94f5-2e5220c38866_rw_1920.jpg?h=d5e9f449e42acd5fe9fd97e40cf6e58c",
+          "alt": "",
+          "file": "projects/drawings-on-planes/11.jpg"
+        }
+      ],
+      "embeds": [],
+      "description": "Drawings made on top of magazines in various airplanes 2016 - 2017",
+      "links": []
+    },
+    {
+      "slug": "learning-houdini",
+      "title": "LEARNING HOUDINI",
+      "year": "2020",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ae8f87b4-7dd2-4bf4-aa6c-feddcf6c89ac_rwc_122x0x354x354x354.gif?h=fea3b1b9cc14d1d9fbbbb38e10c40bff",
+        "file": "projects/learning-houdini/cover.mp4",
+        "type": "video",
+        "poster": "projects/learning-houdini/cover.poster.jpg",
+        "converted_from": "gif"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/82fe1771-5efa-465c-b66e-388b6181ab58_rw_1920.jpeg?h=48653400f909ee635230de976498541e",
+          "alt": "",
+          "file": "projects/learning-houdini/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/e9c40478-51f3-4fcb-be86-f0dbf0e039a4_rw_1920.jpeg?h=c472e8552c6d7500dff852f469b6d0df",
+          "alt": "",
+          "file": "projects/learning-houdini/02.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/765c2f8d-0af9-4fb5-a642-a76c4a92d925_rw_600.gif?h=4f39726ae28fa1f5086f64914298e5cf",
+          "alt": "",
+          "file": "projects/learning-houdini/03.mp4",
+          "type": "video",
+          "poster": "projects/learning-houdini/03.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/95b375d7-dc6b-4896-8184-74700b93d0cd_rw_1200.jpg?h=f8eaa647e41831c9e02f740d708454ea",
+          "alt": "",
+          "file": "projects/learning-houdini/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/b2a2edd8-0579-43f6-9498-05f43e910f5e_rw_1200.jpg?h=4f95831ba29e7562fa0674ab2a624bbc",
+          "alt": "",
+          "file": "projects/learning-houdini/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/4b8ae38e-bbd8-4734-9c66-42fa41a18bb1_rw_600.gif?h=9e173518da3c875dbe718667a4e49ab8",
+          "alt": "",
+          "file": "projects/learning-houdini/06.mp4",
+          "type": "video",
+          "poster": "projects/learning-houdini/06.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/47481408-8229-4159-bc34-bdb63d7c0f69_rw_600.gif?h=788cae8b6db7a8e99aadbc0af9145ddd",
+          "alt": "",
+          "file": "projects/learning-houdini/07.mp4",
+          "type": "video",
+          "poster": "projects/learning-houdini/07.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/9859492d-cea9-4523-b086-497e4d4e6ca5_rw_600.gif?h=cfb639bf57546edbda34b0115407c4a3",
+          "alt": "",
+          "file": "projects/learning-houdini/08.mp4",
+          "type": "video",
+          "poster": "projects/learning-houdini/08.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/23f88454-805c-4f86-bbd0-645a0617179d_rw_600.gif?h=a272fa45af4ae8a131e9e8d8c0ae8ba6",
+          "alt": "",
+          "file": "projects/learning-houdini/09.mp4",
+          "type": "video",
+          "poster": "projects/learning-houdini/09.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/e8ba645d-ecf5-4da9-b384-b21de13bd0bb_rw_1920.jpeg?h=6f1f92e90141b871baafd62fa83f43c7",
+          "alt": "",
+          "file": "projects/learning-houdini/10.jpg"
+        }
+      ],
+      "embeds": [],
+      "description": "On my free time I have recently started playing around with SideFX Houdini",
+      "links": []
+    },
+    {
+      "slug": "nevermind",
+      "title": "NEVERMIND",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c6bf435e-8389-4441-b6cc-8fc0ab4f3299_carw_1x1x5120.jpeg?h=2ae8d575aa1b55de171b22cc6995fd53",
+        "file": "projects/nevermind/cover.jpg"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/2342f945-b4a6-4e01-a030-1a8a0427dc1d_rw_1920.jpeg?h=2b23c1cdebbff1b4f5999231d15138ea",
+          "alt": "",
+          "file": "projects/nevermind/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/f52424ae-d98f-46e5-8d8f-0104bd610d8d_rw_1920.jpeg?h=03279f42b86e082eecfa6682ac23c758",
+          "alt": "",
+          "file": "projects/nevermind/02.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ce92b063-c78f-43e7-9586-569971eaaa37_rw_1920.jpeg?h=654962c8b57f5b9226c8c57b69546e1a",
+          "alt": "",
+          "file": "projects/nevermind/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/17c44462-edfd-47b6-9c81-790e7ae59046_rw_1920.jpeg?h=60453a222742940059615e09cf898cb3",
+          "alt": "",
+          "file": "projects/nevermind/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/19c0b817-1ff1-4bb8-84fb-cc0f8b6ed53c_rw_1920.jpeg?h=7cf5a9ccd7829b04190c4470befcbde0",
+          "alt": "",
+          "file": "projects/nevermind/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/765248fb-4d25-496b-8594-0438199422e6_rw_1920.jpeg?h=c59370b1356f071f1c7bb03085aff5cc",
+          "alt": "",
+          "file": "projects/nevermind/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/1578531c-6a7c-42c3-9976-d60f0e9bba5d_rw_1920.jpeg?h=13d0c4aeec51a724dbb65302b9d037e1",
+          "alt": "",
+          "file": "projects/nevermind/07.jpg"
+        }
+      ],
+      "embeds": [
+        "https://itch.io/embed/230441"
+      ],
+      "description": "A stop-motion mini-game developed along with 3 amazing team members (Avishai Simhovitch, Roi Milo, Noam Sabbag) @ Global Game Jam 2018",
+      "links": []
+    },
+    {
+      "slug": "sketchbook",
+      "title": "SKETCHBOOK",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/4eec820e-a39a-4b15-a385-a3a41e643086_rwc_9x173x434x434x434.jpg?h=58b3eb3096e789a4e64453d2597d05d3",
+        "file": "projects/sketchbook/cover.jpg"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/123b6483-976f-4a95-abde-110af42f1fd4_rw_1920.JPG?h=56219071ff1af4a83de60e3794899f60",
+          "alt": "",
+          "file": "projects/sketchbook/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/d1677ebc-7553-4d28-87df-398ecc52802a_rw_1920.JPG?h=ab74a289564f4b56980e2ae7ae6b3acb",
+          "alt": "",
+          "file": "projects/sketchbook/02.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/a748eac3-3ffc-4fa5-a4f8-8026b7250b14_rw_1200.jpg?h=94a5f7230cd655c18fb43529dc650e52",
+          "alt": "",
+          "file": "projects/sketchbook/03.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/7965df61-5a96-4689-9863-fc335ceb9feb_rw_600.jpg?h=a852eb34674f4a90524c1a13b6c5fea3",
+          "alt": "",
+          "file": "projects/sketchbook/04.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/0ed97a72-e3f5-41df-a56f-43ba641ad610_rw_600.jpg?h=4e4cc6115722354191d49887a0d08878",
+          "alt": "",
+          "file": "projects/sketchbook/05.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/eee8ec09-f8d3-4d09-8836-e307e7670eb5_rw_600.jpg?h=d5e9132288bb29e07a42ce999da2f42e",
+          "alt": "",
+          "file": "projects/sketchbook/06.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ddc0dbb8-ca92-4df6-9ce7-fb8061724acc_rw_600.jpg?h=7b62219a0fb30e6303d0fb88e156cb2d",
+          "alt": "",
+          "file": "projects/sketchbook/07.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/dc01a0c6-2367-47c5-869b-19b5f2485349_rw_600.jpg?h=7b0f3d93c4cf069618df468d57893fe4",
+          "alt": "",
+          "file": "projects/sketchbook/08.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/78b9d745-054d-4619-a008-3cffa97dca4a_rw_600.jpg?h=825dd1652fc3b83919ad686daa79de35",
+          "alt": "",
+          "file": "projects/sketchbook/09.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/33932471-3212-43e1-a387-caecc4b9e085_rw_1920.jpg?h=86c7a3f34fde3abbdda120979b41e670",
+          "alt": "",
+          "file": "projects/sketchbook/10.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/62c4eab0-ad04-4fde-a97d-7e296cf1b66e_rw_1920.jpg?h=65644b6549fc4a1c94373af6a7ac042c",
+          "alt": "",
+          "file": "projects/sketchbook/11.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/153b0edb-5879-4913-9c88-cd5a68dc9d6d_rw_1920.jpg?h=ab0ba0ff1c0576d79b7bbfdde72ae28c",
+          "alt": "",
+          "file": "projects/sketchbook/12.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/5d6b84f1-0aca-4573-92ba-dfbb74358249_rw_1920.png?h=32e6918461c69a89fe23d053249a9132",
+          "alt": "",
+          "file": "projects/sketchbook/13.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/e9198c04-1a90-4d47-95ff-0970c1a33c58_rw_1920.png?h=cdbf43fbe079dd2e209a9621e2053ed3",
+          "alt": "",
+          "file": "projects/sketchbook/14.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/6228020a-62d4-4c67-88fa-d5ab7a945882_rw_1200.png?h=27587119dc1ba880272befe5b1dc0439",
+          "alt": "",
+          "file": "projects/sketchbook/15.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/bb5501ee-2535-4a05-ab36-1b4bb6f88e11_rw_1200.jpg?h=d2b5ed5bb69eb781534334a2dad9e6b9",
+          "alt": "",
+          "file": "projects/sketchbook/16.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/9b79e4e8-c09a-4b98-aeea-440ce9911b0a_rw_1920.jpg?h=3711a64c88628c93418e6f6a000aebf7",
+          "alt": "",
+          "file": "projects/sketchbook/17.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/faa9f5cf-3a6b-4a86-a543-6b08981e2f00_rw_1920.png?h=b521411565da98ed04b5a36b6c85fb72",
+          "alt": "",
+          "file": "projects/sketchbook/18.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/efe88503-d5ae-459a-98bc-226e8436efe1_rw_1920.png?h=a245f0b973f0ebff01b686b190ec1218",
+          "alt": "",
+          "file": "projects/sketchbook/19.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/eead983a-f677-4241-baa9-aea38289619a_rw_1200.jpg?h=65b1d670419199e614a87c3dc57ac53c",
+          "alt": "",
+          "file": "projects/sketchbook/20.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/27ec65c8-f5cb-4a2a-a3ec-536260d7808f_rw_600.jpg?h=420d46a55862a25c70408a2ed8941022",
+          "alt": "",
+          "file": "projects/sketchbook/21.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/fa41c812-27a7-42e1-aede-1096da230213_rw_600.png?h=9ca8379e72005ee29f28ed498610daf1",
+          "alt": "",
+          "file": "projects/sketchbook/22.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/3a2c6df7-743f-42ee-931e-3897d0126dde_rw_1920.png?h=8d10d5a0588bf23e537dbb5d01c478cf",
+          "alt": "",
+          "file": "projects/sketchbook/23.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/3a1b973c-8b03-4a98-b352-c3ef68627121_rw_1920.png?h=3e0c57e0df8a9f9b254a27837298a4f9",
+          "alt": "",
+          "file": "projects/sketchbook/24.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/40de3b9f-4dc8-455a-9828-630d670076e1_rw_1920.png?h=a2e4d9533d4fca853e02acddbe0b27c8",
+          "alt": "",
+          "file": "projects/sketchbook/25.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/47aad56b-0c2f-456f-b55c-48285fca2adf_rw_600.png?h=1c4a88529f75959cda547bc1fa1ca765",
+          "alt": "",
+          "file": "projects/sketchbook/26.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/8e82fcfe-9f2c-49e0-bd71-a9a69cf7122f_rw_1920.png?h=2f80dca23af16ddbe2e0eafe3ab86c65",
+          "alt": "",
+          "file": "projects/sketchbook/27.png"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/70cd6861-6f79-4af3-bf53-c74724d2f230_rw_1920.jpeg?h=1437d7565b489273aa7acdef4ebad779",
+          "alt": "",
+          "file": "projects/sketchbook/28.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/41ee75d4-263c-4299-a6f1-cea7a402aee8_rw_1920.jpg?h=9fe143e49e22d0d15c2ead8e4d62dffc",
+          "alt": "",
+          "file": "projects/sketchbook/29.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/22310ac8-74a2-4500-893f-4aba78803016_rw_1920.jpg?h=615bff2678f81ecef442e27000708d48",
+          "alt": "",
+          "file": "projects/sketchbook/30.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/ab468027-7067-4cd7-bd33-022fe783e92b_rw_3840.jpg?h=609d159d0565bd91cc6ba0fa4c59507e",
+          "alt": "",
+          "file": "projects/sketchbook/31.jpg"
+        }
+      ],
+      "embeds": [],
+      "description": "Various drawings & tests from my recent sketchbooks",
+      "links": []
+    },
+    {
+      "slug": "desert-jukebox",
+      "title": "DESERT JUKEBOX",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c65cea44-af11-4fdf-b701-f5409f4b696f_carw_1x1x5120.jpg?h=dbcf1ec06cd4fb1d314277998ff14a45",
+        "file": "projects/desert-jukebox/cover.jpg"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/c65cea44-af11-4fdf-b701-f5409f4b696f_rw_600.jpg?h=25db94d232fba6978262b628eb0c4bdb",
+          "alt": "",
+          "file": "projects/desert-jukebox/01.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/a0bdfd5b-a0a0-47fc-bf40-7f9519b0c863_rw_1200.jpg?h=d85939fd12e0f8bf680157fbea78b141",
+          "alt": "",
+          "file": "projects/desert-jukebox/02.jpg"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/eedcd193-c372-4e34-8f29-959c63a892f6_rw_1920.jpg?h=24ff6cd4c8f380620fd69648ce479f66",
+          "alt": "",
+          "file": "projects/desert-jukebox/03.jpg"
+        }
+      ],
+      "embeds": [],
+      "description": "Hacking an old public phone and rewiring it such that typing any year between 1900-2017 will play a random song from that year. Placed & presented in the Indie Negev festival.",
+      "links": []
+    },
+    {
+      "slug": "animation-sketches",
+      "title": "ANIMATION TESTS",
+      "year": "2018",
+      "cover": {
+        "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/b12903ce-daba-47dd-a426-769807cfd8fe_rwc_0x176x2560x2560x2560.png?h=3ddefbc0884ceab1cc40b6762d785d92",
+        "file": "projects/animation-sketches/cover.png"
+      },
+      "images": [
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/9353d997-48ed-4c94-bdd7-82db308c0656_rw_600.gif?h=0aeb532811f2736d00c731fd5857febd",
+          "alt": "",
+          "file": "projects/animation-sketches/01.mp4",
+          "type": "video",
+          "poster": "projects/animation-sketches/01.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/4479f263-c469-4d62-a8b9-ef5425a1b326_rw_1200.gif?h=74ee4918536f8216a5b563eb31e1f9de",
+          "alt": "",
+          "file": "projects/animation-sketches/02.mp4",
+          "type": "video",
+          "poster": "projects/animation-sketches/02.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/6cc5026e-febb-4801-8d22-349da6e36991_rw_1200.gif?h=77c5667e183c9e8ba644b392468ed4b6",
+          "alt": "",
+          "file": "projects/animation-sketches/03.mp4",
+          "type": "video",
+          "poster": "projects/animation-sketches/03.poster.jpg",
+          "converted_from": "gif"
+        },
+        {
+          "src": "https://cdn.myportfolio.com/12ef89886b967e1c92138e28a58e14ab/1d5f1f64-a689-4e1d-a7e0-0c878e282762_rw_1200.gif?h=f5a653bfd47f69833af3b0c52e3b8ff2",
+          "alt": "",
+          "file": "projects/animation-sketches/04.mp4",
+          "type": "video",
+          "poster": "projects/animation-sketches/04.poster.jpg",
+          "converted_from": "gif"
+        }
+      ],
+      "embeds": [
+        "https://www.youtube.com/embed/ZUKcE0vkSz4",
+        "https://www.youtube.com/embed/XFOvaNxhhI4",
+        "https://www.youtube.com/embed/_sCsvEcuXp4",
+        "https://www.youtube.com/embed/45xP4a8f1L0",
+        "https://www.youtube.com/embed/aH3XTUY_mtc",
+        "https://www.youtube.com/embed/bk9pq4deM4w",
+        "https://www.youtube.com/embed/yyvRxPE4Iz8",
+        "https://www.youtube.com/embed/GaHD3vvZpUA",
+        "https://www.youtube.com/embed/5esycU3xcrI",
+        "https://www.youtube.com/embed/gsK_JCQl7O4",
+        "https://www.youtube.com/embed/y6i0PWhesxo",
+        "https://www.youtube.com/embed/_LtTR1Ecwc4"
+      ],
+      "description": "Exercises from my Animation studies, 2016 - 2019",
+      "links": []
+    }
+  ]
+}

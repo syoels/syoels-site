@@ -1,0 +1,19 @@
+{
+  "title": "FRAME JAM 2019",
+  "year": "2020",
+  "order": 30,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/frame-jam-2019/cover.mp4"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "\"Inside the Nostrill\" - A film created within 36 hours as part of the Animation Marathon \"Frame Jam\"\n\norganized by Ilai Perez and Ben Molina, sponsored by Gravity Studio.\n\nThe team:\n\n>> [Harti](https://idoharti.com): 3D Art & Animation, Compositing\n\n>> [Yael Reisfeld Ildis](https://www.yaelreisfeld.com/) 2D Animator\n\n>> [ANIMOshe](https://animoshe.wixsite.com/animoshe) Storyboard, 2D Animator\n\n>> Shalev Ben Elya Stop Motion Animator\n\n>> [Carmin Bittermann](https://carminebitt.wixsite.com/carmin-bit) Sound Design\n\n>> [Yoel Simhovitch](http://portfolio.syoels.com/) Concept, Storyboard, 3D Animation"
+    },
+    {
+      "type": "embed",
+      "url": "https://vimeo.com/457309203"
+    }
+  ]
+}

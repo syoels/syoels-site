@@ -1,0 +1,29 @@
+{
+  "title": "DESERT JUKEBOX",
+  "year": "2018",
+  "order": 130,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/desert-jukebox/cover.jpg"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Hacking an old public phone and rewiring it such that typing any year between 1900-2017 will play a random song from that year. Placed & presented in the Indie Negev festival."
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/desert-jukebox/01.jpg"
+        },
+        {
+          "src": "/assets/projects/desert-jukebox/02.jpg"
+        },
+        {
+          "src": "/assets/projects/desert-jukebox/03.jpg"
+        }
+      ]
+    }
+  ]
+}

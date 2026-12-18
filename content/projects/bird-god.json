@@ -1,0 +1,77 @@
+{
+  "title": "THE BIRD GOD",
+  "year": "2018",
+  "order": 40,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/bird-god/cover.png"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Some shots & pre-production files for my 3rd year 3D animated short - \"The Bird God\" - made alongside the incredible [Nadia Kal](https://www.linkedin.com/in/nadiakal/)."
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/bird-god/01.mp4"
+        },
+        {
+          "src": "/assets/projects/bird-god/02.mp4"
+        },
+        {
+          "src": "/assets/projects/bird-god/03.mp4"
+        },
+        {
+          "src": "/assets/projects/bird-god/04.mp4"
+        },
+        {
+          "src": "/assets/projects/bird-god/05.mp4"
+        },
+        {
+          "src": "/assets/projects/bird-god/06.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/07.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/08.jpg"
+        },
+        {
+          "src": "/assets/projects/bird-god/09.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/10.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/11.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/12.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/13.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/14.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/15.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/16.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/17.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/18.png"
+        },
+        {
+          "src": "/assets/projects/bird-god/19.png"
+        }
+      ]
+    }
+  ]
+}

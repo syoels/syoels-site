@@ -1,0 +1,40 @@
+/* Design tokens: the first (and often only) place to touch for a restyle. */
+:root {
+  --font-display: "Jost Variable", "Futura PT", Futura, "Century Gothic", sans-serif;
+  --font-body: "Mulish Variable", "Proxima Nova", "Helvetica Neue", Arial, sans-serif;
+
+  --color-bg: #fff;
+  --color-text: #222;
+  --color-muted: #999;
+  --color-body: #8a8a8a;
+  --color-accent: #e93e3e;
+  --color-overlay: rgba(255, 255, 255, 0.94);
+  --color-lightbox: rgba(255, 255, 255, 0.97);
+
+  --sidebar-width: 300px;
+  --sidebar-pad: 75px;
+  --content-width: 760px;
+  --grid-columns: 3;
+  --grid-gap: 2px;
+  --gallery-gap: 6px;
+  --gallery-row-height: 140px;
+  --block-gap: 40px;
+
+  --size-logo: 16px;
+  --size-nav: 15px;
+  --size-subnav: 14px;
+  --size-title: 50px;
+  --size-cover-title: clamp(22px, 3.2vw, 46px);
+  --size-body: 18px;
+  --leading-body: 1.4;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);     /* confident arrivals */
+  --ease-in: cubic-bezier(.7, 0, .84, 0);      /* quick exits */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --reveal-distance: 14px;
+  --stagger: 45ms;
+}

@@ -1,0 +1,38 @@
+{
+  "title": "HAMILCHIK",
+  "year": "2021",
+  "order": 80,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/hamilchik/cover.png"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "A wedding video we created for our friend's big day. Used AE's Joysticks'N'Sliders plugin for Ben's\n\nface rig, and mixed media for the body acting and environment."
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/hamilchik/01.mp4"
+        },
+        {
+          "src": "/assets/projects/hamilchik/02.mp4"
+        },
+        {
+          "src": "/assets/projects/hamilchik/03.mp4"
+        },
+        {
+          "src": "/assets/projects/hamilchik/04.mp4"
+        },
+        {
+          "src": "/assets/projects/hamilchik/05.mp4"
+        },
+        {
+          "src": "/assets/projects/hamilchik/06.mp4"
+        }
+      ]
+    }
+  ]
+}

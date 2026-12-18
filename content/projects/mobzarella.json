@@ -1,0 +1,64 @@
+{
+  "title": "MOBZARELLA",
+  "year": "2022",
+  "order": 70,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/mobzarella/cover.mp4"
+  },
+  "blocks": [
+    {
+      "type": "embed",
+      "url": "https://itch.io/embed/1374819"
+    },
+    {
+      "type": "text",
+      "body": "\\*\\* Update \\*\\*: We made it into [the official GGJ world wide summary](https://globalgamejam.org/news/you-made-it-thanks-another-unforgettable-year-global-game-jam)! Hooray :) \n\nMobzarella is a 3D scan based game - All characters and buildings are actual real-life models scanned and put into the game!\n\nYou live in an Italian neighborhood controlled by two mafia families: The Ketchupinni's and the Mayonelli's. You got in trouble with both families, and since they each own a family Pizzeria, they both agreed to let you post Pizza flyers in order to pay your monthly debt.\n\nCredits:\n\nArt: [Avishai Simhovitch](https://www.instagram.com/avishaisimcho/), [Yair Fam](https://www.instagram.com/yairfam/)   >>>   Dev: [Omer Zadock](https://omer-zadok.itch.io/), Me   >>>   3D Scans: Nave, Me"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/mobzarella/01.mp4",
+          "alt": "Screen recording"
+        },
+        {
+          "src": "/assets/projects/mobzarella/02.png",
+          "alt": "Game start screen"
+        },
+        {
+          "src": "/assets/projects/mobzarella/03.jpg",
+          "alt": "Scanned in Meshroom and cleaned-up"
+        },
+        {
+          "src": "/assets/projects/mobzarella/04.jpg",
+          "alt": "Improvised 3D Video capture device"
+        },
+        {
+          "src": "/assets/projects/mobzarella/05.jpg",
+          "alt": "Real life models!"
+        },
+        {
+          "src": "/assets/projects/mobzarella/06.jpg",
+          "alt": "Early ideas"
+        },
+        {
+          "src": "/assets/projects/mobzarella/07.jpg",
+          "alt": "Ketchupinni family poster"
+        },
+        {
+          "src": "/assets/projects/mobzarella/08.jpg",
+          "alt": "Mayonelli family poster"
+        },
+        {
+          "src": "/assets/projects/mobzarella/09.png",
+          "alt": "Screen capture"
+        },
+        {
+          "src": "/assets/projects/mobzarella/10.jpg",
+          "alt": "Cardboard houses!"
+        }
+      ]
+    }
+  ]
+}

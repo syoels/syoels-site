@@ -1,0 +1,8 @@
+{#- One image or (silent, looping) video. Videos start playing when scrolled into view (see js/main.js). -#}
+{% macro media(m, sizes="100vw", cls="") %}
+{%- if m.type == "video" -%}
+<video class="media {{ cls }}" src="{{ m.src }}" {% if m.poster %}poster="{{ m.poster }}"{% endif %} width="{{ m.width }}" height="{{ m.height }}" muted loop playsinline preload="none" data-autoplay aria-label="{{ m.alt }}"></video>
+{%- else -%}
+<img class="media {{ cls }}" src="{{ m.src }}" width="{{ m.width }}" height="{{ m.height }}" alt="{{ m.alt }}" loading="lazy" decoding="async">
+{%- endif -%}
+{% endmacro %}

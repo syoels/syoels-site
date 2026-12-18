@@ -1,0 +1,46 @@
+{#- Block renderer: maps each content block type to a component.
+    To add a block type: add a branch here + styles in css/components.css. -#}
+{%- from "components/media.njk" import media %}
+
+{% macro renderBlock(b, site) %}
+{%- if b.type == "text" -%}
+<div class="block block--text prose">{{ b.html | safe }}</div>
+{%- elif b.type == "media" -%}
+<figure class="block block--media">
+  <a class="lightbox-link" href="{{ b.item.src }}" data-type="{{ b.item.type }}">{{ media(b.item) }}</a>
+</figure>
+{%- elif b.type == "gallery" -%}
+<div class="block block--gallery gallery" style="--avg-ar: {{ b.items | avgRatio }}">
+  {%- for m in b.items %}
+  <a class="gallery__item lightbox-link" href="{{ m.src }}" data-type="{{ m.type }}" style="--ar: {{ m.width / m.height }}">{{ media(m) }}</a>
+  {%- endfor %}
+</div>
+{%- elif b.type == "embed" -%}
+<div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
+  <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>
+</div>
+{%- elif b.type == "contact" -%}
+{#- email, social links and resume all come from content/site.json (single source) -#}
+<div class="block block--contact prose">
+  <p>{{ b.html_intro | safe }} <a href="mailto:{{ site.email }}">{{ site.email }}</a> {{ b.html_outro | safe }}</p>
+  <ul class="link-list">
+    {%- for s in site.social %}
+    <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a>{% if s.note %} - {{ s.note }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- if site.resume %}<p><a class="resume-link" href="{{ site.resume }}" download>{{ b.resume_text or "Download my resume" }}</a></p>{% endif %}
+</div>
+{%- elif b.type == "row" -%}
+<div class="block block--row">
+  {%- for c in b.children %}
+  <div class="row__cell" style="flex-grow: {{ c | ratio }}">{{ renderBlock(c, site) }}</div>
+  {%- endfor %}
+</div>
+{%- endif -%}
+{% endmacro %}
+
+{% macro renderBlocks(blocks, site) %}
+{%- for b in blocks %}
+{{ renderBlock(b, site) }}
+{%- endfor %}
+{% endmacro %}

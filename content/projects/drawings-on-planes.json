@@ -1,0 +1,53 @@
+{
+  "title": "DRAWINGS IN PLANES",
+  "year": "2018",
+  "order": 90,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/drawings-on-planes/cover.jpg"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Drawings made on top of magazines in various airplanes 2016 - 2017"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/drawings-on-planes/01.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/02.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/03.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/04.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/05.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/06.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/07.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/08.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/09.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/10.jpg"
+        },
+        {
+          "src": "/assets/projects/drawings-on-planes/11.jpg"
+        }
+      ]
+    }
+  ]
+}

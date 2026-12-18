@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = site.title + (" - " + title if title else "") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  {%- if ogImage %}<meta property="og:image" content="{{ ogImage | absoluteUrl(site.url) }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/site/favicon.png">
+  <link rel="stylesheet" href="/fonts/jost/index.css">
+  <link rel="stylesheet" href="/fonts/mulish/index.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/motion.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    {% include "components/sidebar.njk" %}
+    <main id="main" class="main">
+      {{ content | safe }}
+      {% include "components/back-to-top.njk" %}
+    </main>
+  </div>
+  {% include "components/lightbox.njk" %}
+</body>
+</html>

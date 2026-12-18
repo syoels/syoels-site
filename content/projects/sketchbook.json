@@ -1,0 +1,113 @@
+{
+  "title": "SKETCHBOOK",
+  "year": "2018",
+  "order": 120,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/sketchbook/cover.jpg"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "Various drawings & tests from my recent sketchbooks"
+    },
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "/assets/projects/sketchbook/01.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/02.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/03.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/04.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/05.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/06.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/07.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/08.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/09.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/10.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/11.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/12.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/13.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/14.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/15.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/16.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/17.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/18.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/19.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/20.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/21.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/22.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/23.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/24.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/25.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/26.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/27.png"
+        },
+        {
+          "src": "/assets/projects/sketchbook/28.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/29.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/30.jpg"
+        },
+        {
+          "src": "/assets/projects/sketchbook/31.jpg"
+        }
+      ]
+    }
+  ]
+}
