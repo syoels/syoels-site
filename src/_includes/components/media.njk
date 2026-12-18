@@ -1,9 +1,9 @@
 {#- One image or silent looping video. Images get responsive WebP via srcset when variants exist.
     Videos start playing when scrolled into view (js/main.js). -#}
-{% macro media(m, sizes="100vw", cls="", eager=false, label="") %}
+{% macro media(m, sizes="100vw", cls="", eager=false, label="", decorative=false) %}
 {%- if m.type == "video" -%}
 <video class="media {{ cls }}" src="{{ m.src }}" {% if m.poster %}poster="{{ m.poster }}"{% endif %} width="{{ m.width }}" height="{{ m.height }}" muted loop playsinline preload="{{ 'metadata' if eager else 'none' }}" data-autoplay{% if m.alt or label %} aria-label="{{ m.alt or label }}"{% else %} aria-hidden="true"{% endif %}></video>
 {%- else -%}
-<img class="media {{ cls }}" src="{{ m.src }}"{% if m.srcset %} srcset="{{ m.srcset }}" sizes="{{ sizes }}"{% endif %} width="{{ m.width }}" height="{{ m.height }}" alt="{{ m.alt or label }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{% if eager %} fetchpriority="high"{% endif %}>
+<img class="media {{ cls }}" src="{{ m.src }}"{% if m.srcset %} srcset="{{ m.srcset }}" sizes="{{ sizes }}"{% endif %} width="{{ m.width }}" height="{{ m.height }}" alt="{{ '' if decorative else (m.alt or label) }}"{% if decorative %} aria-hidden="true"{% endif %} loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{% if eager %} fetchpriority="high"{% endif %}>
 {%- endif -%}
 {% endmacro %}

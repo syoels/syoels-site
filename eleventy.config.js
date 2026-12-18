@@ -1,4 +1,5 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 // Content lives in /content (design-agnostic JSON) and /assets (media).
 // Everything under /src is presentation: swap it out for a redesign.
@@ -9,7 +10,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/robots.txt": "robots.txt", "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/bricolage-grotesque/files": "fonts/bricolage/files",
-    "node_modules/@fontsource-variable/bricolage-grotesque/standard.css": "fonts/bricolage/standard.css",
+  });
+  // Font CSS: fontsource's file with font-display "optional" (paired with a preload in <head>):
+  // the display face either renders on the first frame or not at all, so the big titles never jump (CLS).
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    const src = readFileSync("node_modules/@fontsource-variable/bricolage-grotesque/standard.css", "utf8");
+    mkdirSync(`${dir.output}/fonts/bricolage`, { recursive: true });
+    writeFileSync(`${dir.output}/fonts/bricolage/standard.css`, src.replace(/font-display:\s*swap/g, "font-display: optional"));
   });
   eleventyConfig.watchIgnores.add("assets/**");
   eleventyConfig.addWatchTarget("content/");

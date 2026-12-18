@@ -105,6 +105,7 @@ if (grid) {
     f.addEventListener("click", () => {
       const kind = f.dataset.filter;
       if (f.classList.contains("is-active")) return;
+      stopLateDrops();
       const url = new URL(location.href);
       kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
       history.pushState({ kind }, "", url);
@@ -118,6 +119,8 @@ if (grid) {
   }
   addEventListener("popstate", () => filterTo(kindFromUrl(), true));
 }
+
+let stopLateDrops = () => {};
 
 // --- the one authored moment: covers drop onto the table in held 12 fps drawings ---
 // first visit only; cards below the fold drop as they first scroll in, up to 6 in total
@@ -153,6 +156,7 @@ if (root.classList.contains("drop") && cards.length) {
       if (dropped >= 6) later.disconnect();
     }, { rootMargin: "0px 0px -10% 0px" });
     cards.filter((c) => !visible.includes(c)).forEach((c) => later.observe(c));
+    stopLateDrops = () => later.disconnect(); // a filter reflow must not trigger drops mid-morph
   }
 }
 
@@ -249,16 +253,16 @@ if (box) {
   box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) close(); });
   document.addEventListener("keydown", (e) => {
     if (box.hidden) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
     if (e.key === "Tab") { // keep focus inside the dialog
       const f = [...box.querySelectorAll("button:not([hidden]), video")];
       const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
-  });
+  }, true); // capture: native video controls must not swallow Esc / arrows / Tab
   let x0 = null;
   box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
   box.addEventListener("touchend", (e) => {

@@ -10,6 +10,10 @@
   "cover": {
     "src": "/assets/projects/good-boy/cover.png"
   },
+  "hero": {
+    "src": "/assets/projects/good-boy/07.png",
+    "alt": "Good Boy: the dog by the TV"
+  },
   "blocks": [
     {
       "type": "text",

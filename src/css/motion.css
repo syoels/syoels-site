@@ -11,8 +11,8 @@
 ::view-transition-group(*) { animation-duration: var(--dur-morph); animation-timing-function: var(--ease-out); }
 /* snapshots of different shapes (square cover → wide hero) crop instead of stretching */
 ::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
-::view-transition-old(root) { animation: vt-out 160ms var(--ease-in) both; }
-::view-transition-new(root) { animation: vt-in var(--dur-long) var(--ease-out) 60ms both; }
+::view-transition-old(root) { animation: vt-out 120ms linear both; }
+::view-transition-new(root) { animation: vt-in var(--dur-long) var(--ease-out) 90ms both; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 /* filtering is a same-page reflow: cards move, the page itself stays put */
@@ -25,13 +25,13 @@ html:active-view-transition-type(filter)::view-transition-group(*) { animation-d
 @keyframes failsafe-show { to { opacity: 1; } }
 
 /* ---------- hover & press feedback (pointer devices only, so taps never leave a stuck state) ---------- */
-.work-card__media { transition: transform 400ms var(--ease-out); }
+.work-card__media { transition: transform 400ms var(--ease-out), filter 400ms var(--ease-out); }
 .work-card__onion { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
 .work-card__title { background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; transition: background-size var(--dur-short) var(--ease-out); width: fit-content; }
 .work-card__frame { transition: transform var(--dur-micro) var(--ease-out); }
 @media (hover: hover) {
-  .work-card__link:hover .work-card__media { transform: scale(1.02); transition: transform var(--dur-hover) var(--ease-hover); }
-  .work-card__link:hover .work-card__onion { opacity: .42; transform: translate(6px, -5px); transition: opacity var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover); }
+  .work-card__link:hover .work-card__media { transform: scale(1.02); filter: brightness(1.06); transition: transform var(--dur-hover) var(--ease-hover), filter var(--dur-hover) var(--ease-hover); }
+  .work-card__link:hover .work-card__onion { opacity: .28; transform: translate(6px, -5px); transition: opacity var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover); }
   .work-card__link:hover .work-card__title { background-size: 100% 2px; }
   .next-project__link:hover .next-project__media { transform: scale(1.05); transition-duration: var(--dur-hover); }
   .lightbox-link:hover .media { transform: scale(1.02); }
