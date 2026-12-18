@@ -1,0 +1,13 @@
+{%- from "components/media.njk" import media %}
+{% macro workCard(p, i) %}
+<li class="work-card{% if i == 0 %} is-lead{% endif %}" data-kinds="{% for k in p.kinds %}{{ k.slug }} {% endfor %}" style="--n: {{ i }}; view-transition-name: card-{{ p.slug }}">
+  <a class="work-card__link" href="/{{ p.slug }}/">
+    <span class="work-card__frame" style="view-transition-name: cover-{{ p.slug }}">{{ media(p.cover, cls="work-card__media", eager=(i < 6)) }}</span>
+    <span class="work-card__caption">
+      <span class="work-card__title" style="view-transition-name: title-{{ p.slug }}">{{ p.title }}</span>
+      <span class="work-card__year">{{ p.year }}</span>
+      <span class="work-card__kinds">{% for k in p.kinds %}{{ k.label }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+    </span>
+  </a>
+</li>
+{% endmacro %}

@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <ul class="site-footer__links">
+      {%- for s in site.social %}
+      <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a></li>
+      {%- endfor %}
+    </ul>
+    <p class="site-footer__meta"><span>&copy; {{ build.year }} {{ site.name }}</span> <a href="#main">Back to top</a></p>
+  </div>
+</footer>

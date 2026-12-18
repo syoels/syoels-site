@@ -2,5 +2,7 @@
 layout: layouts/base.njk
 bodyClass: is-home
 ---
-<h1 class="visually-hidden">Works</h1>
-{% include "components/cover-grid.njk" %}
+<section class="intro">
+  <h1 class="intro__tagline"><span class="visually-hidden">{{ site.name }}: </span>{{ site.tagline | keepSlashes | safe }}</h1>
+</section>
+{% include "components/work-index.njk" %}

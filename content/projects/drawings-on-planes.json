@@ -1,6 +1,9 @@
 {
   "title": "DRAWINGS IN PLANES",
   "year": "2018",
+  "kinds": [
+    "Drawings"
+  ],
   "order": 90,
   "hidden": false,
   "cover": {

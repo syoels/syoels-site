@@ -1,6 +1,9 @@
 {
   "title": "MOBZARELLA",
   "year": "2022",
+  "kinds": [
+    "Games"
+  ],
   "order": 70,
   "hidden": false,
   "cover": {

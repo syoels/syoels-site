@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = site.title + (" - " + title if title else "") %}
+  {%- set pageTitle = site.name + " - " + (title or site.tagline) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description or site.description }}">
   <meta property="og:title" content="{{ pageTitle }}">
@@ -11,26 +11,22 @@
   <meta property="og:type" content="website">
   {%- if ogImage %}<meta property="og:image" content="{{ ogImage | absoluteUrl(site.url) }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ededea">
   <link rel="icon" href="/assets/site/favicon.png">
-  <link rel="stylesheet" href="/fonts/jost/index.css">
-  <link rel="stylesheet" href="/fonts/mulish/index.css">
-  <link rel="stylesheet" href="/css/tokens.css?v={{ build.version }}">
-  <link rel="stylesheet" href="/css/base.css?v={{ build.version }}">
-  <link rel="stylesheet" href="/css/layout.css?v={{ build.version }}">
-  <link rel="stylesheet" href="/css/components.css?v={{ build.version }}">
-  <link rel="stylesheet" href="/css/motion.css?v={{ build.version }}">
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/fonts/bricolage/standard.css">
+  {%- for f in ["tokens", "base", "layout", "components", "motion"] %}
+  <link rel="stylesheet" href="/css/{{ f }}.css?v={{ build.version }}">
+  {%- endfor %}
+  <script>(function(d){d.classList.add("js");try{if(document.currentScript&&!sessionStorage.getItem("dropped")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("drop")}catch(e){}})(document.documentElement)</script>
   <script src="/js/main.js?v={{ build.version }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="shell">
-    {% include "components/sidebar.njk" %}
-    <main id="main" class="main">
-      {{ content | safe }}
-      {% include "components/back-to-top.njk" %}
-    </main>
-  </div>
+  {% include "components/header.njk" %}
+  <main id="main" class="main">
+    {{ content | safe }}
+  </main>
+  {% include "components/footer.njk" %}
   {% include "components/lightbox.njk" %}
 </body>
 </html>

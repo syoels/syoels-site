@@ -96,13 +96,16 @@ export function block(b) {
     case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
     case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
     case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
+    case "tagline": return { ...b };
     case "contact": return { ...b, html_intro: md.renderInline(b.intro || ""), html_outro: md.renderInline(b.outro || "") };
     default: console.warn(`[content] unknown block type: ${b.type}`); return null;
   }
 }
 
+export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 export function page(p) {
-  return { ...p, cover: p.cover ? media(p.cover) : null, blocks: (p.blocks || []).map(block).filter(Boolean) };
+  return { ...p, kinds: (p.kinds || []).map((label) => ({ label, slug: slugify(label) })), cover: p.cover ? media(p.cover) : null, blocks: (p.blocks || []).map(block).filter(Boolean) };
 }
 
 export const projects = () =>

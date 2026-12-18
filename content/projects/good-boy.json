@@ -1,6 +1,9 @@
 {
   "title": "GOOD BOY",
   "year": "2020",
+  "kinds": [
+    "Games"
+  ],
   "order": 20,
   "hidden": false,
   "cover": {

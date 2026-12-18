@@ -1,6 +1,9 @@
 {
   "title": "THE BIRD GOD",
   "year": "2018",
+  "kinds": [
+    "Animation"
+  ],
   "order": 40,
   "hidden": false,
   "cover": {

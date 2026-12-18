@@ -1,19 +1,27 @@
 {
   "name": "Yoel Simhovitch",
+  "tagline": "3D applications engineer by day, animator / gamedev / tech artist by night.",
   "title": "Yoel Simhovitch - Programmer & Tech Artist",
   "description": "Portfolio of Yoel Simhovitch: 3D applications engineer, game developer, tech artist and animator.",
   "url": "https://syoels.com",
   "email": "syoels@gmail.com",
+  "resume": "/assets/files/Yoel-Simhovitch-CV.pdf",
   "nav": [
     {
-      "label": "About Me",
-      "href": "/about-me/"
+      "label": "Work",
+      "href": "/"
     },
     {
-      "label": "Works",
-      "href": "/",
-      "list": "projects"
+      "label": "About",
+      "href": "/about-me/"
     }
+  ],
+  "kinds": [
+    "Games",
+    "Animation",
+    "Tech art",
+    "Installations",
+    "Drawings"
   ],
   "social": [
     {
@@ -51,6 +59,5 @@
       "href": "https://filmfreeway.com/YoelS",
       "note": "Projects submitted for major festivals"
     }
-  ],
-  "resume": "/assets/files/Yoel-Simhovitch-CV.pdf"
+  ]
 }

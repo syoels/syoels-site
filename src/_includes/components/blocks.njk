@@ -19,13 +19,16 @@
 <div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
   <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>
 </div>
+{%- elif b.type == "tagline" -%}
+{#- the tagline itself lives in content/site.json -#}
+<p class="block block--tagline lead">{{ b.intro }} {{ site.tagline | keepSlashes | safe }}</p>
 {%- elif b.type == "contact" -%}
-{#- email, social links and resume all come from content/site.json (single source) -#}
+{#- email, profiles and resume all come from content/site.json (single source) -#}
 <div class="block block--contact prose">
   <p>{{ b.html_intro | safe }} <a href="mailto:{{ site.email }}">{{ site.email }}</a> {{ b.html_outro | safe }}</p>
   <ul class="link-list">
     {%- for s in site.social %}
-    <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a>{% if s.note %} - {{ s.note }}{% endif %}</li>
+    <li><a href="{{ s.href }}" target="_blank" rel="noopener">{{ s.label }}</a><span>{{ s.note }}</span></li>
     {%- endfor %}
   </ul>
   {%- if site.resume %}<p><a class="resume-link" href="{{ site.resume }}" download>{{ b.resume_text or "Download my resume" }}</a></p>{% endif %}

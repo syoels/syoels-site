@@ -1,6 +1,9 @@
 {
   "title": "LEARNING HOUDINI",
   "year": "2020",
+  "kinds": [
+    "Tech art"
+  ],
   "order": 100,
   "hidden": false,
   "cover": {

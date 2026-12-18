@@ -1,6 +1,9 @@
 {
   "title": "Whack That Yam!",
   "year": "2022",
+  "kinds": [
+    "Games"
+  ],
   "order": 60,
   "hidden": false,
   "cover": {

@@ -1,0 +1,14 @@
+{%- from "components/work-card.njk" import workCard %}
+<section class="work" aria-label="Work">
+  <div class="filters" role="group" aria-label="Filter by discipline">
+    <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter__count">{{ projects.length }}</span></button>
+    {%- for k in kinds %}
+    <button class="filter" type="button" data-filter="{{ k.slug }}" aria-pressed="false">{{ k.label }} <span class="filter__count">{{ k.count }}</span></button>
+    {%- endfor %}
+  </div>
+  <ul class="work-grid">
+    {%- for p in projects %}
+    {{ workCard(p, loop.index0) }}
+    {%- endfor %}
+  </ul>
+</section>

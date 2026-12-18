@@ -1,6 +1,9 @@
 {
   "title": "FRAME JAM 2019",
   "year": "2020",
+  "kinds": [
+    "Animation"
+  ],
   "order": 30,
   "hidden": false,
   "cover": {

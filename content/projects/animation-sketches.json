@@ -1,6 +1,9 @@
 {
   "title": "ANIMATION TESTS",
   "year": "2018",
+  "kinds": [
+    "Animation"
+  ],
   "order": 140,
   "hidden": false,
   "cover": {

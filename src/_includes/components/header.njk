@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="logo" href="/" aria-label="{{ site.name }}, home"><span aria-hidden="true">{% for word in site.name.split(" ") %}<span class="logo__word">{% for ch in word | list %}<span class="logo__char">{{ ch }}</span>{% endfor %}</span>{% if not loop.last %} {% endif %}{% endfor %}</span></a>
+  <nav class="site-nav" aria-label="Main">
+    {%- for item in site.nav %}
+    {%- set active = (page.url == item.href) or (item.href == "/" and bodyClass == "is-project") %}
+    <a class="site-nav__link{% if active %} is-active{% endif %}" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+    {%- if site.resume %}<a class="site-nav__link" href="{{ site.resume }}" download>Resume</a>{% endif %}
+  </nav>
+</header>

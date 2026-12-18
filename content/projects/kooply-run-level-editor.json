@@ -1,6 +1,9 @@
 {
   "title": "Kooply Run Level Editor",
   "year": "2022-2026",
+  "kinds": [
+    "Tech art"
+  ],
   "order": 10,
   "hidden": false,
   "cover": {

@@ -1,6 +1,9 @@
 {
   "title": "SKETCHBOOK",
   "year": "2018",
+  "kinds": [
+    "Drawings"
+  ],
   "order": 120,
   "hidden": false,
   "cover": {

@@ -8,10 +8,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ assets: "assets" });
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/robots.txt": "robots.txt", "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({
-    "node_modules/@fontsource-variable/jost/files": "fonts/jost/files",
-    "node_modules/@fontsource-variable/jost/index.css": "fonts/jost/index.css",
-    "node_modules/@fontsource-variable/mulish/files": "fonts/mulish/files",
-    "node_modules/@fontsource-variable/mulish/index.css": "fonts/mulish/index.css",
+    "node_modules/@fontsource-variable/bricolage-grotesque/files": "fonts/bricolage/files",
+    "node_modules/@fontsource-variable/bricolage-grotesque/standard.css": "fonts/bricolage/standard.css",
   });
   eleventyConfig.watchIgnores.add("assets/**");
   eleventyConfig.addWatchTarget("content/");
@@ -29,6 +27,11 @@ export default function (eleventyConfig) {
     return 1;
   });
   eleventyConfig.addFilter("avgRatio", (items) => (items.reduce((s, m) => s + m.width / m.height, 0) / items.length).toFixed(3));
+  // "a / b": keep the slash with the word before it so a line never starts with "/"
+  eleventyConfig.addFilter("keepSlashes", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ \/ /g, "&nbsp;/ "));
+  eleventyConfig.addFilter("without", (arr, item) => (arr || []).filter((x) => x !== item));
+  eleventyConfig.addFilter("ofType", (blocks, type) => (blocks || []).filter((b) => b.type === type));
+  eleventyConfig.addFilter("notOfType", (blocks, type) => (blocks || []).filter((b) => b.type !== type));
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
 
   // OFFLINE=1: rewrite root-relative URLs to relative ones so _site/*.html opens straight from disk.

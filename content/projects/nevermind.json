@@ -1,6 +1,9 @@
 {
   "title": "NEVERMIND",
   "year": "2018",
+  "kinds": [
+    "Games"
+  ],
   "order": 110,
   "hidden": false,
   "cover": {

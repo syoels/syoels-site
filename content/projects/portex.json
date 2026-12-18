@@ -1,6 +1,9 @@
 {
   "title": "PORTEX",
   "year": "2018",
+  "kinds": [
+    "Installations"
+  ],
   "order": 50,
   "hidden": false,
   "cover": {
