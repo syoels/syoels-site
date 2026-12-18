@@ -129,6 +129,7 @@
 }
 .lightbox[hidden] { display: none; }
 .lightbox__stage { margin: 0; height: 100dvh; display: grid; place-items: center; padding: 56px 0; }
+.lightbox__stage video.media { cursor: pointer; }
 .lightbox__stage .media { max-width: 100%; max-height: calc(100dvh - 112px); width: auto; height: auto; object-fit: contain; }
 .lightbox button { color: var(--ink-3); transition: color var(--dur-short); }
 .lightbox button:hover { color: var(--ink); }

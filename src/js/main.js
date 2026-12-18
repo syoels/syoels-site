@@ -201,7 +201,9 @@ function render(dir = 0) {
   let el;
   if (link.dataset.type === "video") {
     el = document.createElement("video");
-    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: !motionPaused(), playsInline: true, controls: true });
+    // silent loops: no native controls (they swallow Esc/arrows for keyboard users); click or Space pauses
+    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: !motionPaused(), playsInline: true, tabIndex: -1 });
+    el.addEventListener("click", (e) => { e.stopPropagation(); el.paused ? el.play() : el.pause(); });
   } else {
     el = document.createElement("img");
     const img = link.querySelector("img");
@@ -256,8 +258,12 @@ if (box) {
     if (e.key === "Escape") { e.preventDefault(); close(); }
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === " " && document.activeElement?.tagName !== "BUTTON") {
+      const v = stage.querySelector("video");
+      if (v) { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+    }
     if (e.key === "Tab") { // keep focus inside the dialog
-      const f = [...box.querySelectorAll("button:not([hidden]), video")];
+      const f = [...box.querySelectorAll("button:not([hidden])")];
       const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
