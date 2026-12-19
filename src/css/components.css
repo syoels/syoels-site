@@ -3,8 +3,9 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   gap: var(--grid-gap);
+  padding: var(--grid-pad);
 }
-.cover-card { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #eee; }
+.cover-card { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
 
 .cover-card__media { width: 100%; height: 100%; object-fit: cover; }
 .cover-card__info {

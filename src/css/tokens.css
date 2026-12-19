@@ -15,7 +15,8 @@
   --sidebar-pad: 75px;
   --content-width: 760px;
   --grid-columns: 3;
-  --grid-gap: 2px;
+  --grid-gap: clamp(4px, .45vw, 6px);   /* white space between covers */
+  --grid-pad: clamp(6px, .9vw, 13px);   /* white frame around the whole grid */
   --gallery-gap: 6px;
   --gallery-row-height: 140px;
   --block-gap: 40px;
