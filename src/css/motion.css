@@ -33,7 +33,7 @@ html:active-view-transition-type(filter)::view-transition-group(*) { animation-d
   .work-card__link:hover .work-card__media { transform: scale(1.02); filter: brightness(1.06); transition: transform var(--dur-hover) var(--ease-hover), filter var(--dur-hover) var(--ease-hover); }
   .work-card__link:hover .work-card__onion { opacity: .28; transform: translate(6px, -5px); transition: opacity var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover); }
   .work-card__link:hover .work-card__title { background-size: 100% 2px; }
-  .next-project__link:hover .next-project__media { transform: scale(1.05); transition-duration: var(--dur-hover); }
+  .next-project__link:hover .next-project__media { transform: scale(1.06); transition-duration: var(--dur-hover); }
   .lightbox-link:hover .media { transform: scale(1.02); }
 }
 .work-card__link:focus-visible .work-card__title { background-size: 100% 2px; }

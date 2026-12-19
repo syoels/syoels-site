@@ -37,6 +37,9 @@ export default function (eleventyConfig) {
   // "a / b": keep the slash with the word before it so a line never starts with "/"
   eleventyConfig.addFilter("keepSlashes", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ \/ /g, "&nbsp;/ "));
   eleventyConfig.addFilter("without", (arr, item) => (arr || []).filter((x) => x !== item));
+  // "A | B | C": render the pipes as quiet separators (hidden from screen readers)
+  eleventyConfig.addFilter("separators", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .split(/\s*\|\s*/).map((part) => `<span class="tag">${part}</span>`).join('<span class="sep" aria-hidden="true"> | </span>'));
   eleventyConfig.addFilter("ofType", (blocks, type) => (blocks || []).filter((b) => b.type === type));
   eleventyConfig.addFilter("notOfType", (blocks, type) => (blocks || []).filter((b) => b.type !== type));
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);

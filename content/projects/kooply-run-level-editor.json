@@ -2,16 +2,17 @@
   "title": "Kooply Run Level Editor",
   "year": "2022–2026",
   "kinds": [
-    "Tech art"
+    "Games"
   ],
   "order": 10,
   "hidden": false,
+  "featured": true,
   "cover": {
     "src": "/assets/projects/kooply-run-level-editor/cover.jpg"
   },
   "hero": {
-    "src": "/assets/projects/kooply-run-level-editor/09.mp4",
-    "alt": "Level rebuild VFX in the editor"
+    "src": "/assets/projects/kooply-run-level-editor/cover.jpg",
+    "alt": "Kooply Run level editor"
   },
   "blocks": [
     {
@@ -56,15 +57,21 @@
       ]
     },
     {
-      "type": "gallery",
-      "items": [
+      "type": "row",
+      "children": [
         {
-          "src": "/assets/projects/kooply-run-level-editor/09.mp4",
-          "alt": "Level rebuild VFX (editor view)"
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/kooply-run-level-editor/09.mp4",
+            "alt": "Level rebuild VFX (editor view)"
+          }
         },
         {
-          "src": "/assets/projects/kooply-run-level-editor/10.mp4",
-          "alt": "Level rebuild VFX (in game)"
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/kooply-run-level-editor/10.mp4",
+            "alt": "Level rebuild VFX (in game)"
+          }
         }
       ]
     },

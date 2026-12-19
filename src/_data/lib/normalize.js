@@ -144,7 +144,7 @@ export function page(p) {
   const onionSrc = pool.find((m) => (!cover || m.src !== cover.src) && (m.type === "image" || m.poster));
   const onion = onionSrc ? (onionSrc.type === "image" ? onionSrc : { ...onionSrc, type: "image", src: onionSrc.poster, srcset: undefined }) : null;
   return {
-    ...p, cover, hero: hero || cover, heroIsCover: !hero, onion,
+    ...p, cover, hero: hero || cover, heroIsCover: !hero || (cover && hero.src === cover.src), onion,
     blocks: hero ? withoutMedia(blocks, hero.src) : blocks,
     kinds: (p.kinds || []).map((label) => ({ label, slug: slugify(label) })),
   };

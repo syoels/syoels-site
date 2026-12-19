@@ -12,7 +12,9 @@
   {%- if ogImage %}<meta property="og:image" content="{{ ogImage | absoluteUrl(site.url) }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ededea">
-  <link rel="icon" href="/assets/site/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/site/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/site/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage/files/bricolage-grotesque-latin-standard-normal.woff2">
   <link rel="stylesheet" href="/fonts/bricolage/standard.css">
   {%- for f in ["tokens", "base", "layout", "components", "motion"] %}
