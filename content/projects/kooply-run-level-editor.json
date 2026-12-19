@@ -8,9 +8,6 @@
   "hidden": false,
   "featured": true,
   "cover": {
-    "src": "/assets/projects/kooply-run-level-editor/cover.jpg"
-  },
-  "hero": {
     "src": "/assets/projects/kooply-run-level-editor/cover.jpg",
     "alt": "Kooply Run level editor"
   },

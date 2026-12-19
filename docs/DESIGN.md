@@ -47,7 +47,7 @@ centred project column, justified galleries.
 ### 2.1 Changes since (Dec 2026)
 
 - Tagline "Game Development | Algorithms | 3D Applications | Animation" under the name in the sidebar (from `site.json`).
-- The featured project (Kooply Run) leads the cover grid at double size.
+- The featured project (Kooply Run) comes first in the cover grid; all cells are the same size.
 - Project pages end with "Back To Works" on the left and a compact "Next project" link on the right.
 - Body text darkened to `#6e6e6e` (was ~3.5:1 contrast, now above 4.5:1).
 - Favicon: "YS" in dark grey.
