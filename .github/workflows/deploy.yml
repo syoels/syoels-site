@@ -25,11 +25,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
       - run: npm ci
-      # base_path is "" with a custom domain, "/syoels-site" on syoels.github.io/syoels-site
-      - run: npm run build -- --pathprefix="${{ steps.pages.outputs.base_path }}/"
+      # The site lives at the root of https://syoels.com (custom domain), so no path prefix.
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
