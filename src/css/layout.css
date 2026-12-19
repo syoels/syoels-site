@@ -78,8 +78,6 @@
 .page-footer { text-align: center; padding: 64px 0 48px; }
 .back-to-top { color: var(--color-muted); font-size: 16px; transition: color .2s; }
 .back-to-top:hover { color: var(--color-text); }
-.motion-toggle { display: block; margin: 14px auto 0; font-size: 13px; color: var(--color-muted); }
-.motion-toggle:hover { color: var(--color-text); }
 .is-home .page-footer { padding-top: 40px; }
 
 /* ---- small screens ---- */

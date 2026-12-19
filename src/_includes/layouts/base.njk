@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/css/layout.css?v={{ build.version }}">
   <link rel="stylesheet" href="/css/components.css?v={{ build.version }}">
   <link rel="stylesheet" href="/css/motion.css?v={{ build.version }}">
-  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("motion")==="paused")d.classList.add("motion-paused")}catch(e){}})(document.documentElement)</script>
+  <script>document.documentElement.classList.add("js")</script>
   <script src="/js/main.js?v={{ build.version }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">

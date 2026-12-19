@@ -51,7 +51,7 @@ centred project column, justified galleries.
 - Project pages end with "Back To Works" on the left and a compact "Next project" link on the right.
 - Body text darkened to `#6e6e6e` (was ~3.5:1 contrast, now above 4.5:1).
 - Favicon: "YS" in dark grey.
-- Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener); and a "Pause animations" control in the footer.
+- Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener).
 
 ### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)
 

@@ -13,38 +13,19 @@ toggle?.addEventListener("click", () => {
 // --- silent looping videos (converted GIFs): play only while on screen, never while motion is paused ---
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
-const motionPaused = () => root.classList.contains("motion-paused");
 const videos = [...document.querySelectorAll("video[data-autoplay]")];
 const onScreen = new Set();
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
-      if (e.isIntersecting && !reduceMotion && !motionPaused()) e.target.play().catch(() => {});
+      if (e.isIntersecting && !reduceMotion) e.target.play().catch(() => {});
       else e.target.pause();
     }
   }, { rootMargin: "200px 0px" });
   videos.forEach((v) => io.observe(v));
 }
 if (reduceMotion) videos.forEach((v) => (v.controls = true));
-
-// --- "Pause animations" (WCAG 2.2.2): stops every loop and the idle wobble; remembered per browser ---
-const motionToggle = document.querySelector(".motion-toggle");
-if (motionToggle) {
-  const sync = () => {
-    motionToggle.setAttribute("aria-pressed", String(motionPaused()));
-    motionToggle.textContent = motionPaused() ? "Play animations" : "Pause animations";
-  };
-  motionToggle.hidden = false;
-  sync();
-  motionToggle.addEventListener("click", () => {
-    const paused = !motionPaused();
-    root.classList.toggle("motion-paused", paused);
-    try { paused ? localStorage.setItem("motion", "paused") : localStorage.removeItem("motion"); } catch (e) {}
-    videos.forEach((v) => (paused || !onScreen.has(v) ? v.pause() : v.play().catch(() => {})));
-    sync();
-  });
-}
 
 // --- lightbox: modal (page behind is inert, Tab stays inside), Esc/arrows always work, focus returns to the opener ---
 const box = document.querySelector(".lightbox");
@@ -64,7 +45,7 @@ function render(dir = 0) {
   if (link.dataset.type === "video") {
     // silent loops: no native controls (they swallow Esc/arrows for keyboard users); click or Space pauses
     el = document.createElement("video");
-    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: !motionPaused(), playsInline: true, tabIndex: -1 });
+    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: true, playsInline: true, tabIndex: -1 });
     el.addEventListener("click", (e) => { e.stopPropagation(); el.paused ? el.play() : el.pause(); });
   } else {
     el = document.createElement("img");
@@ -170,7 +151,7 @@ if (covers.length && !reduceMotion) {
   let nudges = 0; // at most 3 per page view (WCAG 2.2.2)
   const tick = () => {
     const idle = performance.now() - lastInput > 4500;
-    if (idle && !document.hidden && !motionPaused()) {
+    if (idle && !document.hidden) {
       const inView = covers.filter((c) => {
         const r = c.getBoundingClientRect();
         return r.top >= 0 && r.bottom <= innerHeight && !c.matches(":hover");
