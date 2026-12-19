@@ -9,8 +9,12 @@
       }
     },
     {
+      "type": "tagline",
+      "intro": "Hi! I'm Yoel Simhovitch."
+    },
+    {
       "type": "text",
-      "body": "Hi!\n\nI'm Yoel Simhovitch, a 3D applications engineer by day, and an animator / gamedev / tech artist by night.\n\nThese days I'm building interactive map editing & simulation tools at Mobileye. Before that I spent 4 years at Kooply as a senior game dev, leading the team behind the [Kooply Run level editor](/kooply-run-level-editor/) - 3D creation tools on mobile, for over 10M monthly players. I also teach an intro to gamedev course for CS students at HUJI x Bezalel :)\n\nHope you enjoy [my work](/)!"
+      "body": "These days I'm building interactive map editing & simulation tools at Mobileye. Before that I spent 4 years at Kooply as a senior game dev, leading the team behind the [Kooply Run level editor](/kooply-run-level-editor/) - 3D creation tools on mobile, for over 10M monthly players. I also teach an intro to gamedev course for CS students at HUJI x Bezalel :)\n\nHope you enjoy [my work](/)!"
     },
     {
       "type": "contact",

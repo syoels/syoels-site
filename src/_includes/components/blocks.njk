@@ -19,6 +19,12 @@
 <div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
   <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>
 </div>
+{%- elif b.type == "tagline" -%}
+{#- the tagline itself lives in content/site.json (also shown under the name in the sidebar) -#}
+<div class="block block--tagline prose">
+  <p>{{ b.intro }}</p>
+  <p class="about-tagline">{{ site.tagline | separators | safe }}</p>
+</div>
 {%- elif b.type == "contact" -%}
 {#- email, social links and resume all come from content/site.json (single source) -#}
 <div class="block block--contact prose">

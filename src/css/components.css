@@ -99,6 +99,11 @@
   .lightbox__nav { font-size: 40px; }
 }
 
+/* ---- tagline block (about page) ---- */
+.about-tagline { color: var(--color-text); }
+.about-tagline .tag { white-space: nowrap; }
+.about-tagline .sep { color: #bbb; }
+
 /* ---- contact block (about page) ---- */
 .link-list { list-style: none; margin: 0 0 1em; padding: 0; }
 .link-list li + li { margin-top: .15em; }
