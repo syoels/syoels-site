@@ -73,7 +73,7 @@
 
 .back-to-top span { display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
 .back-to-top:hover span { transform: translateY(-4px); }
-.page-back a:active, .resume-link:active { transform: translateY(1px); }
+.page-back__link:active, .resume-link:active { transform: translateY(1px); }
 
 /* occasional attention grabber: an idle cover does a tiny stop-motion wobble (JS adds .nudge) */
 .cover-card.nudge .cover-card__frame { animation: nudge 420ms steps(1) 1; }

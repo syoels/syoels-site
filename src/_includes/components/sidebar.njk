@@ -7,6 +7,7 @@
     </button>
   </div>
   <nav id="site-nav" class="site-nav" aria-label="Main">
+    {%- if site.tagline %}<p class="site-tagline">{{ site.tagline | separators | safe }}</p>{% endif %}
     <ul>
       {%- for item in site.nav %}
       <li class="site-nav__group">

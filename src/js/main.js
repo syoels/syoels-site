@@ -10,26 +10,50 @@ toggle?.addEventListener("click", () => {
   nav.classList.toggle("is-open", open);
 });
 
-// --- silent looping videos (converted GIFs): play only while on screen ---
+// --- silent looping videos (converted GIFs): play only while on screen, never while motion is paused ---
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const videos = document.querySelectorAll("video[data-autoplay]");
-if (!reduceMotion && "IntersectionObserver" in window) {
+const root = document.documentElement;
+const motionPaused = () => root.classList.contains("motion-paused");
+const videos = [...document.querySelectorAll("video[data-autoplay]")];
+const onScreen = new Set();
+if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (e.isIntersecting) e.target.play().catch(() => {});
+      e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+      if (e.isIntersecting && !reduceMotion && !motionPaused()) e.target.play().catch(() => {});
       else e.target.pause();
     }
   }, { rootMargin: "200px 0px" });
   videos.forEach((v) => io.observe(v));
-} else {
-  videos.forEach((v) => (v.controls = true));
+}
+if (reduceMotion) videos.forEach((v) => (v.controls = true));
+
+// --- "Pause animations" (WCAG 2.2.2): stops every loop and the idle wobble; remembered per browser ---
+const motionToggle = document.querySelector(".motion-toggle");
+if (motionToggle) {
+  const sync = () => {
+    motionToggle.setAttribute("aria-pressed", String(motionPaused()));
+    motionToggle.textContent = motionPaused() ? "Play animations" : "Pause animations";
+  };
+  motionToggle.hidden = false;
+  sync();
+  motionToggle.addEventListener("click", () => {
+    const paused = !motionPaused();
+    root.classList.toggle("motion-paused", paused);
+    try { paused ? localStorage.setItem("motion", "paused") : localStorage.removeItem("motion"); } catch (e) {}
+    videos.forEach((v) => (paused || !onScreen.has(v) ? v.pause() : v.play().catch(() => {})));
+    sync();
+  });
 }
 
-// --- lightbox for gallery / media items ---
+// --- lightbox: modal (page behind is inert, Tab stays inside), Esc/arrows always work, focus returns to the opener ---
 const box = document.querySelector(".lightbox");
 const stage = box?.querySelector(".lightbox__stage");
+const count = box?.querySelector(".lightbox__count");
+const behind = () => document.querySelectorAll("body > *:not(.lightbox)");
 let group = [];
 let index = 0;
+let opener = null;
 
 function render(dir = 0) {
   const link = group[index];
@@ -38,35 +62,42 @@ function render(dir = 0) {
   stage.classList.toggle("from-left", dir < 0);
   let el;
   if (link.dataset.type === "video") {
+    // silent loops: no native controls (they swallow Esc/arrows for keyboard users); click or Space pauses
     el = document.createElement("video");
-    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+    Object.assign(el, { src: link.href, muted: true, loop: true, autoplay: !motionPaused(), playsInline: true, tabIndex: -1 });
+    el.addEventListener("click", (e) => { e.stopPropagation(); el.paused ? el.play() : el.pause(); });
   } else {
     el = document.createElement("img");
+    const img = link.querySelector("img");
     el.src = link.href;
-    el.alt = link.querySelector("img")?.alt || "";
+    if (img?.srcset) { el.srcset = img.srcset; el.sizes = "100vw"; }
+    el.alt = img?.alt || "";
   }
   el.className = "media";
   stage.append(el);
   const multi = group.length > 1;
   box.querySelector(".lightbox__prev").hidden = !multi;
   box.querySelector(".lightbox__next").hidden = !multi;
+  if (count) count.textContent = multi ? `${index + 1} / ${group.length}` : "";
 }
 function open(link) {
-  // navigate within the whole page so arrows walk through every image on it
+  opener = link;
   group = [...document.querySelectorAll(".page-blocks .lightbox-link")].filter((a) => getComputedStyle(a).pointerEvents !== "none");
   index = Math.max(0, group.indexOf(link));
   render();
   box.classList.add("is-opening");
   box.hidden = false;
+  behind().forEach((el) => (el.inert = true));
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("is-opening")));
   document.body.style.overflow = "hidden";
   box.querySelector(".lightbox__close").focus();
 }
 function close() {
-  box.hidden = true;
-  stage.replaceChildren();
+  box.classList.add("is-closing");
+  setTimeout(() => { box.hidden = true; box.classList.remove("is-closing"); stage.replaceChildren(); }, reduceMotion ? 0 : 160);
+  behind().forEach((el) => (el.inert = false));
   document.body.style.overflow = "";
-  group[index]?.focus();
+  opener?.focus();
 }
 const step = (d) => { index = (index + d + group.length) % group.length; render(d); };
 
@@ -83,10 +114,20 @@ if (box) {
   box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) close(); });
   document.addEventListener("keydown", (e) => {
     if (box.hidden) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
-  });
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === " " && document.activeElement?.tagName !== "BUTTON") {
+      const v = stage.querySelector("video");
+      if (v) { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+    }
+    if (e.key === "Tab") {
+      const f = [...box.querySelectorAll("button:not([hidden])")];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  }, true);
   let x0 = null;
   box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
   box.addEventListener("touchend", (e) => {
@@ -99,7 +140,7 @@ if (box) {
 
 // --- reveal on scroll: elements that enter together stagger (capped), each reveals once ---
 const revealTargets = document.querySelectorAll(
-  ".cover-card, .page-title, .page-blocks > .block:not(.block--gallery), .gallery__item, .page-back, .resume-link"
+  ".cover-card, .page-title, .page-blocks > .block:not(.block--gallery), .gallery__item, .page-end, .resume-link"
 );
 if ("IntersectionObserver" in window) {
   const ro = new IntersectionObserver((entries) => {
@@ -125,20 +166,22 @@ if (covers.length && !reduceMotion) {
   let lastInput = performance.now();
   ["pointermove", "scroll", "keydown", "touchstart"].forEach((t) =>
     addEventListener(t, () => (lastInput = performance.now()), { passive: true }));
+  let nudges = 0; // at most 3 per page view (WCAG 2.2.2)
   const tick = () => {
     const idle = performance.now() - lastInput > 4500;
-    if (idle && !document.hidden) {
+    if (idle && !document.hidden && !motionPaused()) {
       const inView = covers.filter((c) => {
         const r = c.getBoundingClientRect();
         return r.top >= 0 && r.bottom <= innerHeight && !c.matches(":hover");
       });
       const c = inView[Math.floor(Math.random() * inView.length)];
       if (c) {
+        nudges++;
         c.classList.add("nudge");
         c.addEventListener("animationend", () => c.classList.remove("nudge"), { once: true });
       }
     }
-    setTimeout(tick, 7000 + Math.random() * 5000);
+    if (nudges < 3) setTimeout(tick, 7000 + Math.random() * 5000);
   };
   setTimeout(tick, 6000);
 }

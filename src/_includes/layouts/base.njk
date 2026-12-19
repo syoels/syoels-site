@@ -11,7 +11,9 @@
   <meta property="og:type" content="website">
   {%- if ogImage %}<meta property="og:image" content="{{ ogImage | absoluteUrl(site.url) }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/assets/site/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/site/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/site/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts/jost/index.css">
   <link rel="stylesheet" href="/fonts/mulish/index.css">
   <link rel="stylesheet" href="/css/tokens.css?v={{ build.version }}">
@@ -19,7 +21,7 @@
   <link rel="stylesheet" href="/css/layout.css?v={{ build.version }}">
   <link rel="stylesheet" href="/css/components.css?v={{ build.version }}">
   <link rel="stylesheet" href="/css/motion.css?v={{ build.version }}">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("motion")==="paused")d.classList.add("motion-paused")}catch(e){}})(document.documentElement)</script>
   <script src="/js/main.js?v={{ build.version }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">

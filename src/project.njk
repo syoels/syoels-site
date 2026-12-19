@@ -10,4 +10,12 @@ eleventyComputed:
   title: "{{ entry.title }}"
   ogImage: "{{ entry.cover.poster or entry.cover.src }}"
 ---
-<nav class="page-back"><a href="/">Back To Works</a></nav>
+{%- from "components/media.njk" import media %}
+{%- set next = projects[(pagination.pageNumber + 1) % projects.length] %}
+<nav class="page-end" aria-label="More work">
+  <a class="page-back__link" href="/">Back To Works</a>
+  <a class="next-project" href="/{{ next.slug }}/">
+    <span class="next-project__text"><span class="next-project__label">Next project</span><span class="next-project__title">{{ next.title }}</span></span>
+    <span class="next-project__frame">{{ media(next.cover, sizes="80px", cls="next-project__media") }}</span>
+  </a>
+</nav>

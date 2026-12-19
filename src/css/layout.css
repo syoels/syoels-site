@@ -21,6 +21,9 @@
   padding-top: 8px;
 }
 .menu-toggle { display: none; }
+.site-tagline { margin: 10px 0 0; max-width: 15em; font-size: 13px; line-height: 1.5; color: var(--color-muted); }
+.site-tagline .tag { white-space: nowrap; }
+.site-tagline .sep { color: #ccc; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav__group { margin-top: 26px; }
 .site-nav__link {
@@ -56,17 +59,27 @@
   color: var(--color-text);
 }
 .page-blocks > * + * { margin-top: var(--block-gap); }
-.page-back { margin-top: 56px; text-align: center; }
-.page-back a {
+.page-end { margin-top: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.page-back__link {
   display: inline-block; padding: 12px 26px; border: 1px solid currentColor;
   font-family: var(--font-display); font-size: 15px; text-transform: uppercase; letter-spacing: .04em;
   color: var(--color-text); transition: background .2s, color .2s;
 }
-.page-back a:hover { background: var(--color-text); color: var(--color-bg); }
+.page-back__link:hover { background: var(--color-text); color: var(--color-bg); }
+.next-project { display: flex; align-items: center; gap: 14px; margin-left: auto; text-align: right; }
+.next-project__text { display: flex; flex-direction: column; gap: 2px; }
+.next-project__label { font-size: 13px; color: var(--color-muted); }
+.next-project__title { font-family: var(--font-display); font-size: 18px; text-transform: uppercase; color: var(--color-text); transition: color .2s; }
+.next-project:hover .next-project__title { color: var(--color-accent); }
+.next-project__frame { width: 72px; aspect-ratio: 1; overflow: hidden; background: #eee; flex: none; }
+.next-project__media { width: 100%; height: 100%; object-fit: cover; transition: transform 650ms var(--ease-out); }
+.next-project:hover .next-project__media { transform: scale(1.06); }
 
 .page-footer { text-align: center; padding: 64px 0 48px; }
 .back-to-top { color: var(--color-muted); font-size: 16px; transition: color .2s; }
 .back-to-top:hover { color: var(--color-text); }
+.motion-toggle { display: block; margin: 14px auto 0; font-size: 13px; color: var(--color-muted); }
+.motion-toggle:hover { color: var(--color-text); }
 .is-home .page-footer { padding-top: 40px; }
 
 /* ---- small screens ---- */

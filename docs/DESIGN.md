@@ -23,38 +23,43 @@ the artifact leads and chrome recedes." Every other decision follows from that:
 - Copy is in Yoel's own voice: casual, short sentences, "by day / by night", ":)", dashes for asides.
   Don't polish it into marketing copy.
 
-## 2. Visual system: "Light table" (Dec 2026 overhaul)
+## 2. Visual system (current)
 
-**Idea:** the site is an animator's light table. Neutral paper ground, ink type, one red pencil for interaction.
-The work is the loudest thing; the animator shows through in a few precise moves: frame-stepped motion,
-an onion-skin hover, and a peg-bar mark.
+Inherited from the Adobe Portfolio site for parity: white ground, left sidebar, edge-to-edge 3-column cover grid,
+centred project column, justified galleries.
 
-| Role | Token | Value |
+| Role | Value | Notes |
 |---|---|---|
-| Ground (paper) | `--paper` | `#ededea` |
-| Raised surface | `--sheet` | `#f6f6f4` |
-| Headings, primary text (ink) | `--ink` | `#161616` |
-| Body copy | `--ink-2` | `#3d3d3b` (~9:1) |
-| Meta, captions | `--ink-3` | `#636360` (~5:1) |
-| Hairlines | `--rule` | `#cdcdc8` |
-| Control outlines | `--control` | `#9a9a95` (3:1, WCAG 1.4.11) |
-| Red pencil: links, active state, focus, hover marks **only** | `--red` | `#c42b2b` (~5:1) |
-| Behind loading media | `--media-bg` | `#dcdcd7` |
+| Ground | `#fff` | sources prefer a tinted neutral over pure white; candidate for the redesign |
+| Text / headings | `#222` | |
+| Body copy | `#8a8a8a` | **check contrast:** about 3.5:1 on white, below the 4.5:1 floor for body text (impeccable, huashu). Darken to around `#6b6b6b` |
+| Muted (nav, meta) | `#999` | fine for large/secondary text only |
+| Accent (links) | `#e93e3e` | the single accent; used for links only. Keep it to one job |
+| Display face | Jost (stand-in for Futura PT) | uppercase titles, nav |
+| Body face | Mulish (stand-in for Proxima Nova) | 18px / 1.4 |
 
-**Type:** one variable family, Bricolage Grotesque (self-hosted, `font-display: optional` plus a preload, so no layout shift).
-- *Display:* weight 760, width 78%, uppercase, line-height around .88. Used for the name, project titles, the closing tile and the next-project title.
-- *Text:* the same family at normal width. Body is 18px/1.55 with a 62ch measure; meta is 14px with tabular numerals.
-- Chrome (nav, filters, labels) is deliberately sentence case. Only titles are uppercase.
+**Typography rules worth adopting** (huashu typography, impeccable typeset/craft-floor):
+- Body measure 65–75 characters (the 760px column at 18px is about 85: slightly long; tighten to `65ch` on text blocks).
+- A deliberate type scale (1.25 or 1.333 ratio), no more than five steps.
+- `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs.
+- More space above a heading than below it.
 
-**Signature elements**
-- **Peg bar** (round–slot–round, ink, red on hover) beside the logo: the registration bar animators punch their paper for.
-- **Onion skin:** on hover a pale ghost of the project's next frame shows through the cover, offset 6/−5px, like the drawing underneath on a light table.
-- **Stop-motion timing:** signature motion runs in held 12fps frames (`--frame: 83ms`).
+### 2.1 Changes since (Dec 2026)
 
-**Pages**
-- *Home:* the name in display type, the tagline, discipline filters, then the work grid. The featured project leads at 2×2; a closing "About me" tile fills the last row.
-- *Project:* title and meta, with the intro text beside them; a full-width hero (the project's own media, deduped from its gallery); then galleries, embeds and text; then a "Next project" band.
-- *About:* circular portrait and text; profiles as a ruled list; a resume button.
+- Tagline "Game Development | Algorithms | 3D Applications | Animation" under the name in the sidebar (from `site.json`).
+- The featured project (Kooply Run) leads the cover grid at double size.
+- Project pages end with "Back To Works" on the left and a compact "Next project" link on the right.
+- Body text darkened to `#6e6e6e` (was ~3.5:1 contrast, now above 4.5:1).
+- Favicon: "YS" in dark grey.
+- Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener); and a "Pause animations" control in the footer.
+
+### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)
+
+A full redesign was tried: top nav, discipline filters, condensed display type, onion-skin hover, cover-to-hero page morph,
+and stop-motion entrance. Two reviewers rated it well, but **Yoel preferred this original design**, so it was reverted
+(see git tag `pre-overhaul` and the commits after it). What still applies from it: the content fixes, the performance
+and accessibility work listed above, and the lesson that he prefers this calm sidebar-and-grid look to a louder, more
+"designed" identity.
 
 ## 3. Layout rules
 
@@ -97,36 +102,40 @@ an onion-skin hover, and a peg-bar mark.
 
 | Token | Value | Use |
 |---|---|---|
-| `--ease-out` | `cubic-bezier(.16, 1, .3, 1)` | arrivals, morphs |
+| `--ease-out` | `cubic-bezier(.16, 1, .3, 1)` | arrivals (expo-out, the common recommendation across huashu, impeccable, hallmark) |
 | `--ease-in` | `cubic-bezier(.7, 0, .84, 0)` | exits |
-| `--ease-hover` | `cubic-bezier(.25, .46, .45, .94)` | the slow hover (expo-out made 650ms *feel* fast) |
-| `--dur-micro` / `--dur-short` / `--dur-long` | 120 / 220 / 420ms | press / hover and menus / reveals and lightbox |
-| `--dur-morph` | 520ms | cover → hero page morph |
-| `--dur-hover` | 650ms in (400ms out) | work-grid hover (owner preference) |
-| `--frame` | 83ms | one drawing at 12fps; stop-motion effects use `steps(1)` holds on this grid |
+| `--dur-micro` | 120ms | press, colour change |
+| `--dur-short` | 220ms | hover, menus, page-out |
+| `--dur-long` | 420ms | reveals, page-in, lightbox |
+| `--dur-hover` | 650ms | works-grid hover (owner preference: slower and softer) |
+| `--stagger` | 45ms | between items revealed together, capped at 6 |
+| `--reveal-distance` | 14px | rise distance for reveals |
 
-### 4.3 What the site does
+### 4.3 What the site does today
 
-| Effect | Job | Notes |
+| Effect | Job | Verdict against the sources |
 |---|---|---|
-| **Drop onto the table:** covers fall into place in 4 held 12fps drawings, staggered on the frame grid | the page's one authored moment | first visit per session only; up to 6 cards, including ones scrolled into view; never during a filter |
-| **Cover → hero morph** (cross-document View Transition) | continuity | exactly one element is named `project-cover` (set on click in `js/vt.js`); going back morphs into the card; under reduced motion it's a crossfade in place |
-| Cover "lands" in 2 held frames after the morph | juice | only when arriving from the grid |
-| **Filter reflow** (same-document View Transition, type `filter`) | continuity | page doesn't fade, only cards move; URL `?kind=`, Back works, live region announces the count |
-| Chip label boils once when picked | feedback with personality | 3 frames |
-| **Onion-skin hover** plus a 1.02 push-in and a red title underline | feedback, and the light-table idea made literal | pointer devices only |
-| Logo letters boil, peg bar turns red | personality | hover only |
-| Idle nudge on a visible cover | occasional attention grabber (owner request) | at most 3 per page, only when idle, off when motion is paused |
-| Lightbox fade and directional slide | continuity | modal: background inert, Tab trapped, Esc and arrows always work, focus returns to the opener |
-| Silent loops play only on screen | performance | footer "Pause animations" stops all loops and nudges (WCAG 2.2.2) |
-| **Removed in the overhaul:** fade-up on every block, title morph, resume "pop" | | they were generic or broke under review |
+| Cross-page View Transition; card title morphs into the page heading | continuity | ✅ the use case research actually supports |
+| Cover grid wipes in (clip) with a settling zoom, staggered | the page's one authored moment | ✅ |
+| Works-grid hover: slow push-in, translucent info card | feedback | ✅ (tuned per owner preference) |
+| Every block and gallery item fades up on scroll on project pages | pacing | ⚠️ exactly the "fade-up on every section" tell. **Recommendation:** keep the reveal only for the first screen of a page, or only for galleries, and let text appear instantly |
+| Nav underline draws from the left | feedback | ✅ |
+| Logo letters "boil" at 12fps on hover | personality: a stop-motion nod to the animation work | ✅ one memorable detail ("one detail that could only have been put there by this person": open-design anti-slop) |
+| Idle cover wobble every 7–12s | occasional attention grabber (owner request) | ⚠️ acceptable as one-shot and intermittent; keep it rare, off under reduced motion, never on project pages |
+| Resume link "pop" on arrival | emphasis | ⚠️ borderline decoration; candidate to remove |
+| Lightbox fade and directional slide | continuity | ✅ |
+| Silent videos play only while on screen | performance | ✅ |
 
-### 4.4 Ideas not yet done
+### 4.4 Ideas worth trying (inspiration)
 
-- **Exposure-sheet project header:** a hairline table next to the title with year, role, team, tools and play links, plus a frame counter that steps at 12fps on load.
-  Needs role, team and tools facts in the content first.
-- **Scatter into order:** the first-visit drop could start from the covers thrown loosely on the table, not just dropped from above.
-- **Press on twos:** a 2-frame squash on click before the page morph.
+- **Cover → page shared element** (oil-motion pattern 03 "small window expands into the main stage"): morph the clicked cover image
+  into the top of the project page with a View Transition. It's a natural upgrade of the current title morph, and probably the strongest
+  single moment the site could have.
+- **Scatter into order** (oil-motion 05): on first load, covers start slightly rotated and offset, like prints thrown on a desk, and settle
+  into the grid. Fits a stop-motion and hand-made identity; do it once per session.
+- **Press with anticipation** (pixelfx, Emil Kowalski): buttons dip to `scale(.97)` on press and spring back with slight overshoot.
+- **Frame-step reveals** (stop-motion vocabulary): use `steps()` timing on one signature element instead of smooth tweens, so the motion
+  itself says "animator". Use it once, not everywhere.
 
 ## 5. Things never to do
 
@@ -148,11 +157,13 @@ Recorded from Yoel's own requests. These win over any rule above.
 
 - Motion: "be snappy, use ease curves, don't overdo it."
 - Works-grid hover: slower and subtler zoom; translucent, not aggressive, overlay; smaller title text.
-- Titles are uniform: every project title shows in capitals (menus, cards, pages). Navigation chrome stays sentence case on purpose.
+- Menu items are uniform: all project titles shown in capitals. (hallmark bans tracked-caps nav; this is a deliberate exception.)
+- Kooply Run is the lead project and is listed under Games, not Tech art.
+- Prefers the original sidebar design over the "Light table" overhaul.
 - Wanted: page and section transitions, scroll reveals, occasional attention grabbers, "fun juice", within the restraint above.
 - No phone number anywhere public.
 
-## 7. How to run the next redesign
+## 7. How to run the redesign
 
 A process that works, combining the sources:
 

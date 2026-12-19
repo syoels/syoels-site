@@ -29,6 +29,9 @@ export default function (eleventyConfig) {
     return 1;
   });
   eleventyConfig.addFilter("avgRatio", (items) => (items.reduce((s, m) => s + m.width / m.height, 0) / items.length).toFixed(3));
+  // "A | B | C": pipes become quiet separators (hidden from screen readers)
+  eleventyConfig.addFilter("separators", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .split(/\s*\|\s*/).map((part, i, all) => `<span class="tag">${part}${i < all.length - 1 ? '<span class="sep" aria-hidden="true">&nbsp;|</span>' : ""}</span>`).join(" "));
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
 
   // OFFLINE=1: rewrite root-relative URLs to relative ones so _site/*.html opens straight from disk.

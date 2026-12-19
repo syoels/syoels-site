@@ -1,6 +1,6 @@
 {%- from "components/cover-card.njk" import coverCard %}
 <div class="cover-grid">
   {%- for p in projects %}
-  {{ coverCard(p) }}
+  {{ coverCard(p, loop.first) }}
   {%- endfor %}
 </div>
