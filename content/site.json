@@ -8,12 +8,13 @@
   "resume": "/assets/files/Yoel-Simhovitch-CV.pdf",
   "nav": [
     {
-      "label": "Work",
-      "href": "/"
+      "label": "About Me",
+      "href": "/about-me/"
     },
     {
-      "label": "About",
-      "href": "/about-me/"
+      "label": "Works",
+      "href": "/",
+      "list": "projects"
     }
   ],
   "kinds": [

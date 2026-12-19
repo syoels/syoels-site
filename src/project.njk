@@ -1,5 +1,5 @@
 ---
-layout: layouts/base.njk
+layout: layouts/page.njk
 pagination:
   data: projects
   size: 1
@@ -10,35 +10,4 @@ eleventyComputed:
   title: "{{ entry.title }}"
   ogImage: "{{ entry.cover.poster or entry.cover.src }}"
 ---
-{%- from "components/blocks.njk" import renderBlocks %}
-{%- from "components/media.njk" import media %}
-{%- set i = pagination.pageNumber %}
-{%- set next = projects[(i + 1) % projects.length] %}
-{%- set intro = entry.blocks | ofType("text") | first %}
-<article class="project">
-  <header class="project-head">
-    <div class="project-head__title">
-      <h1 class="project-title">{{ entry.title }}</h1>
-      <p class="project-meta">
-        <span>{{ entry.year }}</span>
-        {%- for k in entry.kinds %}<a href="/?kind={{ k.slug }}">{{ k.label }}</a>{% endfor %}
-      </p>
-    </div>
-    {%- if intro %}<div class="project-intro prose">{{ intro.html | safe }}</div>{% endif %}
-  </header>
-  <figure class="project-hero{% if entry.heroIsCover %} project-hero--small{% endif %}" style="--ar: {{ entry.hero.width / entry.hero.height }}">
-    <div class="project-hero__frame" data-vt-cover="{{ entry.slug }}">{{ media(entry.hero, sizes="(max-width: 1400px) 100vw, 1360px", cls="project-hero__media", eager=true, label=entry.title) }}</div>
-  </figure>
-  <div class="project-body">
-    {{ renderBlocks(entry.blocks | without(intro), site) }}
-  </div>
-</article>
-<nav class="next-project" aria-label="Next project">
-  <a class="next-project__link" href="/{{ next.slug }}/" data-slug="{{ next.slug }}">
-    <span class="next-project__text">
-      <span class="next-project__label">Next project</span>
-      <span class="next-project__title">{{ next.title }}</span>
-    </span>
-    <span class="next-project__frame">{{ media(next.cover, sizes="96px", cls="next-project__media") }}</span>
-  </a>
-</nav>
+<nav class="page-back"><a href="/">Back To Works</a></nav>

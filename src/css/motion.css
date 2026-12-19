@@ -1,93 +1,119 @@
-/* Motion layer for "Light table". Principles: docs/DESIGN.md §4. Tokens: tokens.css.
-   One authored moment (the stop-motion drop on the home grid, once per visit); everything else is
-   continuity (cover → hero morph, filter reflow) or feedback (hover, press). No scroll fade-ups.
-   view-transition names are assigned in js/main.js only when needed, so only one cover morphs. */
+/* Motion layer. Rules of thumb (see docs/DESIGN.md):
+   - every effect has a job: continuity, feedback, or one earned moment
+   - snappy: 120-420ms, expo ease-out on enter, faster ease-in on exit
+   - content is visible without JS; reduced-motion gets opacity-only fades */
 
-/* ---------- page transitions ---------- */
+/* ---------- page transitions (cross-document View Transitions) ---------- */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-.project-hero__frame { view-transition-name: project-cover; }
-::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
-::view-transition-group(*) { animation-duration: var(--dur-morph); animation-timing-function: var(--ease-out); }
-/* snapshots of different shapes (square cover → wide hero) crop instead of stretching */
-::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
-::view-transition-old(root) { animation: vt-out 120ms linear both; }
-::view-transition-new(root) { animation: vt-in var(--dur-long) var(--ease-out) 90ms both; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
-/* filtering is a same-page reflow: cards move, the page itself stays put */
-html:active-view-transition-type(filter)::view-transition-old(root),
-html:active-view-transition-type(filter)::view-transition-new(root) { animation: none; }
-html:active-view-transition-type(filter)::view-transition-group(*) { animation-duration: var(--dur-long); }
+::view-transition-old(root) { animation: vt-out var(--dur-short) var(--ease-in) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-long) var(--ease-out) both; }
+/* project title morphs from its grid card into the page heading */
+::view-transition-group(*) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
 
-/* ---------- the authored moment: covers drop onto the table at 12 fps (JS, first visit) ---------- */
-.drop .is-home .work-card { opacity: 0; animation: failsafe-show 0s 1.8s forwards; }
-@keyframes failsafe-show { to { opacity: 1; } }
-
-/* ---------- hover & press feedback (pointer devices only, so taps never leave a stuck state) ---------- */
-.work-card__media { transition: transform 400ms var(--ease-out), filter 400ms var(--ease-out); }
-.work-card__onion { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
-.work-card__title { background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; transition: background-size var(--dur-short) var(--ease-out); width: fit-content; }
-.work-card__frame { transition: transform var(--dur-micro) var(--ease-out); }
-@media (hover: hover) {
-  .work-card__link:hover .work-card__media { transform: scale(1.02); filter: brightness(1.06); transition: transform var(--dur-hover) var(--ease-hover), filter var(--dur-hover) var(--ease-hover); }
-  .work-card__link:hover .work-card__onion { opacity: .28; transform: translate(6px, -5px); transition: opacity var(--dur-hover) var(--ease-hover), transform var(--dur-hover) var(--ease-hover); }
-  .work-card__link:hover .work-card__title { background-size: 100% 2px; }
-  .next-project__link:hover .next-project__media { transform: scale(1.06); transition-duration: var(--dur-hover); }
-  .lightbox-link:hover .media { transform: scale(1.02); }
+/* ---------- reveal on scroll (JS adds .reveal, then .is-in) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
 }
-.work-card__link:focus-visible .work-card__title { background-size: 100% 2px; }
-.work-card__link:active .work-card__frame { transform: scale(.985); }
-.next-project__media { transition: transform 400ms var(--ease-hover); }
-.lightbox-link .media { transition: transform 600ms var(--ease-hover); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+/* cover cards wipe in like a frame being exposed */
+/* (clip the inner frame, not the card: a fully clipped target never reports as intersecting) */
+.js .cover-card.reveal { transform: none; opacity: 1; }
+.js .cover-card.reveal .cover-card__frame {
+  clip-path: inset(0 0 100% 0); transform: scale(1.08);
+  transition: clip-path var(--dur-long) var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js .cover-card.reveal.is-in .cover-card__frame { clip-path: inset(0 0 0 0); transform: none; }
 
-.site-nav__link::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: var(--red);
+/* page title: letters settle in on load */
+.js .page-title.reveal { transform: none; letter-spacing: .12em; transition-property: opacity, letter-spacing; }
+.js .page-title.reveal.is-in { letter-spacing: normal; }
+
+/* ---------- hover & press feedback ---------- */
+.cover-card__frame { display: block; width: 100%; height: 100%; }
+.cover-card__frame .media { transition: transform 1200ms var(--ease-out); }
+.cover-card:hover .cover-card__frame .media { transform: scale(1.025); }
+.cover-card__info { transform: scale(.985); transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
+.cover-card:hover .cover-card__info, .cover-card:focus-visible .cover-card__info { transform: none; }
+.cover-card__year, .cover-card__title { transition: transform var(--dur-hover) var(--ease-out); transform: translateY(4px); }
+.cover-card:hover .cover-card__year, .cover-card:hover .cover-card__title,
+.cover-card:focus-visible .cover-card__year, .cover-card:focus-visible .cover-card__title { transform: none; }
+.cover-card:hover .cover-card__title { transition-delay: 40ms; }
+.cover-card:active .cover-card__info { transform: scale(.985); transition-duration: var(--dur-micro); }
+
+.gallery__item, .block--media .lightbox-link { overflow: hidden; }
+.lightbox-link .media { transition: transform 500ms var(--ease-out), opacity .2s; }
+.lightbox-link:hover .media { transform: scale(1.025); opacity: 1; }
+
+/* nav: underline draws in from the left */
+.site-nav__link, .site-nav__sublink { position: relative; }
+.site-nav__link::after, .site-nav__sublink::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out);
 }
-.site-nav__link:hover::after, .site-nav__link.is-active::after { transform: scaleX(1); }
+.site-nav a:hover::after, .site-nav a.is-active::after { transform: scaleX(1); }
 
-/* logo: hand-drawn "boil" on hover, 3 drawings cycling at 12 fps; the chips boil once when picked */
+/* logo: hand-drawn "boil" on hover, stepped like 12fps stop motion */
 .logo__word { white-space: nowrap; }
-.logo__char, .filter__label { display: inline-block; }
-.logo:hover .logo__char { animation: boil calc(var(--frame) * 3) steps(1) infinite; }
-.logo:hover .logo__char:nth-child(3n+1) { animation-delay: calc(var(--frame) * -1); }
-.logo:hover .logo__char:nth-child(3n+2) { animation-delay: calc(var(--frame) * -2); }
-.filter.boil-once .filter__label { animation: boil calc(var(--frame) * 3) steps(1) 1; }
+.logo__char { display: inline-block; }
+.logo:hover .logo__char { animation: boil 250ms steps(1) infinite; }
+.logo:hover .logo__char:nth-child(3n+1) { animation-delay: -80ms; }
+.logo:hover .logo__char:nth-child(3n+2) { animation-delay: -160ms; }
 @keyframes boil {
-  0%      { transform: translate(0, 0) rotate(0); }
-  33.333% { transform: translate(.5px, -1px) rotate(-2deg); }
-  66.666% { transform: translate(-.5px, .5px) rotate(1.5deg); }
+  0%   { transform: translate(0, 0) rotate(0); }
+  33%  { transform: translate(.5px, -1px) rotate(-2deg); }
+  66%  { transform: translate(-.5px, .5px) rotate(1.5deg); }
 }
 
-/* occasional attention grabber: an idle cover gets nudged in held frames (JS adds .nudge, max 3 per page) */
-.work-card.nudge .work-card__frame { animation: nudge calc(var(--frame) * 6) steps(1) 1; }
+.back-to-top span { display: inline-block; transition: transform var(--dur-short) var(--ease-out); }
+.back-to-top:hover span { transform: translateY(-4px); }
+.page-back a:active, .resume-link:active { transform: translateY(1px); }
+
+/* occasional attention grabber: an idle cover does a tiny stop-motion wobble (JS adds .nudge) */
+.cover-card.nudge .cover-card__frame { animation: nudge 420ms steps(1) 1; }
 @keyframes nudge {
-  0%  { transform: none; }
-  16% { transform: translateY(-4px) rotate(-1.2deg); }
-  33% { transform: translateY(-2px) rotate(1deg); }
-  50% { transform: translateY(1px) rotate(-.4deg); }
-  66% { transform: translateY(0) rotate(.2deg); }
-  83% { transform: none; }
+  0%   { transform: rotate(0) scale(1); }
+  20%  { transform: rotate(-1.2deg) scale(1.02); }
+  40%  { transform: rotate(1deg) scale(1.02); }
+  60%  { transform: rotate(-.5deg) scale(1.01); }
+  80%  { transform: rotate(0) scale(1); }
 }
+
+/* resume link: a little bounce of the arrow-less link when it comes into view */
+.resume-link { display: inline-block; }
+.resume-link.reveal.is-in { animation: pop 500ms var(--ease-out) 300ms 1 both; }
+@keyframes pop { 40% { transform: scale(1.06); } 100% { transform: none; } }
 
 /* ---------- lightbox ---------- */
 .lightbox { transition: opacity var(--dur-short) var(--ease-out); }
 .lightbox.is-opening { opacity: 0; }
-.lightbox.is-closing { opacity: 0; transition: opacity 160ms var(--ease-in); }
 .lightbox__stage .media { animation: lb-in var(--dur-long) var(--ease-out) both; }
-.lightbox__stage.from-left .media { --lb-x: -28px; }
-.lightbox__stage.from-right .media { --lb-x: 28px; }
+.lightbox__stage.from-left .media { --lb-x: -24px; }
+.lightbox__stage.from-right .media { --lb-x: 24px; }
 @keyframes lb-in { from { opacity: 0; transform: translateX(var(--lb-x, 0)) scale(.97); } }
 
-/* ---------- reduced motion: no movement; the page and the cover only crossfade ---------- */
+/* ---------- mobile menu ---------- */
+@media (max-width: 860px) {
+  .site-nav.is-open { animation: menu-in var(--dur-short) var(--ease-out) both; }
+  .site-nav.is-open li { animation: menu-item var(--dur-long) var(--ease-out) both; }
+  .site-nav.is-open .site-nav__sub li:nth-child(-n+8) { animation-delay: calc(var(--n, 0) * 25ms); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes menu-item { from { opacity: 0; transform: translateX(-8px); } }
+}
+
+/* ---------- reduced motion: keep fades, drop movement ---------- */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) { animation: none !important; }
-  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 150ms !important; }
-  ::view-transition-new(root) { animation-name: vt-fade; }
-  @keyframes vt-fade { from { opacity: 0; } }
-  .work-card__media, .next-project__media, .lightbox-link .media, .work-card__frame, .work-card__onion { transform: none !important; }
-  .logo:hover .logo__char, .work-card.nudge .work-card__frame, .filter.boil-once .filter__label { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation-duration: 150ms; animation-name: none; }
+  .js .reveal, .js .cover-card.reveal, .js .page-title.reveal { transform: none; clip-path: none; letter-spacing: normal; transition: opacity 150ms linear; transition-delay: 0s; }
+  .js .cover-card.reveal .cover-card__frame { transform: none; clip-path: none; }
+  .logo:hover .logo__char, .cover-card.nudge .cover-card__frame, .resume-link.reveal.is-in { animation: none; }
+  .cover-card__frame .media, .lightbox-link .media { transition: none; transform: none !important; }
   .lightbox__stage .media { animation: lb-fade 150ms linear both; }
   @keyframes lb-fade { from { opacity: 0; } }
 }

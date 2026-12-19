@@ -1,48 +1,43 @@
-/* "Light table": design tokens. The first place to touch for any restyle (see docs/DESIGN.md). */
+/* Design tokens: the first (and often only) place to touch for a restyle. */
 :root {
-  /* colour: neutral paper, ink, one red pencil for interaction only */
-  --paper: #ededea;          /* ground */
-  --sheet: #f6f6f4;          /* raised surfaces: chips, lightbox */
-  --ink: #161616;            /* headings, primary text */
-  --ink-2: #3d3d3b;          /* body copy (~9:1 on paper) */
-  --ink-3: #636360;          /* meta, captions (~5:1 on paper) */
-  --rule: #cdcdc8;           /* hairlines */
-  --red: #c42b2b;            /* links, active state, focus (~5:1 on paper) */
-  --media-bg: #dcdcd7;       /* "sheet" behind loading media */
-  --control: #9a9a95;        /* control outlines (>= 3:1 on paper) */
+  --font-display: "Jost Variable", "Futura PT", Futura, "Century Gothic", sans-serif;
+  --font-body: "Mulish Variable", "Proxima Nova", "Helvetica Neue", Arial, sans-serif;
 
-  /* type: one variable family, contrast through width, weight and size */
-  --font: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
-  --display-weight: 760;
-  --display-stretch: 78%;
-  --size-display: clamp(2.75rem, 1.2rem + 6.4vw, 7.5rem);   /* project titles */
-  --size-intro: clamp(1.6rem, 1rem + 2.6vw, 3.25rem);       /* home tagline */
-  --size-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
-  --size-card: clamp(1rem, .9rem + .4vw, 1.25rem);
-  --size-body: 1.125rem;
-  --size-meta: .875rem;
-  --leading-body: 1.55;
-  --measure: 62ch;
+  --color-bg: #fff;
+  --color-text: #222;
+  --color-muted: #999;
+  --color-body: #8a8a8a;
+  --color-accent: #e93e3e;
+  --color-overlay: rgba(255, 255, 255, 0.78);
+  --color-lightbox: rgba(255, 255, 255, 0.97);
 
-  /* layout */
-  --page-max: 1360px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --grid-gap: clamp(12px, 1.6vw, 22px);
-  --gallery-gap: 8px;
-  --gallery-row-height: 180px;
-  --block-gap: clamp(40px, 6vw, 72px);
-  --header-h: 64px;
-  --radius: 2px;
+  --sidebar-width: 300px;
+  --sidebar-pad: 75px;
+  --content-width: 760px;
+  --grid-columns: 3;
+  --grid-gap: 2px;
+  --gallery-gap: 6px;
+  --gallery-row-height: 140px;
+  --block-gap: 40px;
+
+  --size-logo: 16px;
+  --size-nav: 15px;
+  --size-subnav: 14px;
+  --size-title: 50px;
+  --size-cover-title: clamp(17px, 1.7vw, 28px);
+  --size-cover-year: 14px;
+  --cover-inset: 22px;
+  --dur-hover: 650ms;
+  --size-body: 18px;
+  --leading-body: 1.4;
 
   /* motion */
-  --ease-out: cubic-bezier(.16, 1, .3, 1);     /* arrivals */
-  --ease-in: cubic-bezier(.7, 0, .84, 0);      /* exits */
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1); /* toggles, morphs */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);     /* confident arrivals */
+  --ease-in: cubic-bezier(.7, 0, .84, 0);      /* quick exits */
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
-  --dur-morph: 520ms;
-  --dur-hover: 650ms;                          /* owner preference: slow, soft hover */
-  --ease-hover: cubic-bezier(.25, .46, .45, .94); /* gentle ease-out so the slow hover is actually felt */
-  --frame: 83ms;                               /* one frame at 12 fps: the stop-motion unit */
+  --reveal-distance: 14px;
+  --stagger: 45ms;
 }

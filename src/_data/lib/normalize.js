@@ -145,7 +145,7 @@ export function page(p) {
   const onion = onionSrc ? (onionSrc.type === "image" ? onionSrc : { ...onionSrc, type: "image", src: onionSrc.poster, srcset: undefined }) : null;
   return {
     ...p, cover, hero: hero || cover, heroIsCover: !hero || (cover && hero.src === cover.src), onion,
-    blocks: hero ? withoutMedia(blocks, hero.src) : blocks,
+    blocks, // (the old sidebar design shows no hero, so nothing is deduped; use withoutMedia() if a hero comes back)
     kinds: (p.kinds || []).map((label) => ({ label, slug: slugify(label) })),
   };
 }

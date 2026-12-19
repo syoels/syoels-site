@@ -6,12 +6,7 @@ eleventyComputed:
   title: "{{ about.title }}"
 ---
 {%- from "components/blocks.njk" import renderBlocks %}
-{%- from "components/media.njk" import media %}
-{%- set photo = about.blocks | ofType("media") | first %}
-<article class="about">
-  <div class="about__photo">{% if photo %}{{ media(photo.item, cls="about__img") }}{% endif %}</div>
-  <div class="about__text">
-    <h1 class="about__title">{{ about.title }}</h1>
-    {{ renderBlocks(about.blocks | notOfType("media"), site) }}
-  </div>
+<article class="page">
+  <header class="page-header"><h1 class="page-title">{{ about.title }}</h1></header>
+  <div class="page-blocks">{{ renderBlocks(about.blocks, site) }}</div>
 </article>

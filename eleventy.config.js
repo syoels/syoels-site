@@ -1,5 +1,4 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 // Content lives in /content (design-agnostic JSON) and /assets (media).
 // Everything under /src is presentation: swap it out for a redesign.
@@ -9,14 +8,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ assets: "assets" });
   eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/robots.txt": "robots.txt", "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({
-    "node_modules/@fontsource-variable/bricolage-grotesque/files": "fonts/bricolage/files",
-  });
-  // Font CSS: fontsource's file with font-display "optional" (paired with a preload in <head>):
-  // the display face either renders on the first frame or not at all, so the big titles never jump (CLS).
-  eleventyConfig.on("eleventy.after", ({ dir }) => {
-    const src = readFileSync("node_modules/@fontsource-variable/bricolage-grotesque/standard.css", "utf8");
-    mkdirSync(`${dir.output}/fonts/bricolage`, { recursive: true });
-    writeFileSync(`${dir.output}/fonts/bricolage/standard.css`, src.replace(/font-display:\s*swap/g, "font-display: optional"));
+    "node_modules/@fontsource-variable/jost/files": "fonts/jost/files",
+    "node_modules/@fontsource-variable/jost/index.css": "fonts/jost/index.css",
+    "node_modules/@fontsource-variable/mulish/files": "fonts/mulish/files",
+    "node_modules/@fontsource-variable/mulish/index.css": "fonts/mulish/index.css",
   });
   eleventyConfig.watchIgnores.add("assets/**");
   eleventyConfig.addWatchTarget("content/");
@@ -34,14 +29,6 @@ export default function (eleventyConfig) {
     return 1;
   });
   eleventyConfig.addFilter("avgRatio", (items) => (items.reduce((s, m) => s + m.width / m.height, 0) / items.length).toFixed(3));
-  // "a / b": keep the slash with the word before it so a line never starts with "/"
-  eleventyConfig.addFilter("keepSlashes", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ \/ /g, "&nbsp;/ "));
-  eleventyConfig.addFilter("without", (arr, item) => (arr || []).filter((x) => x !== item));
-  // "A | B | C": render the pipes as quiet separators (hidden from screen readers)
-  eleventyConfig.addFilter("separators", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
-    .split(/\s*\|\s*/).map((part) => `<span class="tag">${part}</span>`).join('<span class="sep" aria-hidden="true"> | </span>'));
-  eleventyConfig.addFilter("ofType", (blocks, type) => (blocks || []).filter((b) => b.type === type));
-  eleventyConfig.addFilter("notOfType", (blocks, type) => (blocks || []).filter((b) => b.type !== type));
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
 
   // OFFLINE=1: rewrite root-relative URLs to relative ones so _site/*.html opens straight from disk.

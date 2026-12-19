@@ -337,6 +337,12 @@ collections:
               - name: href
                 label: Link
                 widget: string
+              - name: list
+                label: Show list under it
+                widget: select
+                options:
+                  - projects
+                required: false
           - name: kinds
             label: Disciplines (filter order)
             widget: list
