@@ -54,12 +54,11 @@ collections:
         widget: select
         multiple: true
         options:
-          - Games
+          - Code
+          - 3D
           - Animation
-          - Tech art
-          - Installations
-          - Drawings
-        hint: Filters on the home page. The list itself lives in Site settings > Disciplines
+          - Hand drawn
+        hint: Filter tags on the Works grid (pick several). The list itself lives in Site settings > Disciplines
       - name: order
         label: Order
         widget: number
@@ -127,6 +126,11 @@ collections:
                     default: false
                     required: false
                     hint: Hidden items stay in the repo but aren't published.
+              - name: width
+                label: Max width (px, optional)
+                widget: number
+                required: false
+                hint: Limit how wide this shows, e.g. 420 for a phone screenshot
               - name: hidden
                 label: Hidden
                 widget: boolean
@@ -233,6 +237,11 @@ collections:
                             default: false
                             required: false
                             hint: Hidden items stay in the repo but aren't published.
+                      - name: width
+                        label: Max width (px, optional)
+                        widget: number
+                        required: false
+                        hint: Limit how wide this shows, e.g. 420 for a phone screenshot
                       - name: hidden
                         label: Hidden
                         widget: boolean
@@ -357,6 +366,11 @@ collections:
                             default: false
                             required: false
                             hint: Hidden items stay in the repo but aren't published.
+                      - name: width
+                        label: Max width (px, optional)
+                        widget: number
+                        required: false
+                        hint: Limit how wide this shows, e.g. 420 for a phone screenshot
                       - name: hidden
                         label: Hidden
                         widget: boolean
@@ -538,6 +552,11 @@ collections:
                         default: false
                         required: false
                         hint: Hidden items stay in the repo but aren't published.
+                  - name: width
+                    label: Max width (px, optional)
+                    widget: number
+                    required: false
+                    hint: Limit how wide this shows, e.g. 420 for a phone screenshot
                   - name: hidden
                     label: Hidden
                     widget: boolean

@@ -119,6 +119,33 @@ if (box) {
   });
 }
 
+// --- Works filter tags: one tag at a time (or All); remembered in ?tag= so links/back work ---
+const filterBar = document.querySelector(".grid-filters");
+if (filterBar) {
+  const cards = [...document.querySelectorAll(".cover-grid .cover-card")];
+  const btns = [...filterBar.querySelectorAll("[data-filter]")];
+  const apply = (tag, animate) => {
+    if (!btns.some((b) => b.dataset.filter === tag)) tag = "";
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === tag)));
+    cards.forEach((c) => {
+      const show = !tag || c.dataset.tags.split(" ").includes(tag);
+      const wasHidden = c.hidden;
+      c.hidden = !show;
+      c.classList.remove("is-filtered-in");
+      if (show && animate) { void c.offsetWidth; c.classList.add("is-filtered-in"); if (wasHidden) c.classList.add("is-in"); }
+    });
+  };
+  filterBar.hidden = false;
+  filterBar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-filter]"); if (!b) return;
+    apply(b.dataset.filter, true);
+    const u = new URL(location.href);
+    b.dataset.filter ? u.searchParams.set("tag", b.dataset.filter) : u.searchParams.delete("tag");
+    history.replaceState(null, "", u);
+  });
+  apply(new URLSearchParams(location.search).get("tag") || "", false);
+}
+
 // --- reveal on scroll: elements that enter together stagger (capped), each reveals once ---
 // a section reveals as one unit ("in bulk"); loose gallery items reveal one by one
 const revealTargets = [...document.querySelectorAll(

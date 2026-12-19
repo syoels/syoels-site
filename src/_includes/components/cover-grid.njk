@@ -1,4 +1,11 @@
 {%- from "components/cover-card.njk" import coverCard %}
+{#- Filter tags come from site.kinds (labels); each project lists its own in "kinds". Works without JS (buttons hidden). -#}
+<div class="grid-filters" role="group" aria-label="Filter works" hidden>
+  <button type="button" class="grid-filters__btn" data-filter="" aria-pressed="true">All</button>
+  {%- for k in site.kinds %}
+  <button type="button" class="grid-filters__btn" data-filter="{{ k | slugify }}" aria-pressed="false">{{ k }}</button>
+  {%- endfor %}
+</div>
 <div class="cover-grid">
   {%- for p in projects %}
   {{ coverCard(p, loop.first) }}

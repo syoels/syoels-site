@@ -1,0 +1,26 @@
+{
+  "title": "Safe For Work X",
+  "year": "2026",
+  "kinds": [
+    "Code"
+  ],
+  "order": 85,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/sfwx/cover.jpg",
+    "alt": "Twitter/X feed turning into a GitHub commit history"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "**Safe For Work X** - a Chrome extension that makes Twitter/X look like a GitHub commit history.\n\nYour boss walks by. You're doom-scrolling. Panic sets in. But wait - all they see is a developer deeply reviewing commit diffs on a very active repo. Crisis averted. Promotion pending.\n\nOpen source on [GitHub](https://github.com/syoels/sfwx-chrome-extension)."
+    },
+    {
+      "type": "media",
+      "item": {
+        "src": "/assets/projects/sfwx/demo.mp4",
+        "alt": "Toggling the extension: the X feed becomes a commit history"
+      }
+    }
+  ]
+}

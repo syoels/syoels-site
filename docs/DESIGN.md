@@ -53,6 +53,9 @@ centred project column, justified galleries.
 - Favicon: "YS" in dark grey.
 - Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener).
 
+- Works grid filter tags (Code / 3D / Animation / Hand drawn) above the grid: driven by `site.kinds` + each project's `kinds`, one tag at a time, kept in `?tag=`.
+- Media blocks take an optional `width` (px) for narrow items such as phone screenshots (Shwiflex story).
+
 ### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)
 
 A full redesign was tried: top nav, discipline filters, condensed display type, onion-skin hover, cover-to-hero page morph,

@@ -40,6 +40,7 @@
 /* ---- single media ---- */
 .block--media { margin-left: 0; margin-right: 0; }
 .block--media .media { width: 100%; }
+.block--media-narrow { max-width: var(--media-w); margin-inline: auto; } /* optional "width" (px) on a media block, e.g. phone screenshots */
 .is-about .block--media { max-width: 420px; margin-inline: auto; }
 .is-about .block--media .media { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
 .is-about .block--media .lightbox-link { pointer-events: none; }
@@ -121,3 +122,17 @@
 .embed-fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity var(--dur-short) var(--ease-out); }
 .embed-fallback span { position: relative; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.65); font-family: var(--font-display); letter-spacing: .04em; }
 .embed-fallback:hover img { opacity: 1; }
+
+/* Works filter tags (above the grid) */
+.grid-filters { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: var(--grid-pad) var(--grid-pad) 0; margin-bottom: 4px; }
+.grid-filters__btn {
+  font-family: var(--font-display); font-size: 14px; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--color-muted); background: none; border: 0; padding: 6px 0; cursor: pointer;
+  border-bottom: 1px solid transparent; transition: color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+.grid-filters__btn:hover { color: var(--color-text); }
+.grid-filters__btn[aria-pressed="true"] { color: var(--color-text); border-bottom-color: currentColor; }
+.cover-card.is-filtered-in { animation: filter-in 260ms var(--ease-out) both; }
+@keyframes filter-in { from { opacity: 0; transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .cover-card.is-filtered-in { animation: none; } }
+.grid-filters[hidden], .cover-card[hidden] { display: none; }

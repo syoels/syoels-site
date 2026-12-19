@@ -39,6 +39,7 @@ _defs:
       widget: object
       fields:
         - { name: item, label: Media, widget: object, fields: *media_fields }
+        - { name: width, label: "Max width (px, optional)", widget: number, required: false, hint: "Limit how wide this shows, e.g. 420 for a phone screenshot" }
         - *hidden
     - name: gallery
       label: Gallery (justified grid)
@@ -67,7 +68,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: year, label: Year(s), widget: string, hint: "e.g. 2020 or 2022-2026" }
-      - { name: kinds, label: Disciplines, widget: select, multiple: true, options: [Games, Animation, Tech art, Installations, Drawings], hint: "Filters on the home page. The list itself lives in Site settings > Disciplines" }
+      - { name: kinds, label: Disciplines, widget: select, multiple: true, options: [Code, 3D, Animation, Hand drawn], hint: "Filter tags on the Works grid (pick several). The list itself lives in Site settings > Disciplines" }
       - { name: order, label: Order, widget: number, value_type: int, hint: "Lower numbers come first. Leave gaps (10, 20, 30...) to make reordering easy." }
       - *hidden
       - name: cover
@@ -86,6 +87,7 @@ collections:
             widget: object
             fields:
               - { name: item, label: Media, widget: object, fields: *media_fields }
+              - { name: width, label: "Max width (px, optional)", widget: number, required: false, hint: "Limit how wide this shows, e.g. 420 for a phone screenshot" }
               - *hidden
           - name: gallery
             label: Gallery (justified grid)
@@ -156,6 +158,7 @@ collections:
                 widget: object
                 fields:
                   - { name: item, label: Media, widget: object, fields: *media_fields }
+                  - { name: width, label: "Max width (px, optional)", widget: number, required: false, hint: "Limit how wide this shows, e.g. 420 for a phone screenshot" }
                   - *hidden
               - name: tagline
                 label: Tagline (from Site settings)
