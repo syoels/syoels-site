@@ -139,9 +139,10 @@ if (box) {
 }
 
 // --- reveal on scroll: elements that enter together stagger (capped), each reveals once ---
-const revealTargets = document.querySelectorAll(
+// a section reveals as one unit ("in bulk"); loose gallery items reveal one by one
+const revealTargets = [...document.querySelectorAll(
   ".cover-card, .page-title, .page-blocks > .block:not(.block--gallery), .gallery__item, .page-end, .resume-link"
-);
+)].filter((el) => !(el.classList.contains("gallery__item") && el.closest(".block--section")));
 if ("IntersectionObserver" in window) {
   const ro = new IntersectionObserver((entries) => {
     let i = 0;

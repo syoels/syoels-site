@@ -100,6 +100,14 @@ collections:
             fields:
               - { name: children, label: Columns, widget: list, types: *simple_types }
               - *hidden
+          - name: section
+            label: Section (title + text + content)
+            widget: object
+            fields:
+              - { name: title, label: Section title, widget: string }
+              - { name: body, label: Text, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [] }
+              - { name: children, label: Content, widget: list, types: *simple_types }
+              - *hidden
 
   - name: pages
     label: Pages & settings

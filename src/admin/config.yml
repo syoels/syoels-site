@@ -297,6 +297,130 @@ collections:
                 default: false
                 required: false
                 hint: Hidden items stay in the repo but aren't published.
+          - name: section
+            label: Section (title + text + content)
+            widget: object
+            fields:
+              - name: title
+                label: Section title
+                widget: string
+              - name: body
+                label: Text
+                widget: markdown
+                required: false
+                buttons:
+                  - bold
+                  - italic
+                  - link
+                editor_components: []
+              - name: children
+                label: Content
+                widget: list
+                types:
+                  - name: text
+                    label: Text
+                    widget: object
+                    fields:
+                      - name: body
+                        label: Text
+                        widget: markdown
+                        buttons:
+                          - bold
+                          - italic
+                          - link
+                        editor_components: []
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: media
+                    label: Single image / video
+                    widget: object
+                    fields:
+                      - name: item
+                        label: Media
+                        widget: object
+                        fields:
+                          - name: src
+                            label: File
+                            widget: file
+                            hint: Image (jpg/png/webp) or silent looping video (mp4)
+                          - name: alt
+                            label: Alt text
+                            widget: string
+                            required: false
+                          - name: hidden
+                            label: Hidden
+                            widget: boolean
+                            default: false
+                            required: false
+                            hint: Hidden items stay in the repo but aren't published.
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: gallery
+                    label: Gallery (justified grid)
+                    widget: object
+                    fields:
+                      - name: items
+                        label: Items
+                        widget: list
+                        fields:
+                          - name: src
+                            label: File
+                            widget: file
+                            hint: Image (jpg/png/webp) or silent looping video (mp4)
+                          - name: alt
+                            label: Alt text
+                            widget: string
+                            required: false
+                          - name: hidden
+                            label: Hidden
+                            widget: boolean
+                            default: false
+                            required: false
+                            hint: Hidden items stay in the repo but aren't published.
+                        summary: '{{fields.src}}'
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: embed
+                    label: Embedded video / game
+                    widget: object
+                    fields:
+                      - name: url
+                        label: URL
+                        widget: string
+                        hint: YouTube (incl. Shorts), Vimeo, or itch.io embed URL
+                      - name: title
+                        label: Title
+                        widget: string
+                        required: false
+                      - name: aspect
+                        label: Aspect ratio override
+                        widget: string
+                        required: false
+                        hint: e.g. 4/3 - leave empty for automatic
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+              - name: hidden
+                label: Hidden
+                widget: boolean
+                default: false
+                required: false
+                hint: Hidden items stay in the repo but aren't published.
   - name: pages
     label: Pages & settings
     files:

@@ -103,6 +103,11 @@ export function block(b) {
     case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
     case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
     case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
+    case "section": {
+      // a titled part of a page: heading + optional text + its own blocks; revealed as one unit
+      const children = (b.children || []).map(block).filter(Boolean);
+      return { type: "section", title: b.title || "", html: b.body ? md.render(b.body) : "", children };
+    }
     case "tagline": return { ...b };
     case "contact": return { ...b, html_intro: md.renderInline(b.intro || ""), html_outro: md.renderInline(b.outro || "") };
     default: console.warn(`[content] unknown block type: ${b.type}`); return null;
@@ -117,7 +122,7 @@ function allMedia(blocks) {
   for (const b of blocks) {
     if (b.type === "media") out.push(b.item);
     if (b.type === "gallery") out.push(...b.items);
-    if (b.type === "row") out.push(...allMedia(b.children));
+    if (b.type === "row" || b.type === "section") out.push(...allMedia(b.children));
   }
   return out;
 }

@@ -14,81 +14,113 @@
   "blocks": [
     {
       "type": "text",
-      "body": "Kooply Run is a UGC mobile platform where players build and publish their own levels. For 4 years I was a senior game dev & team dev lead on its creation tools - basically a full 3D editing studio that runs on your phone, used by over 10M monthly players.\n\nMy part: 3D camera controls, manipulation gizmos, nested group editing, a timelapse system, an advanced keyframe animation tool, a custom trigger system and many more. Plus a lot of profiling & optimization, so huge player-made levels still run smoothly on low-end devices."
+      "body": "Kooply Run is a UGC mobile platform where players build and publish their own levels, with **over 100M downloads**. For 4 years I was a senior game dev & team dev lead on its creation tools - basically a full 3D editing studio that runs on your phone, used by over 10M monthly players."
     },
     {
-      "type": "gallery",
-      "items": [
+      "type": "section",
+      "title": "3D level building mobile studio",
+      "body": "Supports massive generated levels with intuitive UX and powerful editing tools.",
+      "children": [
         {
-          "src": "/assets/projects/kooply-run-level-editor/01.jpg",
-          "alt": "Level Editor"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/02.jpg",
-          "alt": "3D gizmo system"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/03.jpg",
-          "alt": "Nested grouping support"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/04.jpg",
-          "alt": "Multi-keyframe animation system"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/05.jpg",
-          "alt": "Editable visuals: color picker, gradients & transparency, mobile friendly"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/06.jpg",
-          "alt": "In-game screenshot"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/07.jpg",
-          "alt": "In-game screenshot"
-        },
-        {
-          "src": "/assets/projects/kooply-run-level-editor/08.jpg",
-          "alt": "In-game screenshot"
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/kooply-run-level-editor/01.jpg",
+              "alt": "Level Editor"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/05.jpg",
+              "alt": "Editable visuals: color picker, gradients & transparency, mobile friendly"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/06.jpg",
+              "alt": "Obstacle course level"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/07.jpg",
+              "alt": "Lava level"
+            }
+          ]
         }
       ]
     },
     {
-      "type": "row",
+      "type": "section",
+      "title": "3D gizmos, animation systems & nested grouping",
       "children": [
         {
-          "type": "media",
-          "item": {
-            "src": "/assets/projects/kooply-run-level-editor/09.mp4",
-            "alt": "Level rebuild VFX (editor view)"
-          }
-        },
-        {
-          "type": "media",
-          "item": {
-            "src": "/assets/projects/kooply-run-level-editor/10.mp4",
-            "alt": "Level rebuild VFX (in game)"
-          }
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/kooply-run-level-editor/02.jpg",
+              "alt": "3D gizmo system"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/04.jpg",
+              "alt": "Multi-keyframe animation system"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/03.jpg",
+              "alt": "Nested grouping support"
+            },
+            {
+              "src": "/assets/projects/kooply-run-level-editor/08.jpg",
+              "alt": "Animation timeline: start, end and curve"
+            }
+          ]
         }
       ]
     },
     {
-      "type": "row",
+      "type": "section",
+      "title": "Level creation timelapse",
+      "body": "Recording and replaying how a level was built.",
       "children": [
         {
-          "type": "embed",
-          "url": "https://www.youtube.com/shorts/fzCrjt93Pzo",
-          "title": "Animating cameras"
-        },
+          "type": "row",
+          "children": [
+            {
+              "type": "media",
+              "item": {
+                "src": "/assets/projects/kooply-run-level-editor/09.mp4",
+                "alt": "Level rebuild VFX (editor view)"
+              }
+            },
+            {
+              "type": "media",
+              "item": {
+                "src": "/assets/projects/kooply-run-level-editor/10.mp4",
+                "alt": "Level rebuild VFX (in game)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Tutorials",
+      "body": "Made by the talented Doron Stein & myself, demonstrating features made by me 🙂 : custom event triggers, camera transitions, world curve bending and position based animations.",
+      "children": [
         {
-          "type": "embed",
-          "url": "https://www.youtube.com/shorts/AW7oMAwNvrc",
-          "title": "Adding triggers"
-        },
-        {
-          "type": "embed",
-          "url": "https://www.youtube.com/shorts/8ro0J_BD_q8",
-          "title": "Adding animations"
+          "type": "row",
+          "children": [
+            {
+              "type": "embed",
+              "url": "https://www.youtube.com/shorts/fzCrjt93Pzo",
+              "title": "Animating cameras"
+            },
+            {
+              "type": "embed",
+              "url": "https://www.youtube.com/shorts/AW7oMAwNvrc",
+              "title": "Adding triggers"
+            },
+            {
+              "type": "embed",
+              "url": "https://www.youtube.com/shorts/8ro0J_BD_q8",
+              "title": "Adding animations"
+            }
+          ]
         }
       ]
     }

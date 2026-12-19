@@ -32,6 +32,11 @@ export default function (eleventyConfig) {
   // "A | B | C": pipes become quiet separators (hidden from screen readers)
   eleventyConfig.addFilter("separators", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .split(/\s*\|\s*/).map((part, i, all) => `<span class="tag">${part}${i < all.length - 1 ? '<span class="sep" aria-hidden="true">&nbsp;|</span>' : ""}</span>`).join(" "));
+  // combined width/height of a row's children: narrow rows (portrait videos, Shorts) stay side by side on phones
+  eleventyConfig.addFilter("rowRatio", function (children) {
+    const ratio = eleventyConfig.getFilter("ratio");
+    return (children || []).reduce((s, c) => s + ratio(c), 0);
+  });
   eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
 
   // OFFLINE=1: rewrite root-relative URLs to relative ones so _site/*.html opens straight from disk.

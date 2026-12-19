@@ -66,8 +66,8 @@
 .row__cell { flex-basis: 0; min-width: 0; }
 .row__cell > .block--media { margin: 0; }
 @media (max-width: 540px) {
-  .block--row { flex-direction: column; }
-  .row__cell { width: 100%; }
+  .block--row:not(.block--row-keep) { flex-direction: column; }
+  .block--row:not(.block--row-keep) .row__cell { width: 100%; }
 }
 
 /* ---- embeds ---- */
@@ -96,6 +96,14 @@
   .lightbox { grid-template-columns: 36px 1fr 36px; }
   .lightbox__nav { font-size: 40px; }
 }
+
+/* ---- sections: a titled part of a project page ---- */
+.block--section { padding-top: 8px; }
+.page-blocks > .block--section + .block--section { margin-top: calc(var(--block-gap) * 1.8); }
+.section-title { margin: 0 0 10px; font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; color: var(--color-text); }
+.section-text { margin-bottom: 22px; }
+.block--section > .block + .block { margin-top: 16px; }
+@media (max-width: 540px) { .section-title { font-size: 21px; } }
 
 /* ---- tagline block (about page) ---- */
 .about-tagline { color: var(--color-text); }

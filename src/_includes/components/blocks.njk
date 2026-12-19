@@ -36,8 +36,16 @@
   </ul>
   {%- if site.resume %}<p><a class="resume-link" href="{{ site.resume }}" download>{{ b.resume_text or "Download my resume" }}</a></p>{% endif %}
 </div>
+{%- elif b.type == "section" -%}
+<section class="block block--section">
+  {%- if b.title %}<h2 class="section-title">{{ b.title }}</h2>{% endif %}
+  {%- if b.html %}<div class="section-text prose">{{ b.html | safe }}</div>{% endif %}
+  {%- for c in b.children %}
+  {{ renderBlock(c, site) }}
+  {%- endfor %}
+</section>
 {%- elif b.type == "row" -%}
-<div class="block block--row">
+<div class="block block--row{% if (b.children | rowRatio) <= 2.5 %} block--row-keep{% endif %}">
   {%- for c in b.children %}
   <div class="row__cell" style="flex-grow: {{ c | ratio }}">{{ renderBlock(c, site) }}</div>
   {%- endfor %}
