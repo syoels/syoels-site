@@ -8,6 +8,11 @@
 
 /* ---- sidebar / site header ---- */
 .site-header { padding: 18px 24px 40px var(--sidebar-pad); }
+/* desktop: the sidebar stays put while the main column scrolls (scrolls itself only if the screen is very short) */
+@media (min-width: 861px) {
+  .site-header { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; scrollbar-width: none; }
+  .site-header::-webkit-scrollbar { display: none; }
+}
 .logo {
   display: block;
   max-width: 9em;

@@ -156,6 +156,7 @@ if (pins.length && !reduceMotion) {
     el._pin = { top, travel: Math.max(0, innerHeight - top) };
     el.style.setProperty("--pin-top", top + "px");
     el.style.setProperty("--pin-travel", el._pin.travel + "px");
+    el.style.setProperty("--pin-hold", Math.round(innerHeight * 0.35) + "px"); // still pinned a bit after the pair lines up
     el.classList.add("is-pinned");
   });
   let raf = 0;
