@@ -47,6 +47,12 @@ _defs:
       fields:
         - { name: items, label: Items, widget: list, fields: *media_fields, summary: "{{fields.src}}" }
         - *hidden
+    - name: pair
+      label: Pair (side by side, 2nd scrolls in)
+      widget: object
+      fields:
+        - { name: items, label: Items (2), widget: list, fields: *media_fields, summary: "{{fields.src}}", max: 2 }
+        - *hidden
     - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
 
 collections:

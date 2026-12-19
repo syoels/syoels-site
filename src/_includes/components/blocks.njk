@@ -15,6 +15,15 @@
   <a class="gallery__item lightbox-link" href="{{ m.src }}" data-type="{{ m.type }}" style="--ar: {{ m.width / m.height }}" aria-label="View {{ 'video' if m.type == 'video' else 'image' }} {{ loop.index }} of {{ b.items.length }}{% if m.alt %}: {{ m.alt }}{% endif %}">{{ media(m, sizes="(max-width: 860px) 50vw, 380px") }}</a>
   {%- endfor %}
 </div>
+{%- elif b.type == "pair" -%}
+{#- two items side by side; on scroll the row holds still while the second one rises into place (js: .is-pinned) -#}
+<div class="block block--pin-pair">
+  <div class="pin-pair__sticky">
+    {%- for m in b.items %}
+    <a class="pin-pair__item{% if loop.index > 1 %} pin-pair__item--late{% endif %} lightbox-link" href="{{ m.src }}" data-type="{{ m.type }}" style="--ar: {{ m.width / m.height }}" aria-label="View {{ 'video' if m.type == 'video' else 'image' }}{% if m.alt %}: {{ m.alt }}{% endif %}">{{ media(m, sizes="(max-width: 860px) 50vw, 380px") }}</a>
+    {%- endfor %}
+  </div>
+</div>
 {%- elif b.type == "embed" -%}
 <div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
   <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>

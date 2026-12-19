@@ -136,3 +136,12 @@
 @keyframes filter-in { from { opacity: 0; transform: scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .cover-card.is-filtered-in { animation: none; } }
 .grid-filters[hidden], .cover-card[hidden] { display: none; }
+
+/* Pair: two items side by side, sized to fit the screen height. With JS the row pins while the 2nd item scrolls up into place */
+.pin-pair__sticky { display: flex; justify-content: center; gap: var(--gallery-gap); }
+.pin-pair__item { display: block; flex: 0 1 auto; width: min(calc(50% - var(--gallery-gap) / 2), calc((100svh - 48px) * var(--ar))); }
+.pin-pair__item .media { width: 100%; }
+.block--pin-pair.is-pinned { overflow: clip; }
+.block--pin-pair.is-pinned::after { content: ""; display: block; height: var(--pin-travel); } /* scroll room for the pin (inside the content box, so sticky can use it) */
+.block--pin-pair.is-pinned .pin-pair__sticky { position: sticky; top: var(--pin-top); }
+.block--pin-pair.is-pinned .pin-pair__item--late { transform: translateY(calc((1 - var(--pin-p, 0)) * var(--pin-travel))); will-change: transform; }

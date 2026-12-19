@@ -101,6 +101,7 @@ export function block(b) {
     case "text": return { type: "text", html: md.render(b.body || "") };
     case "media": { const item = media(b.item); return item && { type: "media", item, width: Number(b.width) || null }; }
     case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
+    case "pair": { const items = (b.items || []).map(media).filter(Boolean).slice(0, 2); return items.length ? { type: "pair", items } : null; }
     case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
     case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
     case "section": {
@@ -121,7 +122,7 @@ function allMedia(blocks) {
   const out = [];
   for (const b of blocks) {
     if (b.type === "media") out.push(b.item);
-    if (b.type === "gallery") out.push(...b.items);
+    if (b.type === "gallery" || b.type === "pair") out.push(...b.items);
     if (b.type === "row" || b.type === "section") out.push(...allMedia(b.children));
   }
   return out;

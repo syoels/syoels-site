@@ -54,6 +54,7 @@ centred project column, justified galleries.
 - Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener).
 
 - Works grid filter tags (Code / 3D / Animation / Hand drawn) above the grid: driven by `site.kinds` + each project's `kinds`, one tag at a time, kept in `?tag=`.
+- `pair` block: two items side by side; with JS the row pins (sticky) while the 2nd item rises into place 1:1 with the scroll, then the page scrolls on (off for reduced motion). Used for the Shwiflex chat story.
 - Media blocks take an optional `width` (px) for narrow items such as phone screenshots (Shwiflex story).
 
 ### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)

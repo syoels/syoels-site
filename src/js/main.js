@@ -146,6 +146,30 @@ if (filterBar) {
   apply(new URLSearchParams(location.search).get("tag") || "", false);
 }
 
+// --- pinned pairs: the left item scrolls in as usual, then the row holds still while the right item
+//     rises into place 1:1 with the scroll; after that the page scrolls on. Off for reduced motion. ---
+const pins = [...document.querySelectorAll(".block--pin-pair")].filter((el) => el.querySelector(".pin-pair__item--late"));
+if (pins.length && !reduceMotion) {
+  const layout = () => pins.forEach((el) => {
+    const h = el.querySelector(".pin-pair__sticky").offsetHeight;
+    const top = Math.max(16, (innerHeight - h) / 2);
+    el._pin = { top, travel: Math.max(0, innerHeight - top) };
+    el.style.setProperty("--pin-top", top + "px");
+    el.style.setProperty("--pin-travel", el._pin.travel + "px");
+    el.classList.add("is-pinned");
+  });
+  let raf = 0;
+  const update = () => { raf = 0; pins.forEach((el) => {
+    const { top, travel } = el._pin;
+    const p = travel ? Math.min(1, Math.max(0, (top - el.getBoundingClientRect().top) / travel)) : 1;
+    el.style.setProperty("--pin-p", p.toFixed(4));
+  }); };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  layout(); update();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { layout(); update(); });
+}
+
 // --- reveal on scroll: elements that enter together stagger (capped), each reveals once ---
 // a section reveals as one unit ("in bulk"); loose gallery items reveal one by one
 const revealTargets = [...document.querySelectorAll(

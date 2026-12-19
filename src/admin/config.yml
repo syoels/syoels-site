@@ -277,6 +277,36 @@ collections:
                         default: false
                         required: false
                         hint: Hidden items stay in the repo but aren't published.
+                  - name: pair
+                    label: Pair (side by side, 2nd scrolls in)
+                    widget: object
+                    fields:
+                      - name: items
+                        label: Items (2)
+                        widget: list
+                        fields:
+                          - name: src
+                            label: File
+                            widget: file
+                            hint: Image (jpg/png/webp) or silent looping video (mp4)
+                          - name: alt
+                            label: Alt text
+                            widget: string
+                            required: false
+                          - name: hidden
+                            label: Hidden
+                            widget: boolean
+                            default: false
+                            required: false
+                            hint: Hidden items stay in the repo but aren't published.
+                        summary: '{{fields.src}}'
+                        max: 2
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
                   - name: embed
                     label: Embedded video / game
                     widget: object
@@ -400,6 +430,36 @@ collections:
                             required: false
                             hint: Hidden items stay in the repo but aren't published.
                         summary: '{{fields.src}}'
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: pair
+                    label: Pair (side by side, 2nd scrolls in)
+                    widget: object
+                    fields:
+                      - name: items
+                        label: Items (2)
+                        widget: list
+                        fields:
+                          - name: src
+                            label: File
+                            widget: file
+                            hint: Image (jpg/png/webp) or silent looping video (mp4)
+                          - name: alt
+                            label: Alt text
+                            widget: string
+                            required: false
+                          - name: hidden
+                            label: Hidden
+                            widget: boolean
+                            default: false
+                            required: false
+                            hint: Hidden items stay in the repo but aren't published.
+                        summary: '{{fields.src}}'
+                        max: 2
                       - name: hidden
                         label: Hidden
                         widget: boolean
