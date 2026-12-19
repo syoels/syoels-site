@@ -1,0 +1,159 @@
+{
+  "title": "Shwiflex",
+  "year": "2026",
+  "kinds": [
+    "Code"
+  ],
+  "order": 15,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/shwiflex/cover.jpg",
+    "alt": "Shwiflex: pixel map of North Africa with Boing the pogo character"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "A daily geography game I vibe coded in one night - and it all started as a prank on my friends 🙂 Play it at [shwiflex.app](https://shwiflex.app)."
+    },
+    {
+      "type": "section",
+      "title": "The setup",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/story-01.jpg",
+            "alt": "My friends spam our group chat with daily geography games every morning"
+          },
+          "width": 420
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The bluff",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/story-02.jpg",
+            "alt": "I post a completely fake result for a game called Shwiflex"
+          },
+          "width": 420
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The catch",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/story-03.jpg",
+            "alt": "One friend plays along, the other asks for a link"
+          },
+          "width": 420
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Two hours later",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/story-04.jpg",
+            "alt": "shwiflex.app is live and my friend posts a real result"
+          },
+          "width": 420
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The game",
+      "body": "Read the clue, cross four borders, and flex the name of every country you land in. Pixel world map, a new route every day, an emoji share grid to spam your friends back with, Google sign-in and an unlimited mode.",
+      "children": [
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/00-overview.jpg",
+            "alt": "Shwiflex overview: desktop and mobile"
+          }
+        },
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/01-play-a-crossing.mp4",
+            "alt": "Playing a border crossing"
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Flex, route & share",
+      "children": [
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/shwiflex/02-flex-name-the-country.mp4",
+              "alt": "Flex: name the country you're standing in"
+            },
+            {
+              "src": "/assets/projects/shwiflex/06-mobile-play.mp4",
+              "alt": "Playing on mobile"
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/shwiflex/03-route-complete.mp4",
+            "alt": "Route complete with the share grid"
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Juice & details",
+      "body": "Boing watches you, glints and twinkles everywhere.",
+      "children": [
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/shwiflex/04-boing-watches-you.mp4",
+              "alt": "Boing watches you"
+            },
+            {
+              "src": "/assets/projects/shwiflex/05-glint-and-twinkle.mp4",
+              "alt": "Glint and twinkle effects"
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/projects/shwiflex/04-how-to-play.jpg",
+              "alt": "How to play"
+            },
+            {
+              "src": "/assets/projects/shwiflex/08-mobile-route-complete.jpg",
+              "alt": "Route complete on mobile"
+            },
+            {
+              "src": "/assets/projects/shwiflex/09-mobile-menu.jpg",
+              "alt": "Mobile menu"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

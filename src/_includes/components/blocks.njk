@@ -6,7 +6,7 @@
 {%- if b.type == "text" -%}
 <div class="block block--text prose">{{ b.html | safe }}</div>
 {%- elif b.type == "media" -%}
-<figure class="block block--media">
+<figure class="block block--media{% if b.width %} block--media-narrow{% endif %}"{% if b.width %} style="--media-w: {{ b.width }}px"{% endif %}>
   <a class="lightbox-link" href="{{ b.item.src }}" data-type="{{ b.item.type }}" aria-label="View {{ 'video' if b.item.type == 'video' else 'image' }}{% if b.item.alt %}: {{ b.item.alt }}{% endif %}">{{ media(b.item, sizes="(max-width: 860px) 100vw, 760px") }}</a>
 </figure>
 {%- elif b.type == "gallery" -%}

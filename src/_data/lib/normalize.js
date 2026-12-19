@@ -99,7 +99,7 @@ export function block(b) {
   if (!visible(b)) return null;
   switch (b.type) {
     case "text": return { type: "text", html: md.render(b.body || "") };
-    case "media": { const item = media(b.item); return item && { type: "media", item }; }
+    case "media": { const item = media(b.item); return item && { type: "media", item, width: Number(b.width) || null }; }
     case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
     case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
     case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
