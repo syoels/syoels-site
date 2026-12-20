@@ -119,7 +119,7 @@ and accessibility work listed above, and the lesson that he prefers this calm si
 
 | Effect | Job | Verdict against the sources |
 |---|---|---|
-| Cross-page View Transition; card title morphs into the page heading | continuity | ✅ the use case research actually supports |
+| Cross-page View Transition (page cross-fade only). The card-title → heading morph was removed (owner: letters flew in from too far, scattered); the page title now fades in scaling down from 1.06 with a slight overshoot | continuity | ✅ |
 | Cover grid wipes in (clip) with a settling zoom, staggered | the page's one authored moment | ✅ |
 | Works-grid hover: slow push-in, translucent info card | feedback | ✅ (tuned per owner preference) |
 | Every block and gallery item fades up on scroll on project pages | pacing | ⚠️ exactly the "fade-up on every section" tell. **Recommendation:** keep the reveal only for the first screen of a page, or only for galleries, and let text appear instantly |

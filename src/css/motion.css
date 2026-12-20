@@ -32,8 +32,14 @@
 .js .cover-card.reveal.is-in .cover-card__frame { clip-path: inset(0 0 0 0); transform: none; }
 
 /* page title: letters settle in on load */
-.js .page-title.reveal { transform: none; letter-spacing: .12em; transition-property: opacity, letter-spacing; }
-.js .page-title.reveal.is-in { letter-spacing: normal; }
+/* page title: fades in while scaling down to size, with a small overshoot (no letter-spacing / shared-element morph) */
+.js .page-title.reveal { transform: scale(1.06); transition: none; }
+.js .page-title.reveal.is-in { animation: title-in 520ms var(--ease-out) both; }
+@keyframes title-in {
+  0%   { opacity: 0; transform: scale(1.06); }
+  60%  { opacity: 1; transform: scale(.985); }
+  100% { opacity: 1; transform: scale(1); }
+}
 
 /* ---------- hover & press feedback ---------- */
 .cover-card__frame { display: block; width: 100%; height: 100%; }
@@ -110,6 +116,7 @@
 /* ---------- reduced motion: keep fades, drop movement ---------- */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation-duration: 150ms; animation-name: none; }
+  .js .page-title.reveal.is-in { animation: none; }
   .js .reveal, .js .cover-card.reveal, .js .page-title.reveal { transform: none; clip-path: none; letter-spacing: normal; transition: opacity 150ms linear; transition-delay: 0s; }
   .js .cover-card.reveal .cover-card__frame { transform: none; clip-path: none; }
   .logo:hover .logo__char, .cover-card.nudge .cover-card__frame, .resume-link.reveal.is-in { animation: none; }
