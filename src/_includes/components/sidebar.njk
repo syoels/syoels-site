@@ -3,7 +3,10 @@
   <div class="site-header__bar">
     <a class="logo" href="/" aria-label="{{ site.name }} - home"><span aria-hidden="true">{% for word in site.name.split(" ") %}<span class="logo__word">{% for ch in word | list %}<span class="logo__char">{{ ch }}</span>{% endfor %}</span>{% if not loop.last %} {% endif %}{% endfor %}</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-      <span></span><span></span><span></span>
+      <span class="menu-toggle__icons" aria-hidden="true">
+        <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 24 24" width="24" height="24"><path d="M0 5h24M0 12h24M0 19h24"/></svg>
+        <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 24 24" width="24" height="24"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </span>
     </button>
   </div>
   <nav id="site-nav" class="site-nav" aria-label="Main">

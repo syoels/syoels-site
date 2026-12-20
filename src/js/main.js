@@ -3,9 +3,11 @@
 // --- mobile menu ---
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.getElementById("site-nav");
+toggle?.addEventListener("touchstart", () => {}, { passive: true }); // lets :active (press squeeze) fire on iOS
 toggle?.addEventListener("click", () => {
   const open = toggle.getAttribute("aria-expanded") !== "true";
   nav.querySelectorAll(".site-nav__sub li").forEach((li, i) => li.style.setProperty("--n", i));
+  toggle.classList.add("has-toggled"); // animate icon swaps only after the first tap, never on page load
   toggle.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("is-open", open);
 });
