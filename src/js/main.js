@@ -119,31 +119,39 @@ if (box) {
   });
 }
 
-// --- Works filter tags: one tag at a time (or All); remembered in ?tag= so links/back work ---
+// --- Works filter tags: toggles, several can be on (a work must have all of them); kept in ?tag=a,b ---
 const filterBar = document.querySelector(".grid-filters");
 if (filterBar) {
   const cards = [...document.querySelectorAll(".cover-grid .cover-card")];
   const btns = [...filterBar.querySelectorAll("[data-filter]")];
-  const apply = (tag, animate) => {
-    if (!btns.some((b) => b.dataset.filter === tag)) tag = "";
-    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === tag)));
+  const empty = document.querySelector(".cover-grid__empty");
+  const known = new Set(btns.map((b) => b.dataset.filter));
+  const apply = (tags, animate) => {
+    tags = tags.filter((t) => known.has(t));
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(tags.includes(b.dataset.filter))));
+    let shown = 0;
     cards.forEach((c) => {
-      const show = !tag || c.dataset.tags.split(" ").includes(tag);
+      const own = c.dataset.tags.split(" ");
+      const show = tags.every((t) => own.includes(t));
       const wasHidden = c.hidden;
-      c.hidden = !show;
+      c.hidden = !show; shown += show;
       c.classList.remove("is-filtered-in");
       if (show && animate) { void c.offsetWidth; c.classList.add("is-filtered-in"); if (wasHidden) c.classList.add("is-in"); }
     });
+    if (empty) empty.hidden = shown > 0;
+    const u = new URL(location.href);
+    tags.length ? u.searchParams.set("tag", tags.join(",")) : u.searchParams.delete("tag");
+    history.replaceState(null, "", u);
   };
+  const current = () => btns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.filter);
   filterBar.hidden = false;
   filterBar.addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]"); if (!b) return;
-    apply(b.dataset.filter, true);
-    const u = new URL(location.href);
-    b.dataset.filter ? u.searchParams.set("tag", b.dataset.filter) : u.searchParams.delete("tag");
-    history.replaceState(null, "", u);
+    const t = b.dataset.filter, on = current();
+    apply(on.includes(t) ? on.filter((x) => x !== t) : [...on, t], true);
   });
-  apply(new URLSearchParams(location.search).get("tag") || "", false);
+  empty?.querySelector(".cover-grid__reset").addEventListener("click", () => apply([], true));
+  apply((new URLSearchParams(location.search).get("tag") || "").split(",").filter(Boolean), false);
 }
 
 // --- pinned pairs: the left item scrolls in as usual, then the row holds still while the right item

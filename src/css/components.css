@@ -123,19 +123,26 @@
 .embed-fallback span { position: relative; padding: 10px 18px; border-radius: 999px; background: rgba(0,0,0,.65); font-family: var(--font-display); letter-spacing: .04em; }
 .embed-fallback:hover img { opacity: 1; }
 
-/* Works filter tags (above the grid) */
-.grid-filters { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: var(--grid-pad) var(--grid-pad) 0; margin-bottom: 4px; }
+/* Works filter tags (above the grid): capsule toggles, several can be on */
+.grid-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: var(--grid-pad) var(--grid-pad) 4px; }
 .grid-filters__btn {
-  font-family: var(--font-display); font-size: 14px; text-transform: uppercase; letter-spacing: .04em;
-  color: var(--color-muted); background: none; border: 0; padding: 6px 0; cursor: pointer;
-  border-bottom: 1px solid transparent; transition: color .2s var(--ease-out), border-color .2s var(--ease-out);
+  font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; line-height: 1;
+  color: var(--color-muted); background: transparent; border: 1px solid #cfcfcf; border-radius: 999px;
+  padding: 7px 14px 6px; cursor: pointer;
+  transition: color .2s var(--ease-out), background-color .2s var(--ease-out), border-color .2s var(--ease-out), transform .12s var(--ease-out);
 }
-.grid-filters__btn:hover { color: var(--color-text); }
-.grid-filters__btn[aria-pressed="true"] { color: var(--color-text); border-bottom-color: currentColor; }
+.grid-filters__btn:hover { color: var(--color-text); border-color: #999; }
+.grid-filters__btn:active { transform: scale(.96); }
+.grid-filters__btn[aria-pressed="true"] { color: var(--color-text); background: #e9e9e9; border-color: #8a8a8a; }
+.cover-grid__empty { grid-column: 1 / -1; margin: 0; padding: 26vh 20px; text-align: center; color: var(--color-muted); }
+.cover-grid__reset {
+  font: inherit; color: var(--color-text); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
 .cover-card.is-filtered-in { animation: filter-in 260ms var(--ease-out) both; }
 @keyframes filter-in { from { opacity: 0; transform: scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .cover-card.is-filtered-in { animation: none; } }
-.grid-filters[hidden], .cover-card[hidden] { display: none; }
+.grid-filters[hidden], .cover-card[hidden], .cover-grid__empty[hidden] { display: none; }
 
 /* Pair: two items side by side, sized to fit the screen height. With JS the row pins while the 2nd item scrolls up into place */
 .pin-pair__sticky { display: flex; justify-content: center; gap: var(--gallery-gap); }

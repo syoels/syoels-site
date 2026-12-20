@@ -53,7 +53,7 @@ centred project column, justified galleries.
 - Favicon: "YS" in dark grey.
 - Responsive WebP images; an accessible lightbox (modal, keyboard-safe, focus returns to the opener).
 
-- Works grid filter tags (Code / 3D / Animation / Hand drawn) above the grid: driven by `site.kinds` + each project's `kinds`, one tag at a time, kept in `?tag=`.
+- Works grid filter tags (Code / 3D / Animation / Hand drawn) above the grid: driven by `site.kinds` + each project's `kinds`, capsule toggles, several at once (a work must have all of them), empty state with "Clear filters", kept in `?tag=a,b`.
 - `pair` block: two items side by side; with JS the row pins (sticky) while the 2nd item rises into place 1:1 with the scroll, then the page scrolls on (off for reduced motion). Used for the Shwiflex chat story.
 - Media blocks take an optional `width` (px) for narrow items such as phone screenshots (Shwiflex story).
 
