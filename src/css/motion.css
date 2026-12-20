@@ -117,3 +117,9 @@
   .lightbox__stage .media { animation: lb-fade 150ms linear both; }
   @keyframes lb-fade { from { opacity: 0; } }
 }
+
+/* press feedback on touch / click (replaces the browser's tap highlight) */
+.cover-card, .js .cover-card.reveal { transition: transform 120ms var(--ease-out), filter 120ms var(--ease-out); }
+.cover-card:active, .js .cover-card.reveal:active { transform: scale(.98); filter: brightness(.94); }
+.grid-filters__btn:active, .cover-grid__reset:active, .page-back__link:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .cover-card:active, .js .cover-card.reveal:active { transform: none; } }

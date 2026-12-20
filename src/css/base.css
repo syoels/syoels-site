@@ -28,3 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media print {
   .js .reveal, .js .reveal * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
+
+/* No grey/blue tap flash on mobile browsers: our own press states (squeeze / dim) give the feedback instead.
+   Keyboard focus rings are untouched. */
+html { -webkit-tap-highlight-color: transparent; }
