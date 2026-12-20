@@ -166,6 +166,32 @@ collections:
                 default: false
                 required: false
                 hint: Hidden items stay in the repo but aren't published.
+          - name: links
+            label: Links (capsule buttons)
+            widget: object
+            fields:
+              - name: label
+                label: Lead-in text (optional)
+                widget: string
+                required: false
+                hint: e.g. Download Kooply Run
+              - name: items
+                label: Links
+                widget: list
+                summary: '{{fields.label}}'
+                fields:
+                  - name: label
+                    label: Text
+                    widget: string
+                  - name: url
+                    label: URL
+                    widget: string
+              - name: hidden
+                label: Hidden
+                widget: boolean
+                default: false
+                required: false
+                hint: Hidden items stay in the repo but aren't published.
           - name: embed
             label: Embedded video / game
             widget: object
@@ -301,6 +327,32 @@ collections:
                             hint: Hidden items stay in the repo but aren't published.
                         summary: '{{fields.src}}'
                         max: 2
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: links
+                    label: Links (capsule buttons)
+                    widget: object
+                    fields:
+                      - name: label
+                        label: Lead-in text (optional)
+                        widget: string
+                        required: false
+                        hint: e.g. Download Kooply Run
+                      - name: items
+                        label: Links
+                        widget: list
+                        summary: '{{fields.label}}'
+                        fields:
+                          - name: label
+                            label: Text
+                            widget: string
+                          - name: url
+                            label: URL
+                            widget: string
                       - name: hidden
                         label: Hidden
                         widget: boolean
@@ -460,6 +512,32 @@ collections:
                             hint: Hidden items stay in the repo but aren't published.
                         summary: '{{fields.src}}'
                         max: 2
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: links
+                    label: Links (capsule buttons)
+                    widget: object
+                    fields:
+                      - name: label
+                        label: Lead-in text (optional)
+                        widget: string
+                        required: false
+                        hint: e.g. Download Kooply Run
+                      - name: items
+                        label: Links
+                        widget: list
+                        summary: '{{fields.label}}'
+                        fields:
+                          - name: label
+                            label: Text
+                            widget: string
+                          - name: url
+                            label: URL
+                            widget: string
                       - name: hidden
                         label: Hidden
                         widget: boolean

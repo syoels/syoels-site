@@ -152,3 +152,15 @@
 .block--pin-pair.is-pinned::after { content: ""; display: block; height: calc(var(--pin-travel) + var(--pin-hold, 0px)); } /* scroll room for the pin (inside the content box, so sticky can use it) */
 .block--pin-pair.is-pinned .pin-pair__sticky { position: sticky; top: var(--pin-top); }
 .block--pin-pair.is-pinned .pin-pair__item--late { transform: translateY(calc((1 - var(--pin-p, 0)) * var(--pin-travel))); will-change: transform; }
+
+/* Links block: outbound capsule buttons (same family as the Works filter tags) */
+.block--links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 18px 0 26px; }
+.links__label { font-family: var(--font-display); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text); margin-right: 4px; }
+.links__btn {
+  font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; line-height: 1;
+  color: var(--color-text); border: 1px solid #8a8a8a; border-radius: 999px; padding: 9px 16px 8px;
+  transition: background-color .2s var(--ease-out), color .2s var(--ease-out), transform .12s var(--ease-out);
+}
+.links__btn:hover { background: var(--color-text); color: var(--color-bg); }
+.links__btn:active { transform: scale(.96); }
+@media (max-width: 540px) { .links__label { flex-basis: 100%; } }

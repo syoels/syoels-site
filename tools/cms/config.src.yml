@@ -53,6 +53,19 @@ _defs:
       fields:
         - { name: items, label: Items (2), widget: list, fields: *media_fields, summary: "{{fields.src}}", max: 2 }
         - *hidden
+    - name: links
+      label: Links (capsule buttons)
+      widget: object
+      fields:
+        - { name: label, label: Lead-in text (optional), widget: string, required: false, hint: "e.g. Download Kooply Run" }
+        - name: items
+          label: Links
+          widget: list
+          summary: "{{fields.label}}"
+          fields:
+            - { name: label, label: Text, widget: string }
+            - { name: url, label: URL, widget: string }
+        - *hidden
     - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
 
 collections:
@@ -100,6 +113,19 @@ collections:
             widget: object
             fields:
               - { name: items, label: Items, widget: list, fields: *media_fields, summary: "{{fields.src}}" }
+              - *hidden
+          - name: links
+            label: Links (capsule buttons)
+            widget: object
+            fields:
+              - { name: label, label: Lead-in text (optional), widget: string, required: false, hint: "e.g. Download Kooply Run" }
+              - name: items
+                label: Links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Text, widget: string }
+                  - { name: url, label: URL, widget: string }
               - *hidden
           - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
           - name: row

@@ -18,6 +18,20 @@
       "body": "Kooply Run is a UGC mobile platform where players build and publish their own levels, with **over 100M downloads**. For 4 years I was a senior game dev & team dev lead on its creation tools - basically a full 3D editing studio that runs on your phone, used by over 10M monthly players."
     },
     {
+      "type": "links",
+      "label": "Download Kooply Run",
+      "items": [
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.creations.runnergame"
+        },
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/app/id6445995538"
+        }
+      ]
+    },
+    {
       "type": "section",
       "title": "3D level building mobile studio",
       "body": "Supports massive generated levels with intuitive UX and powerful editing tools.",

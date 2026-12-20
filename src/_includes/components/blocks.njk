@@ -24,6 +24,14 @@
     {%- endfor %}
   </div>
 </div>
+{%- elif b.type == "links" -%}
+{#- a row of outbound links (e.g. store pages) as capsule buttons, with an optional lead-in label -#}
+<div class="block block--links">
+  {%- if b.label %}<span class="links__label">{{ b.label }}</span>{% endif %}
+  {%- for l in b.items %}
+  <a class="links__btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>
+  {%- endfor %}
+</div>
 {%- elif b.type == "embed" -%}
 <div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
   <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>
