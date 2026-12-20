@@ -153,14 +153,8 @@
 .block--pin-pair.is-pinned .pin-pair__sticky { position: sticky; top: var(--pin-top); }
 .block--pin-pair.is-pinned .pin-pair__item--late { transform: translateY(calc((1 - var(--pin-p, 0)) * var(--pin-travel))); will-change: transform; }
 
-/* Links block: outbound capsule buttons (same family as the Works filter tags) */
-.block--links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 18px 0 26px; }
-.links__label { font-family: var(--font-display); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text); margin-right: 4px; }
-.links__btn {
-  font-family: var(--font-display); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; line-height: 1;
-  color: var(--color-text); border: 1px solid #8a8a8a; border-radius: 999px; padding: 9px 16px 8px;
-  transition: background-color .2s var(--ease-out), color .2s var(--ease-out), transform .12s var(--ease-out);
-}
-.links__btn:hover { background: var(--color-text); color: var(--color-bg); }
-.links__btn:active { transform: scale(.96); }
-@media (max-width: 540px) { .links__label { flex-basis: 100%; } }
+/* Links block: one line of plain blue links (e.g. "Download Kooply Run") */
+.block--links { padding: 14px 0 22px; margin-bottom: 0; }
+.links__link { color: #1a66d6; text-decoration: underline; text-underline-offset: 3px; transition: color .2s var(--ease-out); }
+.links__link:hover { color: #0b4aa8; }
+.links__sep { color: var(--color-muted); }

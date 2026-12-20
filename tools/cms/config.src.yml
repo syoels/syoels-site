@@ -54,10 +54,9 @@ _defs:
         - { name: items, label: Items (2), widget: list, fields: *media_fields, summary: "{{fields.src}}", max: 2 }
         - *hidden
     - name: links
-      label: Links (capsule buttons)
+      label: Links (one line)
       widget: object
       fields:
-        - { name: label, label: Lead-in text (optional), widget: string, required: false, hint: "e.g. Download Kooply Run" }
         - name: items
           label: Links
           widget: list
@@ -65,6 +64,7 @@ _defs:
           fields:
             - { name: label, label: Text, widget: string }
             - { name: url, label: URL, widget: string }
+            - { name: appleUrl, label: "Apple URL (optional)", widget: string, required: false, hint: "Used instead on iPhone / iPad / Mac, e.g. the App Store page" }
         - *hidden
     - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
 
@@ -115,10 +115,9 @@ collections:
               - { name: items, label: Items, widget: list, fields: *media_fields, summary: "{{fields.src}}" }
               - *hidden
           - name: links
-            label: Links (capsule buttons)
+            label: Links (one line)
             widget: object
             fields:
-              - { name: label, label: Lead-in text (optional), widget: string, required: false, hint: "e.g. Download Kooply Run" }
               - name: items
                 label: Links
                 widget: list
@@ -126,6 +125,7 @@ collections:
                 fields:
                   - { name: label, label: Text, widget: string }
                   - { name: url, label: URL, widget: string }
+                  - { name: appleUrl, label: "Apple URL (optional)", widget: string, required: false, hint: "Used instead on iPhone / iPad / Mac, e.g. the App Store page" }
               - *hidden
           - { name: embed, label: Embedded video / game, widget: object, fields: *embed_fields }
           - name: row

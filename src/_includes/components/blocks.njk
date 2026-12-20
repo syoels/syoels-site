@@ -25,13 +25,11 @@
   </div>
 </div>
 {%- elif b.type == "links" -%}
-{#- a row of outbound links (e.g. store pages) as capsule buttons, with an optional lead-in label -#}
-<div class="block block--links">
-  {%- if b.label %}<span class="links__label">{{ b.label }}</span>{% endif %}
-  {%- for l in b.items %}
-  <a class="links__btn" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>
-  {%- endfor %}
-</div>
+{#- one line of plain outbound links. An item with appleUrl goes there on iPhone / iPad / Mac (js swaps the href),
+    otherwise to url - e.g. a single "Download" link for App Store vs Google Play -#}
+<p class="block block--links">
+  {%- for l in b.items %}{% if not loop.first %}<span class="links__sep" aria-hidden="true"> · </span>{% endif %}<a class="links__link" href="{{ l.url }}"{% if l.appleUrl %} data-apple-href="{{ l.appleUrl }}"{% endif %} target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+</p>
 {%- elif b.type == "embed" -%}
 <div class="block block--embed embed embed--{{ b.provider }}{% if b.aspect == '9/16' %} embed--portrait{% endif %}" {% if b.width %}style="--embed-w: {{ b.width }}px; aspect-ratio: {{ b.width }}/{{ b.height }}"{% else %}style="aspect-ratio: {{ b.aspect }}"{% endif %}>
   <iframe src="{{ b.src }}" title="{{ b.title or (b.provider + ' embed') }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" allowfullscreen frameborder="0" {% if b.watch %}data-watch="{{ b.watch }}"{% endif %} {% if b.thumb %}data-thumb="{{ b.thumb }}"{% endif %}></iframe>

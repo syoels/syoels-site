@@ -167,14 +167,9 @@ collections:
                 required: false
                 hint: Hidden items stay in the repo but aren't published.
           - name: links
-            label: Links (capsule buttons)
+            label: Links (one line)
             widget: object
             fields:
-              - name: label
-                label: Lead-in text (optional)
-                widget: string
-                required: false
-                hint: e.g. Download Kooply Run
               - name: items
                 label: Links
                 widget: list
@@ -186,6 +181,11 @@ collections:
                   - name: url
                     label: URL
                     widget: string
+                  - name: appleUrl
+                    label: Apple URL (optional)
+                    widget: string
+                    required: false
+                    hint: Used instead on iPhone / iPad / Mac, e.g. the App Store page
               - name: hidden
                 label: Hidden
                 widget: boolean
@@ -334,14 +334,9 @@ collections:
                         required: false
                         hint: Hidden items stay in the repo but aren't published.
                   - name: links
-                    label: Links (capsule buttons)
+                    label: Links (one line)
                     widget: object
                     fields:
-                      - name: label
-                        label: Lead-in text (optional)
-                        widget: string
-                        required: false
-                        hint: e.g. Download Kooply Run
                       - name: items
                         label: Links
                         widget: list
@@ -353,6 +348,11 @@ collections:
                           - name: url
                             label: URL
                             widget: string
+                          - name: appleUrl
+                            label: Apple URL (optional)
+                            widget: string
+                            required: false
+                            hint: Used instead on iPhone / iPad / Mac, e.g. the App Store page
                       - name: hidden
                         label: Hidden
                         widget: boolean
@@ -519,14 +519,9 @@ collections:
                         required: false
                         hint: Hidden items stay in the repo but aren't published.
                   - name: links
-                    label: Links (capsule buttons)
+                    label: Links (one line)
                     widget: object
                     fields:
-                      - name: label
-                        label: Lead-in text (optional)
-                        widget: string
-                        required: false
-                        hint: e.g. Download Kooply Run
                       - name: items
                         label: Links
                         widget: list
@@ -538,6 +533,11 @@ collections:
                           - name: url
                             label: URL
                             widget: string
+                          - name: appleUrl
+                            label: Apple URL (optional)
+                            widget: string
+                            required: false
+                            hint: Used instead on iPhone / iPad / Mac, e.g. the App Store page
                       - name: hidden
                         label: Hidden
                         widget: boolean

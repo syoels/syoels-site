@@ -12,6 +12,11 @@ toggle?.addEventListener("click", () => {
   nav.classList.toggle("is-open", open);
 });
 
+// --- platform-aware links: items with an Apple alternative (App Store) go there on iPhone / iPad / Mac ---
+if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+  document.querySelectorAll("a[data-apple-href]").forEach((a) => { a.href = a.dataset.appleHref; });
+}
+
 // --- silent looping videos (converted GIFs): play only while on screen, never while motion is paused ---
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;

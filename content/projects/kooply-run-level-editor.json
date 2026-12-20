@@ -19,15 +19,11 @@
     },
     {
       "type": "links",
-      "label": "Download Kooply Run",
       "items": [
         {
-          "label": "Google Play",
-          "url": "https://play.google.com/store/apps/details?id=com.creations.runnergame"
-        },
-        {
-          "label": "App Store",
-          "url": "https://apps.apple.com/app/id6445995538"
+          "label": "Download Kooply Run",
+          "url": "https://play.google.com/store/apps/details?id=com.creations.runnergame",
+          "appleUrl": "https://apps.apple.com/app/id6445995538"
         }
       ]
     },
