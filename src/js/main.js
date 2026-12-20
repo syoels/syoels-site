@@ -12,6 +12,25 @@ toggle?.addEventListener("click", () => {
   nav.classList.toggle("is-open", open);
 });
 
+// --- touch screens: the cover under the finger shows its caption (like desktop hover), following the finger
+//     as the grid scrolls under it; it fades out when the finger lifts ---
+if (matchMedia("(hover: none)").matches && document.querySelector(".cover-grid")) {
+  let pt = null, cur = null;
+  const pick = () => {
+    const el = pt ? document.elementFromPoint(pt.x, pt.y)?.closest(".cover-card") : null;
+    if (el === cur) return;
+    cur?.classList.remove("is-touched"); el?.classList.add("is-touched"); cur = el;
+  };
+  const at = (e) => { const t = e.touches[0]; if (t) { pt = { x: t.clientX, y: t.clientY }; pick(); } };
+  const lift = () => { pt = null; pick(); };
+  document.addEventListener("touchstart", at, { passive: true });
+  document.addEventListener("touchmove", at, { passive: true });
+  addEventListener("scroll", () => { if (pt) pick(); }, { passive: true });
+  document.addEventListener("touchend", lift, { passive: true });
+  document.addEventListener("touchcancel", lift, { passive: true });
+  addEventListener("pagehide", lift);
+}
+
 // --- platform-aware links: items with an Apple alternative (App Store) go there on iPhone / iPad / Mac ---
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
   document.querySelectorAll("a[data-apple-href]").forEach((a) => { a.href = a.dataset.appleHref; });

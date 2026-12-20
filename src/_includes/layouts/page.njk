@@ -5,6 +5,7 @@ layout: layouts/base.njk
 <article class="page">
   <header class="page-header">
     <h1 class="page-title">{{ entry.title }}</h1>
+    {%- if entry.role %}<p class="page-role">{{ entry.role }}</p>{% endif %}
   </header>
   <div class="page-blocks">
     {{ renderBlocks(entry.blocks, site) }}

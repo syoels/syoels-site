@@ -87,6 +87,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: year, label: Year(s), widget: string, hint: "e.g. 2020 or 2022-2026" }
+      - { name: role, label: My role, widget: string, required: false, hint: "Shown on the cover and under the page title, e.g. Producer, programmer & 3D generalist" }
       - { name: kinds, label: Disciplines, widget: select, multiple: true, options: [Code, 3D, Animation, Hand drawn], hint: "Filter tags on the Works grid (pick several). The list itself lives in Site settings > Disciplines" }
       - { name: order, label: Order, widget: number, value_type: int, hint: "Lower numbers come first. Leave gaps (10, 20, 30...) to make reordering easy." }
       - *hidden

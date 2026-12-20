@@ -55,6 +55,8 @@ centred project column, justified galleries.
 
 - Works grid filter tags (Code / 3D / Animation / Hand drawn) above the grid: driven by `site.kinds` + each project's `kinds`, capsule toggles, several at once (a work must have all of them), empty state with "Clear filters", kept in `?tag=a,b`.
 - `pair` block: two items side by side; with JS the row pins (sticky) while the 2nd item rises into place 1:1 with the scroll, then the page scrolls on (off for reduced motion). Used for the Shwiflex chat story.
+- Each project has a `role` (shown on its cover caption and under the page title). Cover captions read title → light-grey year → role.
+- Touch screens: no caption strip over covers; the caption fades in on the cover under the finger and follows it while scrolling (`.is-touched`).
 - Media blocks take an optional `width` (px) for narrow items such as phone screenshots (Shwiflex story).
 
 ### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)

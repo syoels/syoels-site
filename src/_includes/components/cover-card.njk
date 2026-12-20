@@ -3,8 +3,9 @@
 <a class="cover-card" href="/{{ p.slug }}/" data-tags="{% for k in p.kinds %}{{ k.slug }} {% endfor %}">
   <span class="cover-card__frame">{{ media(p.cover, cls="cover-card__media", sizes="(max-width: 540px) 100vw, (max-width: 860px) 50vw, 33vw", eager=first) }}</span>
   <span class="cover-card__info">
-    <span class="cover-card__year">{{ p.year }}</span>
     <span class="cover-card__title">{{ p.title }}</span>
+    <span class="cover-card__year">{{ p.year }}</span>
+    {%- if p.role %}<span class="cover-card__role">{{ p.role }}</span>{% endif %}
   </span>
 </a>
 {% endmacro %}
