@@ -15,19 +15,22 @@ toggle?.addEventListener("click", () => {
 // --- touch screens: the cover under the finger shows its caption (like desktop hover), following the finger
 //     as the grid scrolls under it; it fades out when the finger lifts ---
 if (matchMedia("(hover: none)").matches && document.querySelector(".cover-grid")) {
-  let pt = null, cur = null;
+  // follow ONE finger (by touch id); when it lifts, hand over to another finger still down, else hide
+  let id = null, pt = null, cur = null;
   const pick = () => {
     const el = pt ? document.elementFromPoint(pt.x, pt.y)?.closest(".cover-card") : null;
     if (el === cur) return;
     cur?.classList.remove("is-touched"); el?.classList.add("is-touched"); cur = el;
   };
-  const at = (e) => { const t = e.touches[0]; if (t) { pt = { x: t.clientX, y: t.clientY }; pick(); } };
-  const lift = () => { pt = null; pick(); };
-  document.addEventListener("touchstart", at, { passive: true });
-  document.addEventListener("touchmove", at, { passive: true });
+  const follow = (t) => { id = t ? t.identifier : null; pt = t ? { x: t.clientX, y: t.clientY } : null; pick(); };
+  const find = (list) => [...list].find((t) => t.identifier === id);
+  const lift = () => follow(null);
+  document.addEventListener("touchstart", (e) => { if (id === null || !find(e.touches)) follow(e.changedTouches[0]); }, { passive: true });
+  document.addEventListener("touchmove", (e) => { const t = find(e.touches); if (t) follow(t); }, { passive: true });
+  const end = (e) => { if (id !== null && !find(e.touches)) follow(e.touches[0] || null); };
+  document.addEventListener("touchend", end, { passive: true });
+  document.addEventListener("touchcancel", end, { passive: true });
   addEventListener("scroll", () => { if (pt) pick(); }, { passive: true });
-  document.addEventListener("touchend", lift, { passive: true });
-  document.addEventListener("touchcancel", lift, { passive: true });
   addEventListener("pagehide", lift);
   addEventListener("pageshow", lift);              // coming back to the grid (back button) starts clean
   document.addEventListener("contextmenu", lift);  // long-press menu can swallow touchend
