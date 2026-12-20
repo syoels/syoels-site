@@ -44,13 +44,16 @@
 /* ---------- hover & press feedback ---------- */
 .cover-card__frame { display: block; width: 100%; height: 100%; }
 .cover-card__frame .media { transition: transform 1200ms var(--ease-out); }
-.cover-card:hover .cover-card__frame .media { transform: scale(1.025); }
 .cover-card__info { transform: scale(.985); transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
-.cover-card:hover .cover-card__info, .cover-card:focus-visible .cover-card__info { transform: none; }
+.cover-card:focus-visible .cover-card__info { transform: none; }
 .cover-card__year, .cover-card__title, .cover-card__role { transition: transform var(--dur-hover) var(--ease-out); transform: translateY(4px); }
-.cover-card:hover .cover-card__year, .cover-card:hover .cover-card__title,
-.cover-card:focus-visible .cover-card__year, .cover-card:focus-visible .cover-card__title { transform: none; }
-.cover-card:hover .cover-card__title { transition-delay: 40ms; }
+.cover-card:focus-visible .cover-card__year, .cover-card:focus-visible .cover-card__title, .cover-card:focus-visible .cover-card__role { transform: none; }
+@media (hover: hover) {   /* phones keep :hover stuck after a tap, so hover effects are for real pointers only */
+  .cover-card:hover .cover-card__frame .media { transform: scale(1.025); }
+  .cover-card:hover .cover-card__info { transform: none; }
+  .cover-card:hover .cover-card__year, .cover-card:hover .cover-card__title, .cover-card:hover .cover-card__role { transform: none; }
+  .cover-card:hover .cover-card__title { transition-delay: 40ms; }
+}
 .cover-card:active .cover-card__info { transform: scale(.985); transition-duration: var(--dur-micro); }
 
 .gallery__item, .block--media .lightbox-link { overflow: hidden; }

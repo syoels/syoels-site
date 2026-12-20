@@ -29,6 +29,9 @@ if (matchMedia("(hover: none)").matches && document.querySelector(".cover-grid")
   document.addEventListener("touchend", lift, { passive: true });
   document.addEventListener("touchcancel", lift, { passive: true });
   addEventListener("pagehide", lift);
+  addEventListener("pageshow", lift);              // coming back to the grid (back button) starts clean
+  document.addEventListener("contextmenu", lift);  // long-press menu can swallow touchend
+  document.addEventListener("visibilitychange", lift);
 }
 
 // --- platform-aware links: items with an Apple alternative (App Store) go there on iPhone / iPad / Mac ---
