@@ -12,25 +12,20 @@ toggle?.addEventListener("click", () => {
   nav.classList.toggle("is-open", open);
 });
 
-// --- touch screens: the cover under the finger shows its caption (like desktop hover), following the finger
-//     as the grid scrolls under it; it fades out when the finger lifts ---
+// --- touch screens: pressing a cover shows its caption (like desktop hover). Once the finger drags/scrolls the
+//     caption stays on that cover (no fade-out, no other cover lighting up) until every finger is lifted ---
 if (matchMedia("(hover: none)").matches && document.querySelector(".cover-grid")) {
-  // follow ONE finger (by touch id); when it lifts, hand over to another finger still down, else hide
-  let id = null, pt = null, cur = null;
-  const pick = () => {
-    const el = pt ? document.elementFromPoint(pt.x, pt.y)?.closest(".cover-card") : null;
-    if (el === cur) return;
-    cur?.classList.remove("is-touched"); el?.classList.add("is-touched"); cur = el;
-  };
-  const follow = (t) => { id = t ? t.identifier : null; pt = t ? { x: t.clientX, y: t.clientY } : null; pick(); };
-  const find = (list) => [...list].find((t) => t.identifier === id);
-  const lift = () => follow(null);
-  document.addEventListener("touchstart", (e) => { if (id === null || !find(e.touches)) follow(e.changedTouches[0]); }, { passive: true });
-  document.addEventListener("touchmove", (e) => { const t = find(e.touches); if (t) follow(t); }, { passive: true });
-  const end = (e) => { if (id !== null && !find(e.touches)) follow(e.touches[0] || null); };
+  let cur = null;
+  const set = (el) => { if (el === cur) return; cur?.classList.remove("is-touched"); el?.classList.add("is-touched"); cur = el; };
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length > 1) return;                       // extra fingers never change the caption
+    const t = e.changedTouches[0];
+    set(document.elementFromPoint(t.clientX, t.clientY)?.closest(".cover-card") || null);
+  }, { passive: true });
+  const end = (e) => { if (e.touches.length === 0) set(null); };
+  const lift = () => set(null);
   document.addEventListener("touchend", end, { passive: true });
   document.addEventListener("touchcancel", end, { passive: true });
-  addEventListener("scroll", () => { if (pt) pick(); }, { passive: true });
   addEventListener("pagehide", lift);
   addEventListener("pageshow", lift);              // coming back to the grid (back button) starts clean
   document.addEventListener("contextmenu", lift);  // long-press menu can swallow touchend
