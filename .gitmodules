@@ -1,0 +1,3 @@
+[submodule "games/synopsi"]
+	path = games/synopsi
+	url = https://github.com/syoels/synopsi.git

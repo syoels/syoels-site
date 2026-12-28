@@ -197,6 +197,36 @@ collections:
                 default: false
                 required: false
                 hint: Hidden items stay in the repo but aren't published.
+          - name: game
+            label: Playable game (Play button)
+            widget: object
+            fields:
+              - name: title
+                label: Game name
+                widget: string
+              - name: src
+                label: Game URL
+                widget: string
+                hint: e.g. /play/synopsi/ (built from games/<name>)
+              - name: poster
+                label: Poster (desktop)
+                widget: image
+                required: false
+              - name: posterMobile
+                label: Poster (phone)
+                widget: image
+                required: false
+              - name: aspect
+                label: Frame shape
+                widget: string
+                required: false
+                hint: width/height, default 16/10
+              - name: hidden
+                label: Hidden
+                widget: boolean
+                default: false
+                required: false
+                hint: Hidden items stay in the repo but aren't published.
           - name: embed
             label: Embedded video / game
             widget: object
@@ -358,6 +388,36 @@ collections:
                             widget: string
                             required: false
                             hint: Used instead on iPhone / iPad / Mac, e.g. the App Store page
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: game
+                    label: Playable game (Play button)
+                    widget: object
+                    fields:
+                      - name: title
+                        label: Game name
+                        widget: string
+                      - name: src
+                        label: Game URL
+                        widget: string
+                        hint: e.g. /play/synopsi/ (built from games/<name>)
+                      - name: poster
+                        label: Poster (desktop)
+                        widget: image
+                        required: false
+                      - name: posterMobile
+                        label: Poster (phone)
+                        widget: image
+                        required: false
+                      - name: aspect
+                        label: Frame shape
+                        widget: string
+                        required: false
+                        hint: width/height, default 16/10
                       - name: hidden
                         label: Hidden
                         widget: boolean
@@ -543,6 +603,36 @@ collections:
                             widget: string
                             required: false
                             hint: Used instead on iPhone / iPad / Mac, e.g. the App Store page
+                      - name: hidden
+                        label: Hidden
+                        widget: boolean
+                        default: false
+                        required: false
+                        hint: Hidden items stay in the repo but aren't published.
+                  - name: game
+                    label: Playable game (Play button)
+                    widget: object
+                    fields:
+                      - name: title
+                        label: Game name
+                        widget: string
+                      - name: src
+                        label: Game URL
+                        widget: string
+                        hint: e.g. /play/synopsi/ (built from games/<name>)
+                      - name: poster
+                        label: Poster (desktop)
+                        widget: image
+                        required: false
+                      - name: posterMobile
+                        label: Poster (phone)
+                        widget: image
+                        required: false
+                      - name: aspect
+                        label: Frame shape
+                        widget: string
+                        required: false
+                        hint: width/height, default 16/10
                       - name: hidden
                         label: Hidden
                         widget: boolean

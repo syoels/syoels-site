@@ -103,6 +103,12 @@ export function block(b) {
     case "gallery": { const items = (b.items || []).map(media).filter(Boolean); return items.length ? { type: "gallery", items } : null; }
     case "pair": { const items = (b.items || []).map(media).filter(Boolean).slice(0, 2); return items.length ? { type: "pair", items } : null; }
     case "links": { const items = (b.items || []).filter((l) => l && l.url && l.label); return items.length ? { type: "links", items } : null; }
+    case "game": {
+      // a playable web game: poster + Play. Desktop plays it in place (iframe); phones open it full screen.
+      if (!b.src) return null;
+      const poster = b.poster ? media({ src: b.poster }) : null, posterMobile = b.posterMobile ? media({ src: b.posterMobile }) : null;
+      return { type: "game", src: b.src, title: b.title || "Game", poster, posterMobile, aspect: b.aspect || "16/10" };
+    }
     case "embed": return b.url ? { type: "embed", title: b.title || "", ...embed(b.url), ...(b.aspect ? { aspect: b.aspect } : {}) } : null;
     case "row": { const children = (b.children || []).map(block).filter(Boolean); return children.length ? { type: "row", children } : null; }
     case "section": {

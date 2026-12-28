@@ -9,7 +9,8 @@
     "cms:config": "node tools/cms/build-config.js",
     "prebuild": "npm run cms:config",
     "prestart": "npm run cms:config",
-    "prebuild:offline": "npm run cms:config"
+    "prebuild:offline": "npm run cms:config",
+    "build:games": "node tools/build-games.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",

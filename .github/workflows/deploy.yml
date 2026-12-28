@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true   # games/* (e.g. synopsi) are submodules, pinned to a commit
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,6 +31,8 @@ jobs:
       - run: npm ci
       # The site lives at the root of https://syoels.com (custom domain), so no path prefix.
       - run: npm run build
+      # playable games: build each submodule in games/ into _site/play/<name>/
+      - run: npm run build:games
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

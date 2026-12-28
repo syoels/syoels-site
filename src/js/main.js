@@ -32,6 +32,17 @@ if (matchMedia("(hover: none)").matches && document.querySelector(".cover-grid")
   document.addEventListener("visibilitychange", lift);
 }
 
+// --- game blocks: Play loads the game in place on desktop; on phones the link just opens it full screen ---
+document.querySelectorAll("[data-game-src]").forEach((a) => a.addEventListener("click", (e) => {
+  if (matchMedia("(max-width: 860px), (hover: none)").matches) return;   // phones: follow the link (full screen)
+  e.preventDefault();
+  const frame = document.createElement("div");
+  frame.className = "game__frame";
+  const f = document.createElement("iframe");
+  Object.assign(f, { src: a.dataset.gameSrc, title: a.dataset.gameTitle, allow: "autoplay; fullscreen; gamepad; accelerometer; gyroscope", allowFullscreen: true });
+  frame.append(f); a.replaceWith(frame); f.focus();
+}));
+
 // --- platform-aware links: items with an Apple alternative (App Store) go there on iPhone / iPad / Mac ---
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
   document.querySelectorAll("a[data-apple-href]").forEach((a) => { a.href = a.dataset.appleHref; });

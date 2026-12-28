@@ -1,0 +1,75 @@
+{
+  "title": "synopsi",
+  "year": "2026",
+  "role": "Solo: design & code",
+  "kinds": [
+    "Code",
+    "3D"
+  ],
+  "order": 12,
+  "hidden": false,
+  "cover": {
+    "src": "/assets/projects/synopsi/cover.jpg",
+    "alt": "synopsi: a grandma surrounded by googly-eyed trees"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "body": "A game maker where **one sentence is the whole game**. *You are an Alien, you should Collect the Mushroom while Avoiding ALL Fires* - tap any word to swap it, arrange things in a little isometric 3D scene, and press Play. Change a word and you're playing a different game.\n\nMobile first, made in three.js."
+    },
+    {
+      "type": "game",
+      "title": "synopsi",
+      "src": "/play/synopsi/",
+      "poster": "/assets/projects/synopsi/play-poster.jpg",
+      "posterMobile": "/assets/projects/synopsi/play-poster-mobile.jpg",
+      "aspect": "16/10"
+    },
+    {
+      "type": "section",
+      "title": "The sentence is the game",
+      "body": "Every bracketed word is a choice: who you are, what you do, to what, how many. Verbs bring their own endings - Avoid loses, Collect and Reach win.",
+      "children": [
+        {
+          "type": "pair",
+          "items": [
+            {
+              "src": "/assets/projects/synopsi/01-opening.jpg",
+              "alt": "Opening: You are Grandma, Avoid ALL Trees"
+            },
+            {
+              "src": "/assets/projects/synopsi/02-sentence.jpg",
+              "alt": "The sentence screen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Build the scene, then play it",
+      "children": [
+        {
+          "type": "pair",
+          "items": [
+            {
+              "src": "/assets/projects/synopsi/03-scene.jpg",
+              "alt": "Isometric scene editor under the sentence"
+            },
+            {
+              "src": "/assets/projects/synopsi/04-play.jpg",
+              "alt": "Playing the game"
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "item": {
+            "src": "/assets/projects/synopsi/05-desktop.jpg",
+            "alt": "synopsi on desktop"
+          }
+        }
+      ]
+    }
+  ]
+}

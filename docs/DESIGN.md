@@ -57,6 +57,7 @@ centred project column, justified galleries.
 - `pair` block: two items side by side; with JS the row pins (sticky) while the 2nd item rises into place 1:1 with the scroll, then the page scrolls on (off for reduced motion). Used for the Shwiflex chat story.
 - Each project has a `role` (shown on its cover caption and under the page title). Cover captions read title → light-grey year → role.
 - Touch screens: no caption strip over covers; pressing a cover fades its caption in (`.is-touched`). Once you drag/scroll it stays on that cover (no fade-out, no other cover lights up) until every finger lifts.
+- Playable games live in `games/<name>` as git submodules (pinned). CI builds each into `/play/<name>/` (`npm run build:games`). A `game` block shows a poster + Play: desktop plays in place (iframe), phones open it full screen. Update a game: `git submodule update --remote games/<name>`, commit, push.
 - Media blocks take an optional `width` (px) for narrow items such as phone screenshots (Shwiflex story).
 
 ### 2.2 Tried and reverted: "Light table" overhaul (Dec 2026)

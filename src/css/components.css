@@ -161,3 +161,25 @@
 .links__link { color: #1a66d6; text-decoration: underline; text-underline-offset: 3px; transition: color .2s var(--ease-out); }
 .links__link:hover { color: #0b4aa8; }
 .links__sep { color: var(--color-muted); }
+
+/* Game block: poster + Play, then the game itself in a frame (desktop) */
+.block--game { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.game__start, .game__frame { position: relative; display: block; width: 100%; aspect-ratio: var(--game-ar); overflow: hidden; background: #111; border: 0; }
+.game__poster { width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-out), filter .3s var(--ease-out); }
+.game__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: .55em; padding: 14px 26px 13px; border-radius: 999px;
+  font-family: var(--font-display); font-size: 17px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap;
+  color: var(--color-text); background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.22);
+  transition: transform .18s var(--ease-out);
+}
+.game__icon { font-size: .8em; }
+.game__start:active .game__play { transform: translate(-50%, -50%) scale(.95); }
+@media (hover: hover) {
+  .game__start:hover .game__poster { transform: scale(1.02); filter: brightness(.9); }
+  .game__start:hover .game__play { transform: translate(-50%, -50%) scale(1.05); }
+}
+.game__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.game__full { font-size: 14px; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; }
+.game__full:hover { color: var(--color-text); }
+@media (max-width: 860px) { .game__start { aspect-ratio: 3 / 4; } .block--game .game__full { display: none; } }
