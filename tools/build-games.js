@@ -1,6 +1,6 @@
 // Builds every game in games/ (git submodules) and puts it in _site/play/<name>/, after the Eleventy build.
 //   npm run build:games      (CI runs it on every deploy)
-// Update a game to its latest version:  git submodule update --remote games/<name>  then commit + push.
+// Games update themselves: .github/workflows/deploy.yml checks for new versions every 15 minutes.
 import { execSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
