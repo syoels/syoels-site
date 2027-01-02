@@ -1,0 +1,16 @@
+name: Key check
+on: { push: { branches: [key-check] } }
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { KEY: "${{ secrets.SYNOPSI_KEY }}" }
+        run: |
+          [ -n "$KEY" ] && echo "RESULT key is there" || { echo "RESULT no key called SYNOPSI_KEY"; exit 1; }
+          ask() { curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $KEY" "https://api.github.com/$1"; }
+          echo "RESULT valid: $(ask user)"
+          echo "RESULT synopsi chosen: $(ask repos/syoels/synopsi/collaborators)"
+          echo "RESULT other repo: $(ask repos/syoels/syoels-site/collaborators)"
+          git ls-remote "https://x-access-token:$KEY@github.com/syoels/synopsi" main > /dev/null && echo "RESULT git reads it"
+          curl -sI -H "Authorization: Bearer $KEY" https://api.github.com/user | grep -i token-expiration | sed 's/^/RESULT /' || echo "RESULT no end date"
